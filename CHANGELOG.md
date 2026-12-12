@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `/services` wizard step 0 "What are you making?" (personal, studio, business, not sure) that presets package, add-ons and care plan; Umami event `estimator-type`
+
 ### Fixed
 
 - Netlify `ignore` rule always builds production: release merges were canceled as "no content change" because staging had the same tree
