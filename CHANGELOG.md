@@ -8,12 +8,16 @@ All notable changes to this project are documented here.
 
 - `/services` request form: step 5 "Your details" sends the estimate plus contact details via Netlify Forms (`estimate`, registered in `public/__forms.html`); honeypot, privacy note, Umami event `estimator-submit` without personal data
 
+### Removed
+
+- `/services` "No care plan" option: a care plan is part of every site
+
 ### Changed
 
 - `/services` estimate block is inverted; its button opens the details step, email stays as fallback link
 - `/services` desktop layout is 50/50 like the homepage: section title and intro on the left, sticky until the next section; the estimate sits sticky beside the wizard steps (container queries inside)
 - `/services` hero reads "Let's build your new website" with a "Get a quote" button; section titles are real headings with a subtitle and a line on top, so both columns align
-- `/services` estimate sits beside the wizard steps on very large screens (≥100rem) and below them elsewhere
+- `/services` estimate sits in the left column on desktop, sticky at the bottom of the screen while you go through the steps; on mobile it follows the last step
 - `/services` package and care plan cards stack in one column; with enough room each card is laid out side by side (name and price left, inclusions right)
 
 ---

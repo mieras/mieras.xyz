@@ -336,18 +336,6 @@ const config = {
                     ))
                 }
             </div>
-            <div class="none">
-                <input
-                    class="visually-hidden"
-                    type="radio"
-                    name="care"
-                    id="care-none"
-                    value="none"
-                />
-                <label class="box box--round" for="care-none" aria-hidden="true"
-                ></label>
-                <label for="care-none">{d.careNone}</label>
-            </div>
             </fieldset>
                     <button type="button" class="step__next" data-step-next>
                         Next: {d.detailsTitle}
@@ -1017,8 +1005,8 @@ const config = {
      */
     /*
      * The slotted section heading + intro come first.
-     * Desktop (50/50 like the homepage): heading left, steps right with the
-     * estimate below them. Very large screens: estimate beside the steps.
+     * Mobile: heading, steps, then the estimate below the last step.
+     * Desktop (50/50 like the homepage): heading and estimate left, steps right.
      */
     .estimator {
         display: grid;
@@ -1029,41 +1017,31 @@ const config = {
     @media (min-width: 55rem) {
         .estimator {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: auto 1fr;
             column-gap: var(--space-xs);
         }
 
         .estimator > :global(.services__side) {
             grid-column: 1;
-            grid-row: 1 / span 2;
+            grid-row: 1;
         }
 
         .estimator__steps {
             grid-column: 2;
-            grid-row: 1;
+            grid-row: 1 / -1;
         }
 
-        .summary {
-            grid-column: 2;
-            grid-row: 2;
-        }
-    }
-
-    @media (min-width: 100rem) {
-        .estimator {
-            /* Left column stays exactly half, like the other sections */
-            grid-template-columns:
-                calc(50% - var(--space-xs) / 2)
-                minmax(0, 1fr)
-                minmax(18rem, 22rem);
-        }
-
+        /*
+         * Left column, at the bottom of the section; sticky bottom keeps it
+         * in view at the foot of the screen while you go through the steps.
+         */
         .summary {
             position: sticky;
-            top: var(--space-s);
-            grid-column: 3;
-            grid-row: 1;
-            max-width: none;
-            margin-top: 0;
+            bottom: var(--space-s);
+            grid-column: 1;
+            grid-row: 2;
+            align-self: end;
+            margin-top: var(--space-m);
         }
     }
 
@@ -1576,8 +1554,7 @@ const config = {
 
     /* Custom checkbox and radio: native ones lose contrast in dark mode on iOS */
     .box,
-    .addon,
-    .none {
+    .addon {
         --box: 1.25rem;
     }
 
@@ -1597,20 +1574,12 @@ const config = {
         transition: background-color 120ms ease;
     }
 
-    .box--round {
-        border-radius: 50%;
-    }
-
     input:checked + .box {
         background: var(--color-text);
     }
 
-    input:checked + .box:not(.box--round)::after {
+    input:checked + .box::after {
         content: "✓";
-    }
-
-    input:checked + .box--round {
-        box-shadow: inset 0 0 0 3px var(--color-bg);
     }
 
     input:focus-visible + .box {
@@ -1669,22 +1638,9 @@ const config = {
         }
     }
 
-    .addon input:focus-visible,
-    .none input:focus-visible {
+    .addon input:focus-visible {
         outline: 2px solid var(--color-accent);
         outline-offset: var(--space-3xs);
-    }
-
-    .none {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2xs);
-        margin-top: var(--space-s);
-        font-size: var(--step--1);
-    }
-
-    .none input {
-        accent-color: var(--color-text);
     }
 
     /* Summary */
@@ -1858,15 +1814,8 @@ const config = {
         font-variant-numeric: tabular-nums;
     }
 
+    /* Estimate is always in view next to the steps: no sticky total needed */
     @media (min-width: 55rem) {
-        .bar {
-            margin-inline: 0;
-            border-radius: var(--space-3xs);
-        }
-    }
-
-    /* Estimate sits beside the steps: no sticky total needed */
-    @media (min-width: 100rem) {
         .bar {
             display: none;
         }

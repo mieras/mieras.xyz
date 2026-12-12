@@ -150,7 +150,6 @@ const services = defineCollection({
     addonsNote: z.string(),
     careTitle: z.string(),
     careIntro: z.string(),
-    careNone: z.string(),
     detailsTitle: z.string(),
     detailsIntro: z.string(),
     detailsTiming: z.array(z.string()),
