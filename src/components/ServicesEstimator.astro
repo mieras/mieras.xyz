@@ -785,8 +785,13 @@ const config = {
 </script>
 
 <style>
+    /*
+     * Every grid track is minmax(0, 1fr): Safari sizes auto tracks by the
+     * min-content of nested grids and fieldsets, which pushed cards off-screen.
+     */
     .estimator {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--space-l);
         align-items: start;
     }
@@ -799,6 +804,7 @@ const config = {
 
     .estimator__steps {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         min-width: 0;
     }
 
@@ -876,6 +882,11 @@ const config = {
         margin: 0;
         padding: 0;
         border: 0;
+        min-width: 0;
+        min-inline-size: 0;
+    }
+
+    .step__panel {
         min-width: 0;
     }
 
@@ -992,7 +1003,7 @@ const config = {
     /* Step 0: starting point as large toggles */
     .types {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-2xs);
     }
 
@@ -1038,8 +1049,30 @@ const config = {
     /* Selectable cards: the label stretches over the whole card */
     .cards {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--space-s);
+    }
+
+    @media (min-width: 40rem) {
+        .cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 80rem) {
+        .types {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 90rem) {
+        .cards {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .card {
+        min-width: 0;
     }
 
     .card {

@@ -25,6 +25,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- `/services` cards wider than the screen on iOS Safari: all wizard grid tracks are `minmax(0, 1fr)`, cards stack on mobile, two columns from 40rem, three from 90rem
 - `/services` on iOS: no sideways scroll (add-on prices and planning bar wrap, page clips overflow), custom checkboxes and radio with good contrast in dark mode, aligned with the add-on title; quantity field normalises input like "03"
 - Netlify `ignore` rule always builds production: release merges were canceled as "no content change" because staging had the same tree
 
