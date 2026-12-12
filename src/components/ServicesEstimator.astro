@@ -990,6 +990,17 @@ const config = {
             }
         });
 
+        // The estimate sticks right below the sticky section heading + intro
+        const side = form.querySelector<HTMLElement>(":scope > .services__side");
+        if (side && "ResizeObserver" in window) {
+            new ResizeObserver(([entry]) => {
+                form.style.setProperty(
+                    "--side-height",
+                    `${Math.ceil(entry.borderBoxSize[0].blockSize)}px`
+                );
+            }).observe(side);
+        }
+
         form.dataset.stepper = "on";
         setOpen(openStep, false, false);
         render();
@@ -1032,15 +1043,14 @@ const config = {
         }
 
         /*
-         * Left column, at the bottom of the section; sticky bottom keeps it
-         * in view at the foot of the screen while you go through the steps.
+         * Left column under the heading + intro, sticky right below them
+         * (--side-height is measured in the script) until the section ends.
          */
         .summary {
             position: sticky;
-            bottom: var(--space-s);
+            top: calc(var(--side-height, 0px) + var(--space-m));
             grid-column: 1;
             grid-row: 2;
-            align-self: end;
             margin-top: var(--space-m);
         }
     }
@@ -1394,12 +1404,6 @@ const config = {
         gap: var(--space-s);
     }
 
-    @container (min-width: 46rem) {
-        .types {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-    }
-
     .card {
         min-width: 0;
     }
@@ -1452,14 +1456,30 @@ const config = {
         font-weight: 500;
     }
 
+    /* Pill on the top edge, so it never collides with the name in narrow cards */
     .card__badge {
         position: absolute;
-        top: var(--space-s);
-        right: var(--space-s);
+        top: 0;
+        left: var(--space-s);
+        translate: 0 -50%;
+        padding: 0.15em var(--space-2xs);
+        border-radius: 100vw;
+        background: var(--color-text);
+        color: var(--color-bg);
         font-size: var(--step--2);
         letter-spacing: 0.04em;
         text-transform: uppercase;
-        opacity: 0.7;
+        white-space: nowrap;
+    }
+
+    .card:has(input:checked) .card__badge {
+        background: var(--color-bg);
+        color: var(--color-text);
+        box-shadow: 0 0 0 1px var(--color-text);
+    }
+
+    .cards {
+        padding-top: var(--space-2xs);
     }
 
     .card__for,
@@ -1500,8 +1520,15 @@ const config = {
         text-indent: 0;
     }
 
-    /* Room enough: name and price left, what's included right */
-    @container (min-width: 34rem) {
+    /* Three side by side when they fit */
+    @container (min-width: 40rem) {
+        .cards {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    /* One column with room to spare: name and price left, inclusions right */
+    @container (34rem <= width < 40rem) {
         .card {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1515,10 +1542,6 @@ const config = {
             border-left: 1px solid currentColor;
         }
 
-        .card__badge {
-            position: static;
-            order: -1;
-        }
     }
 
     /* Add-ons */
