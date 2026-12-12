@@ -6,8 +6,14 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- "Ready for AI search" feature on `/services` (llms.txt, robots rules for AI answers, no training)
+- Text link to `/services` after the homepage studio intro
 - `/services` wizard step 0 "What are you making?" (personal, studio, business, not sure) that presets package, add-ons and care plan; Umami event `estimator-type`
 - `/services` wizard as a vertical progress stepper: one step open at a time, Next buttons, collapsed steps show the choice made; all steps stay open without JS
+
+### Changed
+
+- `/services` is public: indexable, in the sitemap and in `llms.txt`
 
 ### Fixed
 
