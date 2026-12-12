@@ -4,10 +4,6 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-### Fixed
-
-- `/services` on iOS: no sideways scroll (add-on prices and planning bar wrap, page clips overflow), custom checkboxes and radio with good contrast in dark mode, aligned with the add-on title; quantity field normalises input like "03"
-
 ---
 
 ## 2026-12-12
@@ -29,6 +25,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- `/services` on iOS: no sideways scroll (add-on prices and planning bar wrap, page clips overflow), custom checkboxes and radio with good contrast in dark mode, aligned with the add-on title; quantity field normalises input like "03"
 - Netlify `ignore` rule always builds production: release merges were canceled as "no content change" because staging had the same tree
 
 ---
