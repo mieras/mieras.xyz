@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Added
 
 - `/services` wizard step 0 "What are you making?" (personal, studio, business, not sure) that presets package, add-ons and care plan; Umami event `estimator-type`
+- `/services` wizard as a vertical progress stepper: one step open at a time, Next buttons, collapsed steps show the choice made; all steps stay open without JS
 
 ### Fixed
 
