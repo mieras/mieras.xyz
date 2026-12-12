@@ -1416,21 +1416,9 @@ const config = {
         gap: var(--space-s);
     }
 
-    @container (min-width: 32rem) {
-        .cards {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
     @container (min-width: 46rem) {
         .types {
             grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-    }
-
-    @container (min-width: 56rem) {
-        .cards {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
 
@@ -1532,6 +1520,27 @@ const config = {
         display: inline-block;
         width: var(--space-s);
         text-indent: 0;
+    }
+
+    /* Room enough: name and price left, what's included right */
+    @container (min-width: 34rem) {
+        .card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: var(--space-m);
+            align-items: start;
+        }
+
+        .card__items {
+            padding: 0 0 0 var(--space-m);
+            border-top: 0;
+            border-left: 1px solid currentColor;
+        }
+
+        .card__badge {
+            position: static;
+            order: -1;
+        }
     }
 
     /* Add-ons */

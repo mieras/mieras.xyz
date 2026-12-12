@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 - `/services` desktop layout is 50/50 like the homepage: section title and intro on the left, sticky until the next section; the estimate sits sticky beside the wizard steps (container queries inside)
 - `/services` hero reads "Let's build your new website" with a "Get a quote" button; section titles are real headings with a subtitle and a line on top, so both columns align
 - `/services` estimate sits beside the wizard steps on very large screens (≥100rem) and below them elsewhere
+- `/services` package and care plan cards stack in one column; with enough room each card is laid out side by side (name and price left, inclusions right)
 
 ---
 
