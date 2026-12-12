@@ -111,6 +111,15 @@ const services = defineCollection({
     estimatorTitle: z.string(),
     estimatorIntro: z.string(),
     leadWeeks: z.number(),
+    typesTitle: z.string(),
+    types: z.array(z.object({
+      id: z.string(),
+      name: z.string(),
+      for: z.string(),
+      package: z.string(),
+      care: z.string(),
+      addons: z.record(z.string(), z.number()).optional(),
+    })),
     packagesTitle: z.string(),
     packages: z.array(z.object({
       id: z.string(),

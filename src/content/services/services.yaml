@@ -82,10 +82,38 @@ process:
     body: A care plan keeps the site updated, backed up and online.
 
 estimatorTitle: Put your site together
-estimatorIntro: Pick a starting point, add what you need and choose a care plan. You'll see an estimate and a rough planning on the right. Send it over and I'll come back with a fixed quote.
+estimatorIntro: Tell me what you're making, adjust the package, add what you need and choose a care plan. You'll see an estimate and a rough planning on the right. Send it over and I'll come back with a fixed quote.
 leadWeeks: 2
 
-packagesTitle: 1. Design & build
+typesTitle: 1. What are you making?
+types:
+  - id: personal
+    name: A personal site
+    for: Freelancer, artist or maker
+    package: essentials
+    care: personal
+  - id: studio
+    name: A studio or portfolio
+    for: Show your work and your team
+    package: custom
+    care: studio
+    addons:
+      template: 1
+  - id: business
+    name: A business website
+    for: Services, products, leads
+    package: customplus
+    care: business
+    addons:
+      form: 1
+      stats: 1
+  - id: unsure
+    name: Not sure yet
+    for: Start in the middle and adjust
+    package: custom
+    care: studio
+
+packagesTitle: 2. Design & build
 packages:
   - id: essentials
     name: Essentials
@@ -122,7 +150,7 @@ packages:
       - Custom section types and interaction
       - 3 revision rounds
 
-addonsTitle: 2. Add-ons
+addonsTitle: 3. Add-ons
 addons:
   - id: template
     name: Extra page template
@@ -159,7 +187,7 @@ addons:
     note: at cost, $15 per user a month
 addonsNote: Content entry is billed in strips. Copywriting, photography and logo design on request.
 
-careTitle: 3. Care plan
+careTitle: 4. Care plan
 careIntro: Hosting and maintenance after launch. Monthly, or yearly with two months free.
 careNone: No care plan, I'll host it myself
 
