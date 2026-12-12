@@ -419,11 +419,13 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
     .main__intro :global(p) {
         margin: 0 0 var(--space-m, 1.5rem);
     }
+    .main__studio :global(a),
     .main__subtitle-a :global(a) {
         color: var(--color-text);
         text-decoration: underline;
         text-underline-offset: 0.2em;
     }
+    .main__studio :global(a:hover),
     .main__subtitle-a :global(a:hover) {
         text-decoration: none;
     }

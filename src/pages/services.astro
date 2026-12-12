@@ -1,6 +1,4 @@
 ---
-// Not linked from the menu yet: noindex/nofollow, and left out of
-// getPublicSitemapPaths() and llms.txt until it goes public.
 export const prerender = true;
 
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -33,7 +31,6 @@ const paragraphs = (text: string) =>
 <BaseLayout
     title={`${d.title} • Maarten Mieras`}
     description={d.metaDescription}
-    robots="noindex, nofollow"
 >
     <Header />
 

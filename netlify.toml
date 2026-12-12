@@ -1,6 +1,8 @@
 [build]
   # exit 0 = build overslaan: alleen .md, .github/ of .vscode/ gewijzigd (zie _standards/DEPLOY.md)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.md' ':(exclude).github/' ':(exclude).vscode/'"
+  # Productie (main) bouwt altijd: een release is bewust, en de inhoud is gelijk aan
+  # de laatst gebouwde staging-commit, waardoor de diff anders leeg is en Netlify de build annuleert.
+  ignore = "if [ \"$CONTEXT\" = \"production\" ]; then exit 1; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.md' ':(exclude).github/' ':(exclude).vscode/'"
 
 [build.environment]
   NODE_VERSION = "22"

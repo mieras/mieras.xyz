@@ -2,7 +2,7 @@
 /**
  * Pricing wizard for /services: package → add-ons → care plan, with a live
  * total and rough planning. Works as a plain price list without JS.
- * Umami events (sent only when Umami is loaded): estimator-package,
+ * Umami events (sent only when Umami is loaded): estimator-type, estimator-package,
  * estimator-addon, estimator-care, estimator-send.
  */
 import type { CollectionEntry } from "astro:content";
@@ -29,6 +29,7 @@ const config = {
     email,
     subject: d.cta.subject,
     leadWeeks: d.leadWeeks,
+    types: d.types,
     packages: d.packages.map(({ id, name, price, weeks, care }) => ({
         id,
         name,
@@ -61,8 +62,75 @@ const config = {
     />
 
     <div class="estimator__steps">
-        <fieldset class="step">
-            <legend class="step__title">{d.packagesTitle}</legend>
+        <div class="step" data-step="type">
+            <span class="step__marker" aria-hidden="true">
+                <span class="step__num">1</span>
+            </span>
+            <div class="step__main">
+                <h3 class="step__head">
+                    <button
+                        type="button"
+                        class="step__toggle"
+                        aria-expanded="true"
+                        aria-controls="step-type-panel"
+                        data-step-toggle
+                    >
+                        <span class="visually-hidden">Step 1 of 4: </span>
+                        <span class="step__title">{d.typesTitle}</span>
+                        <span class="step__choice" data-step-choice></span>
+                    </button>
+                </h3>
+                <div class="step__panel" id="step-type-panel" data-step-panel>
+            <fieldset class="step__body">
+            <legend class="visually-hidden">{d.typesTitle}</legend>
+            <div class="types">
+                {
+                    d.types.map((t) => (
+                        <div class="type">
+                            <input
+                                class="visually-hidden"
+                                type="radio"
+                                name="type"
+                                id={`type-${t.id}`}
+                                value={t.id}
+                            />
+                            <label class="type__label" for={`type-${t.id}`}>
+                                <span class="type__name">{t.name}</span>
+                                <span class="type__for">{t.for}</span>
+                            </label>
+                        </div>
+                    ))
+                }
+            </div>
+            </fieldset>
+                    <button type="button" class="step__next" data-step-next>
+                        Next: {d.packagesTitle}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="step" data-step="package">
+            <span class="step__marker" aria-hidden="true">
+                <span class="step__num">2</span>
+            </span>
+            <div class="step__main">
+                <h3 class="step__head">
+                    <button
+                        type="button"
+                        class="step__toggle"
+                        aria-expanded="true"
+                        aria-controls="step-package-panel"
+                        data-step-toggle
+                    >
+                        <span class="visually-hidden">Step 2 of 4: </span>
+                        <span class="step__title">{d.packagesTitle}</span>
+                        <span class="step__choice" data-step-choice></span>
+                    </button>
+                </h3>
+                <div class="step__panel" id="step-package-panel" data-step-panel>
+            <fieldset class="step__body">
+            <legend class="visually-hidden">{d.packagesTitle}</legend>
             <div class="cards">
                 {
                     d.packages.map((p) => (
@@ -103,10 +171,35 @@ const config = {
                     ))
                 }
             </div>
-        </fieldset>
+            </fieldset>
+                    <button type="button" class="step__next" data-step-next>
+                        Next: {d.addonsTitle}
+                    </button>
+                </div>
+            </div>
+        </div>
 
-        <fieldset class="step">
-            <legend class="step__title">{d.addonsTitle}</legend>
+        <div class="step" data-step="addons">
+            <span class="step__marker" aria-hidden="true">
+                <span class="step__num">3</span>
+            </span>
+            <div class="step__main">
+                <h3 class="step__head">
+                    <button
+                        type="button"
+                        class="step__toggle"
+                        aria-expanded="true"
+                        aria-controls="step-addons-panel"
+                        data-step-toggle
+                    >
+                        <span class="visually-hidden">Step 3 of 4: </span>
+                        <span class="step__title">{d.addonsTitle}</span>
+                        <span class="step__choice" data-step-choice></span>
+                    </button>
+                </h3>
+                <div class="step__panel" id="step-addons-panel" data-step-panel>
+            <fieldset class="step__body">
+            <legend class="visually-hidden">{d.addonsTitle}</legend>
             <ul class="addons" role="list">
                 {
                     d.addons.map((a) => (
@@ -156,10 +249,35 @@ const config = {
                 }
             </ul>
             <p class="step__note">{d.addonsNote}</p>
-        </fieldset>
+            </fieldset>
+                    <button type="button" class="step__next" data-step-next>
+                        Next: {d.careTitle}
+                    </button>
+                </div>
+            </div>
+        </div>
 
-        <fieldset class="step">
-            <legend class="step__title">{d.careTitle}</legend>
+        <div class="step" data-step="care">
+            <span class="step__marker" aria-hidden="true">
+                <span class="step__num">4</span>
+            </span>
+            <div class="step__main">
+                <h3 class="step__head">
+                    <button
+                        type="button"
+                        class="step__toggle"
+                        aria-expanded="true"
+                        aria-controls="step-care-panel"
+                        data-step-toggle
+                    >
+                        <span class="visually-hidden">Step 4 of 4: </span>
+                        <span class="step__title">{d.careTitle}</span>
+                        <span class="step__choice" data-step-choice></span>
+                    </button>
+                </h3>
+                <div class="step__panel" id="step-care-panel" data-step-panel>
+            <fieldset class="step__body">
+            <legend class="visually-hidden">{d.careTitle}</legend>
             <p class="step__note step__note--top">{d.careIntro}</p>
             <div class="cards">
                 {
@@ -197,7 +315,13 @@ const config = {
                 <input type="radio" name="care" id="care-none" value="none" />
                 <label for="care-none">{d.careNone}</label>
             </div>
-        </fieldset>
+            </fieldset>
+                    <button type="button" class="step__next" data-step-next>
+                        Show my estimate
+                    </button>
+                </div>
+            </div>
+        </div>
 
         <a class="bar" href="#estimate" data-estimator-bar hidden>
             <span class="bar__total" data-out="bar"></span>
@@ -270,7 +394,15 @@ const config = {
         note?: string;
     };
     type Plan = { id: string; name: string; monthly: number; yearly: number };
+    type Type = {
+        id: string;
+        name: string;
+        package: string;
+        care: string;
+        addons?: Record<string, number>;
+    };
     type Config = {
+        types: Type[];
         email: string;
         subject: string;
         leadWeeks: number;
@@ -340,6 +472,48 @@ const config = {
         const bar = form.querySelector<HTMLElement>("[data-estimator-bar]");
         let careTouched = false;
 
+        // Stepper: one step open at a time. Leaving a step marks it done
+        // and shows the choice made in it on the collapsed header.
+        const stepEls = Array.from(
+            form.querySelectorAll<HTMLElement>("[data-step]")
+        );
+        const done = new Set<string>();
+        let openStep: string | null = stepEls[0]?.dataset.step ?? null;
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        function setOpen(name: string | null, focus = false, scroll = true) {
+            if (openStep && openStep !== name) done.add(openStep);
+            openStep = name;
+            for (const el of stepEls) {
+                const isOpen = el.dataset.step === name;
+                el.querySelector<HTMLElement>("[data-step-panel]")!.hidden =
+                    !isOpen;
+                el.querySelector("[data-step-toggle]")!.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+                el.toggleAttribute("data-current", isOpen);
+            }
+            render();
+            const el = stepEls.find((s) => s.dataset.step === name);
+            if (!el || !scroll) return;
+            const lenis = (
+                window as unknown as {
+                    lenis?: {
+                        scrollTo: (t: HTMLElement, o: object) => void;
+                    };
+                }
+            ).lenis;
+            lenis?.scrollTo(el, { offset: -48, immediate: reduceMotion });
+            if (focus) {
+                el.querySelector<HTMLElement>("[data-step-toggle]")?.focus({
+                    preventScroll: true,
+                });
+            }
+        }
+
         function state() {
             const fd = new FormData(form!);
             const pkg =
@@ -362,11 +536,30 @@ const config = {
                     return { addon: a, qty };
                 })
                 .filter((x) => x.qty > 0);
-            return { pkg, care, addons };
+            const type = config.types.find((t) => t.id === fd.get("type"));
+            return { type, pkg, care, addons };
+        }
+
+        // Starting point: set package, care plan and add-ons to the preset
+        function applyType(type: Type) {
+            const pick = (selector: string) => {
+                const radio = form!.querySelector<HTMLInputElement>(selector);
+                if (radio) radio.checked = true;
+            };
+            pick(`#package-${type.package}`);
+            pick(`#care-${type.care}`);
+            form!
+                .querySelectorAll<HTMLInputElement>("[data-addon]")
+                .forEach((input) => {
+                    const qty = type.addons?.[input.dataset.addon!] ?? 0;
+                    if (input.type === "checkbox") input.checked = qty > 0;
+                    else input.value = String(qty);
+                });
+            careTouched = false;
         }
 
         function render() {
-            const { pkg, care, addons } = state();
+            const { type, pkg, care, addons } = state();
 
             let once = pkg.price;
             let monthly = care?.monthly ?? 0;
@@ -444,6 +637,7 @@ const config = {
                 "",
                 "I'd like a quote for:",
                 "",
+                ...(type ? [`- I'm making: ${type.name}`] : []),
                 ...lines.map(([n, p]) => `- ${n}: ${p}`),
                 "",
                 `Estimate: from ${euro.format(once)} one-off${
@@ -458,7 +652,30 @@ const config = {
                 config.subject
             )}&body=${encodeURIComponent(body)}`;
 
-            return { pkg, care, addons, once, monthly };
+            const choices: Record<string, string> = {
+                type: type?.name ?? "",
+                package: `${pkg.name} · from ${euro.format(pkg.price)}`,
+                addons: addons.length
+                    ? addons
+                          .map(({ addon, qty }) =>
+                              qty > 1 ? `${addon.name} × ${qty}` : addon.name
+                          )
+                          .join(", ")
+                    : "None",
+                care: care
+                    ? `${care.name} · ${euro.format(care.monthly)} / month`
+                    : "No care plan",
+            };
+            stepEls.forEach((el) => {
+                const name = el.dataset.step!;
+                el.toggleAttribute("data-done", done.has(name));
+                const choice = el.querySelector("[data-step-choice]");
+                if (choice) {
+                    choice.textContent = done.has(name) ? choices[name] : "";
+                }
+            });
+
+            return { type, pkg, care, addons, once, monthly };
         }
 
         form.addEventListener("submit", (e) => e.preventDefault());
@@ -466,7 +683,11 @@ const config = {
         form.addEventListener("change", (e) => {
             const target = e.target as HTMLInputElement;
 
-            if (target.name === "package") {
+            if (target.name === "type") {
+                const type = config.types.find((t) => t.id === target.value);
+                if (type) applyType(type);
+                track("estimator-type", { type: target.value });
+            } else if (target.name === "package") {
                 const pkg = config.packages.find((p) => p.id === target.value);
                 // Suggest the matching care plan until the visitor picks one
                 if (pkg && !careTouched) {
@@ -499,6 +720,7 @@ const config = {
         send.addEventListener("click", () => {
             const s = render();
             track("estimator-send", {
+                type: s.type?.id ?? "none",
                 package: s.pkg.id,
                 care: s.care?.id ?? "none",
                 addons: s.addons.map((a) => a.addon.id).join(",") || "none",
@@ -507,6 +729,33 @@ const config = {
             });
         });
 
+        form.addEventListener("click", (e) => {
+            const target = e.target as HTMLElement;
+            const step = target.closest<HTMLElement>("[data-step]");
+            if (!step) return;
+            const name = step.dataset.step!;
+
+            if (target.closest("[data-step-toggle]")) {
+                setOpen(openStep === name ? null : name);
+            } else if (target.closest("[data-step-next]")) {
+                const index = stepEls.indexOf(step);
+                const next = stepEls[index + 1]?.dataset.step ?? null;
+                setOpen(next, true);
+                if (!next) {
+                    // Last step: hand over to the estimate
+                    document
+                        .getElementById("estimate")
+                        ?.scrollIntoView({
+                            behavior: reduceMotion ? "auto" : "smooth",
+                            block: "nearest",
+                        });
+                    send.focus({ preventScroll: true });
+                }
+            }
+        });
+
+        form.dataset.stepper = "on";
+        setOpen(openStep, false, false);
         render();
     }
 
@@ -528,22 +777,182 @@ const config = {
 
     .estimator__steps {
         display: grid;
-        gap: var(--space-xl);
         min-width: 0;
     }
 
+    /* Vertical progress stepper: marker + line on the left, step on the right */
     .step {
+        --rail: var(--space-m);
+
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--rail) minmax(0, 1fr);
+        column-gap: var(--space-xs);
+        padding-bottom: var(--space-xl);
+    }
+
+    @media (min-width: 40rem) {
+        .step {
+            column-gap: var(--space-s);
+        }
+    }
+
+    .step:not([data-step="care"])::before {
+        content: "";
+        position: absolute;
+        top: calc(var(--rail) + var(--space-3xs));
+        bottom: var(--space-3xs);
+        left: calc(var(--rail) / 2 - 0.5px);
+        width: 1px;
+        background: var(--color-border);
+        transition: background-color 200ms ease;
+    }
+
+    .step[data-done]:not([data-step="care"])::before {
+        background: var(--color-text);
+    }
+
+    .step__marker {
+        display: grid;
+        place-items: center;
+        width: var(--rail);
+        height: var(--rail);
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        background: var(--color-bg);
+        font-size: var(--step--1);
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text-muted);
+        transition:
+            background-color 200ms ease,
+            border-color 200ms ease,
+            box-shadow 200ms ease;
+    }
+
+    .step[data-current] .step__marker {
+        border-color: var(--color-text);
+        color: var(--color-text);
+        box-shadow: 0 0 0 var(--space-3xs)
+            color-mix(in oklch, var(--color-text) 15%, var(--color-bg));
+    }
+
+    .step[data-done] .step__marker {
+        background: var(--color-text);
+        border-color: var(--color-text);
+        color: var(--color-bg);
+    }
+
+    .step[data-done] .step__num {
+        display: none;
+    }
+
+    .step[data-done] .step__marker::after {
+        content: "✓";
+    }
+
+    .step__body {
         margin: 0;
         padding: 0;
         border: 0;
         min-width: 0;
     }
 
-    .step__title {
+    .step__main {
+        min-width: 0;
+    }
+
+    .step__head {
+        margin: 0;
+        font: inherit;
+    }
+
+    .step__toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--space-3xs);
+        width: 100%;
+        min-height: var(--rail);
         padding: 0;
-        margin-bottom: var(--space-s);
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .step__toggle:focus-visible,
+    .step__next:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: var(--space-3xs);
+    }
+
+    /* Without JS every step stays open and the toggles are plain headings */
+    .estimator:not([data-stepper]) .step__toggle {
+        cursor: default;
+    }
+
+    .estimator:not([data-stepper]) .step__next {
+        display: none;
+    }
+
+    .step__title {
         font-size: var(--step-1);
         font-weight: 500;
+        line-height: 1.2;
+    }
+
+    .step__toggle:hover .step__title {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    .estimator:not([data-stepper]) .step__toggle:hover .step__title {
+        text-decoration: none;
+    }
+
+    .step__choice {
+        font-size: var(--step--1);
+        line-height: 1.3;
+        color: var(--color-text-muted);
+    }
+
+    .step__choice:empty,
+    .step[data-current] .step__choice {
+        display: none;
+    }
+
+    .step__panel {
+        padding-top: var(--space-s);
+    }
+
+    .step__panel[hidden] {
+        display: none;
+    }
+
+    .estimator[data-stepper] .step:not([data-current]) {
+        padding-bottom: var(--space-m);
+    }
+
+    .step__next {
+        margin-top: var(--space-m);
+        padding: var(--space-2xs) var(--space-s);
+        border: 1px solid var(--color-text);
+        border-radius: 100vw;
+        background: none;
+        color: var(--color-text);
+        font: inherit;
+        font-size: var(--step--1);
+        cursor: pointer;
+        transition:
+            background-color 120ms ease,
+            color 120ms ease;
+    }
+
+    .step__next:hover {
+        background: var(--color-text);
+        color: var(--color-bg);
     }
 
     .step__note {
@@ -556,6 +965,52 @@ const config = {
 
     .step__note--top {
         margin: 0 0 var(--space-s);
+    }
+
+    /* Step 0: starting point as large toggles */
+    .types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        gap: var(--space-2xs);
+    }
+
+    .type__label {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3xs);
+        height: 100%;
+        padding: var(--space-xs) var(--space-s);
+        border: 1px solid var(--color-border);
+        border-radius: var(--space-2xs);
+        cursor: pointer;
+        transition:
+            background-color 120ms ease,
+            border-color 120ms ease;
+    }
+
+    .type__label:hover {
+        border-color: var(--color-text-muted);
+    }
+
+    .type:has(input:checked) .type__label {
+        background: var(--color-text);
+        color: var(--color-bg);
+        border-color: var(--color-text);
+    }
+
+    .type:has(input:focus-visible) .type__label {
+        outline: 2px solid var(--color-accent);
+        outline-offset: var(--space-3xs);
+    }
+
+    .type__name {
+        line-height: 1.2;
+    }
+
+    .type__for {
+        font-size: var(--step--1);
+        line-height: 1.3;
+        opacity: 0.75;
     }
 
     /* Selectable cards: the label stretches over the whole card */
@@ -921,7 +1376,11 @@ const config = {
     }
 
     @media (prefers-reduced-motion: reduce) {
+        .step::before,
+        .step__marker,
+        .step__next,
         .card,
+        .type__label,
         .summary__send {
             transition: none;
         }

@@ -130,5 +130,5 @@ export function buildRobotsTxt(site: URL | string): string {
  * When adding a public route: update this list and `src/pages/llms.txt.ts`.
  */
 export function getPublicSitemapPaths(): string[] {
-    return ["/", "/feed"];
+    return ["/", "/feed", "/services"];
 }

@@ -10,10 +10,22 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- "Ready for AI search" feature on `/services` (llms.txt, robots rules for AI answers, no training)
+- Text link to `/services` after the homepage studio intro
+- `/services` wizard step 0 "What are you making?" (personal, studio, business, not sure) that presets package, add-ons and care plan; Umami event `estimator-type`
+- `/services` wizard as a vertical progress stepper: one step open at a time, Next buttons, collapsed steps show the choice made; all steps stay open without JS
 - `/services` sales page (stack, standard features, process, care plans, strip cards, FAQ) from the `services` content collection; prerendered, `noindex, nofollow` and not in the menu, sitemap or `llms.txt` yet
 - Optional `robots` prop on `BaseLayout` / `SeoMeta`
 - `/services` pricing wizard: build package, add-ons and care plan with live total, planning and a prefilled mail; Umami events ready (`estimator-*`, `services-cta`)
 - `/services` fine print (Sanity free plan has a public dataset, USD prices, excl. VAT)
+
+### Changed
+
+- `/services` is public: indexable, in the sitemap and in `llms.txt`
+
+### Fixed
+
+- Netlify `ignore` rule always builds production: release merges were canceled as "no content change" because staging had the same tree
 
 ---
 

@@ -61,3 +61,5 @@ contentAbout: |
 mieras.xyz is the studio of Maarten Mieras. I work as a freelancer and co-own [All This](https://allthis.digital), a design studio based in Rotterdam. What I do is straightforward: I help organisations think through complex digital problems and turn them into products that people actually understand and want to use.
 
 Most of my work sits somewhere between UX, product design and visual craft. I've worked with small independents, cultural institutions and larger Dutch brands. The scale changes, the approach doesn't. I ask the right questions early, I work closely with the people involved, and I stay until it's right.
+
+Need a website? [Here's how I build them, and what it costs.](/services)
