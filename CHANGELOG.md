@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+---
+
+## 2026-12-12
+
 ### Added
 
 - `/services` sales page (stack, standard features, process, care plans, strip cards, FAQ) from the `services` content collection; prerendered, `noindex, nofollow` and not in the menu, sitemap or `llms.txt` yet
