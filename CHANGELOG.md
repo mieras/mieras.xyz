@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `/services` request form: step 5 "Your details" sends the estimate plus contact details via Netlify Forms (`estimate`, registered in `public/__forms.html`); honeypot, privacy note, Umami event `estimator-submit` without personal data
+
+### Changed
+
+- `/services` estimate block is inverted; its button opens the details step, email stays as fallback link
+
 ---
 
 ## 2026-12-12

@@ -146,6 +146,13 @@ const services = defineCollection({
     careTitle: z.string(),
     careIntro: z.string(),
     careNone: z.string(),
+    detailsTitle: z.string(),
+    detailsIntro: z.string(),
+    detailsTiming: z.array(z.string()),
+    detailsPrivacy: z.string(),
+    detailsSubmit: z.string(),
+    detailsSuccess: z.string(),
+    detailsError: z.string(),
     plans: z.array(z.object({
       id: z.string(),
       name: z.string(),
