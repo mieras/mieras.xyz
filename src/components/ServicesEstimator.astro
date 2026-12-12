@@ -1016,8 +1016,9 @@ const config = {
      * min-content of nested grids and fieldsets, which pushed cards off-screen.
      */
     /*
-     * Slotted section heading + intro come first. Desktop (50/50 like the
-     * homepage): heading, intro and estimate in the left column, steps right.
+     * The slotted section heading + intro come first.
+     * Desktop (50/50 like the homepage): heading left, steps right with the
+     * estimate below them. Very large screens: estimate beside the steps.
      */
     .estimator {
         display: grid;
@@ -1028,13 +1029,41 @@ const config = {
     @media (min-width: 55rem) {
         .estimator {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            grid-template-rows: auto auto 1fr;
             column-gap: var(--space-xs);
+        }
+
+        .estimator > :global(.services__side) {
+            grid-column: 1;
+            grid-row: 1 / span 2;
         }
 
         .estimator__steps {
             grid-column: 2;
-            grid-row: 1 / -1;
+            grid-row: 1;
+        }
+
+        .summary {
+            grid-column: 2;
+            grid-row: 2;
+        }
+    }
+
+    @media (min-width: 100rem) {
+        .estimator {
+            /* Left column stays exactly half, like the other sections */
+            grid-template-columns:
+                calc(50% - var(--space-xs) / 2)
+                minmax(0, 1fr)
+                minmax(18rem, 22rem);
+        }
+
+        .summary {
+            position: sticky;
+            top: var(--space-s);
+            grid-column: 3;
+            grid-row: 1;
+            max-width: none;
+            margin-top: 0;
         }
     }
 
@@ -1661,23 +1690,8 @@ const config = {
         --summary-line: color-mix(in oklch, var(--color-bg) 25%, transparent);
         background: var(--color-text);
         color: var(--color-bg);
+        max-width: 32rem;
         margin-top: var(--space-m);
-    }
-
-    @media (min-width: 55rem) {
-        /* Sticks below the sticky section heading until the next section */
-        .summary {
-            --heading-height: calc(
-                var(--step--2) * 1.25 + var(--space-3xs) * 2 + 1px
-            );
-
-            position: sticky;
-            top: calc(var(--heading-height) + var(--space-s));
-            grid-column: 1;
-            grid-row: 3;
-            max-width: 30rem;
-            margin-top: 0;
-        }
     }
 
     .summary__title {
@@ -1836,6 +1850,14 @@ const config = {
     }
 
     @media (min-width: 55rem) {
+        .bar {
+            margin-inline: 0;
+            border-radius: var(--space-3xs);
+        }
+    }
+
+    /* Estimate sits beside the steps: no sticky total needed */
+    @media (min-width: 100rem) {
         .bar {
             display: none;
         }
