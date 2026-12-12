@@ -86,4 +86,45 @@ const seo = defineCollection({
   }),
 });
 
-export const collections = { footer, feed, main, marquee, seo };
+const titled = z.object({ title: z.string(), body: z.string() });
+
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,json}', base: './src/content/services' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    metaDescription: z.string(),
+    cta: z.object({ label: z.string(), subject: z.string() }),
+    intro: z.string(),
+    stackTitle: z.string(),
+    stack: z.array(z.object({
+      name: z.string(),
+      role: z.string(),
+      url: z.string().url(),
+      body: z.string(),
+      specs: z.array(z.string()),
+    })),
+    featuresTitle: z.string(),
+    features: z.array(titled),
+    processTitle: z.string(),
+    process: z.array(titled),
+    plansTitle: z.string(),
+    plansIntro: z.string(),
+    plans: z.array(z.object({
+      name: z.string(),
+      for: z.string(),
+      monthly: z.number(),
+      yearly: z.number(),
+      featured: z.boolean().optional(),
+      items: z.array(z.string()),
+    })),
+    stripsTitle: z.string(),
+    stripsIntro: z.string(),
+    strips: z.array(z.object({ name: z.string(), strips: z.number(), price: z.number() })),
+    stripsNote: z.string(),
+    faqTitle: z.string(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })),
+  }),
+});
+
+export const collections = { footer, feed, main, marquee, seo, services };

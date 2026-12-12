@@ -8,10 +8,12 @@ import PageProgress from "../components/PageProgress.astro";
 interface Props {
     title: string;
     description?: string;
+    robots?: string;
 }
 const {
     title,
     description = "Maarten Mieras • Digital Designer, Rotterdam. Clear and intuitive digital products.",
+    robots,
 } = Astro.props;
 const canonicalURL = new URL(
     Astro.url.pathname,
@@ -26,7 +28,7 @@ const canonicalURL = new URL(
             href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro"
             rel="stylesheet"
         />
-        <SeoMeta {title} {description} {canonicalURL} />
+        <SeoMeta {title} {description} {canonicalURL} {robots} />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <link
             rel="alternate"
