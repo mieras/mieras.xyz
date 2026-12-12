@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- `/services` cards wider than the screen on iOS Safari: all wizard grid tracks are `minmax(0, 1fr)`, cards stack on mobile, two columns from 40rem, three from 90rem
+
 ---
 
 ## 2026-12-12
