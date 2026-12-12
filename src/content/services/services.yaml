@@ -84,7 +84,7 @@ process:
     body: A care plan keeps the site updated, backed up and online.
 
 estimatorTitle: Put your site together
-estimatorIntro: Tell me what you're making, adjust the package, add what you need and choose a care plan. You'll see an estimate and a rough planning on the right. Send it over and I'll come back with a fixed quote.
+estimatorIntro: Tell me what you're making, adjust the package, add what you need and choose a care plan. You'll see an estimate and a rough planning as you go. Send it over and I'll come back with a fixed quote.
 leadWeeks: 2
 
 typesTitle: What are you making?
