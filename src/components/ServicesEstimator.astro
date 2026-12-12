@@ -446,10 +446,17 @@ const config = {
             </div>
         </div>
 
-        <a class="bar" href="#estimate" data-estimator-bar hidden>
+        <button
+            type="button"
+            class="bar"
+            aria-haspopup="dialog"
+            aria-controls="estimate-sheet"
+            data-estimator-bar
+            hidden
+        >
             <span class="bar__total" data-out="bar"></span>
-            <span class="bar__link">See estimate ↓</span>
-        </a>
+            <span class="bar__link">See estimate</span>
+        </button>
     </div>
 
     <aside class="summary" id="estimate" aria-labelledby="estimate-heading">
@@ -497,6 +504,20 @@ const config = {
             >
         </p>
     </aside>
+
+    <!-- Mobile: the estimate opens in this bottom sheet (the script moves it in) -->
+    <dialog
+        class="sheet"
+        id="estimate-sheet"
+        aria-labelledby="estimate-heading"
+        data-estimate-sheet
+    >
+        <button
+            type="button"
+            class="sheet__close"
+            aria-label="Close estimate"
+            data-sheet-close></button>
+    </dialog>
 </form>
 
 <script>
@@ -599,7 +620,14 @@ const config = {
         const status = form.querySelector<HTMLElement>("[data-form-status]")!;
         const field = (name: string) =>
             form.querySelector<HTMLInputElement>(`[data-out-field="${name}"]`)!;
-        const bar = form.querySelector<HTMLElement>("[data-estimator-bar]");
+        const bar = form.querySelector<HTMLButtonElement>(
+            "[data-estimator-bar]"
+        );
+        const sheet = form.querySelector<HTMLDialogElement>(
+            "[data-estimate-sheet]"
+        );
+        const summary = form.querySelector<HTMLElement>("#estimate")!;
+        const summaryHome = document.createComment("estimate");
         let careTouched = false;
 
         // Stepper: one step open at a time. Leaving a step marks it done
@@ -953,7 +981,50 @@ const config = {
             if ((e.target as HTMLInputElement).type === "number") render();
         });
 
+        // Mobile bottom sheet: the summary moves into a modal <dialog> while
+        // open (focus trap, Escape and inert page for free) and back after.
+        const lenisCtl = () =>
+            (
+                window as unknown as {
+                    lenis?: { stop: () => void; start: () => void };
+                }
+            ).lenis;
+
+        function restoreSummary() {
+            if (summary.parentElement === sheet) summaryHome.replaceWith(summary);
+            lenisCtl()?.start();
+        }
+
+        function closeSheet() {
+            if (sheet?.open) sheet.close();
+            restoreSummary();
+        }
+
+        if (sheet && bar) {
+            bar.addEventListener("click", () => {
+                summary.before(summaryHome);
+                sheet.append(summary);
+                lenisCtl()?.stop();
+                sheet.showModal();
+                track("estimator-sheet", {});
+            });
+            sheet.addEventListener("close", restoreSummary);
+            sheet.addEventListener("click", (e) => {
+                // Click on the backdrop (outside the summary) closes it
+                if (e.target === sheet) closeSheet();
+            });
+            sheet
+                .querySelector("[data-sheet-close]")
+                ?.addEventListener("click", closeSheet);
+            window
+                .matchMedia("(min-width: 55rem)")
+                .addEventListener("change", (e) => {
+                    if (e.matches) closeSheet();
+                });
+        }
+
         send.addEventListener("click", () => {
+            closeSheet();
             setOpen("details", true);
             form.querySelector<HTMLInputElement>("#f-name")?.focus({
                 preventScroll: true,
@@ -1832,6 +1903,78 @@ const config = {
         text-underline-offset: 0.2em;
     }
 
+    /* Mobile: the estimate lives in the bottom sheet, opened from the bar */
+    @media (max-width: 54.99rem) {
+        .estimator[data-stepper] > .summary {
+            display: none;
+        }
+    }
+
+    .sheet {
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        max-width: none;
+        max-height: 90svh;
+        margin: 0;
+        padding: var(--space-xs);
+        padding-bottom: max(var(--space-xs), env(safe-area-inset-bottom));
+        border: 0;
+        background: transparent;
+        color: inherit;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+
+    .sheet::backdrop {
+        background: color-mix(in oklch, var(--color-bg) 75%, transparent);
+    }
+
+    .sheet[open] {
+        animation: sheet-in 220ms ease-out;
+    }
+
+    @keyframes sheet-in {
+        from {
+            translate: 0 100%;
+        }
+    }
+
+    .sheet .summary {
+        max-width: none;
+        margin: 0;
+    }
+
+    .sheet__close {
+        position: absolute;
+        top: calc(var(--space-xs) + var(--space-2xs));
+        right: calc(var(--space-xs) + var(--space-2xs));
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--color-bg);
+        cursor: pointer;
+    }
+
+    .sheet__close::before {
+        content: "";
+        width: 1.25rem;
+        height: 1.25rem;
+        background: currentColor;
+        mask: var(--icon-close) center / contain no-repeat;
+    }
+
+    .sheet__close:focus-visible {
+        outline: 2px solid var(--color-bg);
+        outline-offset: -4px;
+    }
+
     /* Mobile: sticky total while scrolling through the steps */
     .bar {
         position: sticky;
@@ -1843,10 +1986,27 @@ const config = {
         gap: var(--space-s);
         margin-inline: calc(var(--space-xs) * -1);
         padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-xs);
+        border: 0;
         background: var(--color-text);
         color: var(--color-bg);
+        font: inherit;
         font-size: var(--step--1);
-        text-decoration: none;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .bar__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-3xs);
+    }
+
+    .bar__link::after {
+        content: "";
+        width: 1em;
+        height: 1em;
+        background: currentColor;
+        mask: var(--icon-chevron-up) center / contain no-repeat;
     }
 
     .bar[hidden] {
@@ -1873,6 +2033,10 @@ const config = {
         .type__label,
         .summary__send {
             transition: none;
+        }
+
+        .sheet[open] {
+            animation: none;
         }
     }
 </style>

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- `/services` on mobile: the estimate opens as a bottom sheet (modal `<dialog>`) from the sticky total bar instead of sitting below the steps
+
 ---
 
 ## 2026-12-12
