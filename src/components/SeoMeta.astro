@@ -3,9 +3,11 @@ interface Props {
     title: string;
     description: string;
     canonicalURL: URL | string;
+    /** e.g. "noindex, nofollow" for pages that are not public yet */
+    robots?: string;
 }
 
-const { title, description, canonicalURL } = Astro.props;
+const { title, description, canonicalURL, robots } = Astro.props;
 ---
 
 <meta charset="utf-8" />
@@ -14,6 +16,7 @@ const { title, description, canonicalURL } = Astro.props;
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL.toString()} />
+{robots && <meta name="robots" content={robots} />}
 
 <!-- Favicons & manifest -->
 <link rel="icon" href="/favicon.ico" sizes="32x32" />

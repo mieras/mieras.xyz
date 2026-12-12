@@ -1,0 +1,929 @@
+---
+/**
+ * Pricing wizard for /services: package → add-ons → care plan, with a live
+ * total and rough planning. Works as a plain price list without JS.
+ * Umami events (sent only when Umami is loaded): estimator-package,
+ * estimator-addon, estimator-care, estimator-send.
+ */
+import type { CollectionEntry } from "astro:content";
+
+type Data = CollectionEntry<"services">["data"];
+
+interface Props {
+    data: Data;
+    email: string;
+}
+
+const { data: d, email } = Astro.props;
+
+const euro = new Intl.NumberFormat("en-IE", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+});
+
+const defaultPackage = d.packages.find((p) => p.featured) ?? d.packages[0];
+const defaultCare = d.plans.find((p) => p.id === defaultPackage.care);
+
+const config = {
+    email,
+    subject: d.cta.subject,
+    leadWeeks: d.leadWeeks,
+    packages: d.packages.map(({ id, name, price, weeks, care }) => ({
+        id,
+        name,
+        price,
+        weeks,
+        care,
+    })),
+    addons: d.addons.map(({ id, name, once, monthly, weeks, note }) => ({
+        id,
+        name,
+        once,
+        monthly,
+        weeks,
+        note,
+    })),
+    plans: d.plans.map(({ id, name, monthly, yearly }) => ({
+        id,
+        name,
+        monthly,
+        yearly,
+    })),
+};
+---
+
+<form class="estimator" data-estimator aria-describedby="estimator-intro">
+    <script
+        type="application/json"
+        data-estimator-config
+        set:html={JSON.stringify(config)}
+    />
+
+    <div class="estimator__steps">
+        <fieldset class="step">
+            <legend class="step__title">{d.packagesTitle}</legend>
+            <div class="cards">
+                {
+                    d.packages.map((p) => (
+                        <div
+                            class:list={[
+                                "card",
+                                { "card--featured": p.featured },
+                            ]}
+                        >
+                            <input
+                                class="visually-hidden"
+                                type="radio"
+                                name="package"
+                                id={`package-${p.id}`}
+                                value={p.id}
+                                checked={p.id === defaultPackage.id}
+                            />
+                            <label class="card__label" for={`package-${p.id}`}>
+                                <span class="card__name">{p.name}</span>
+                                {p.featured && (
+                                    <span class="card__badge">Most chosen</span>
+                                )}
+                                <span class="card__for">{p.for}</span>
+                                <span class="card__price">
+                                    <span class="card__from">from</span>{" "}
+                                    {euro.format(p.price)}
+                                </span>
+                                <span class="card__meta">
+                                    {p.weeks[0]}–{p.weeks[1]} weeks
+                                </span>
+                            </label>
+                            <ul class="card__items" role="list">
+                                {p.items.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
+            </div>
+        </fieldset>
+
+        <fieldset class="step">
+            <legend class="step__title">{d.addonsTitle}</legend>
+            <ul class="addons" role="list">
+                {
+                    d.addons.map((a) => (
+                        <li class="addon">
+                            {a.quantity ? (
+                                <input
+                                    class="addon__qty"
+                                    type="number"
+                                    name={`addon-${a.id}`}
+                                    id={`addon-${a.id}`}
+                                    data-addon={a.id}
+                                    min="0"
+                                    max="10"
+                                    step="1"
+                                    value="0"
+                                    inputmode="numeric"
+                                />
+                            ) : (
+                                <input
+                                    class="addon__check"
+                                    type="checkbox"
+                                    name={`addon-${a.id}`}
+                                    id={`addon-${a.id}`}
+                                    data-addon={a.id}
+                                />
+                            )}
+                            <label class="addon__label" for={`addon-${a.id}`}>
+                                <span class="addon__name">
+                                    {a.name}
+                                    {a.quantity && (
+                                        <span class="addon__each"> (each)</span>
+                                    )}
+                                </span>
+                                <span class="addon__body">{a.body}</span>
+                            </label>
+                            <span class="addon__price">
+                                {a.once !== undefined && euro.format(a.once)}
+                                {a.once !== undefined &&
+                                    a.monthly !== undefined &&
+                                    " + "}
+                                {a.monthly !== undefined &&
+                                    `${euro.format(a.monthly)} / month`}
+                                {a.note}
+                            </span>
+                        </li>
+                    ))
+                }
+            </ul>
+            <p class="step__note">{d.addonsNote}</p>
+        </fieldset>
+
+        <fieldset class="step">
+            <legend class="step__title">{d.careTitle}</legend>
+            <p class="step__note step__note--top">{d.careIntro}</p>
+            <div class="cards">
+                {
+                    d.plans.map((plan) => (
+                        <div class="card">
+                            <input
+                                class="visually-hidden"
+                                type="radio"
+                                name="care"
+                                id={`care-${plan.id}`}
+                                value={plan.id}
+                                checked={plan.id === defaultCare?.id}
+                            />
+                            <label class="card__label" for={`care-${plan.id}`}>
+                                <span class="card__name">{plan.name}</span>
+                                <span class="card__for">{plan.for}</span>
+                                <span class="card__price">
+                                    {euro.format(plan.monthly)}
+                                    <span class="card__from"> / month</span>
+                                </span>
+                                <span class="card__meta">
+                                    or {euro.format(plan.yearly)} a year
+                                </span>
+                            </label>
+                            <ul class="card__items" role="list">
+                                {plan.items.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
+            </div>
+            <div class="none">
+                <input type="radio" name="care" id="care-none" value="none" />
+                <label for="care-none">{d.careNone}</label>
+            </div>
+        </fieldset>
+
+        <a class="bar" href="#estimate" data-estimator-bar hidden>
+            <span class="bar__total" data-out="bar"></span>
+            <span class="bar__link">See estimate ↓</span>
+        </a>
+    </div>
+
+    <aside class="summary" id="estimate" aria-labelledby="estimate-heading">
+        <h3 class="summary__title" id="estimate-heading">Your estimate</h3>
+
+        <ul class="summary__lines" role="list" data-out="lines">
+            <li>
+                <span>{defaultPackage.name}</span>
+                <span>{euro.format(defaultPackage.price)}</span>
+            </li>
+        </ul>
+
+        <dl class="summary__totals" aria-live="polite">
+            <div>
+                <dt>One-off, from</dt>
+                <dd data-out="once">{euro.format(defaultPackage.price)}</dd>
+            </div>
+            <div>
+                <dt>Per month</dt>
+                <dd data-out="monthly">
+                    {defaultCare ? euro.format(defaultCare.monthly) : "—"}
+                </dd>
+            </div>
+            <div>
+                <dt>Planning</dt>
+                <dd data-out="weeks">
+                    {defaultPackage.weeks[0]}–{defaultPackage.weeks[1]} weeks
+                </dd>
+            </div>
+        </dl>
+
+        <div class="plan" data-out="plan" hidden>
+            <p class="plan__live" data-out="live"></p>
+            <ol class="plan__bar" role="list" data-out="phases"></ol>
+        </div>
+
+        <a
+            class="summary__send"
+            href={`mailto:${email}?subject=${encodeURIComponent(d.cta.subject)}`}
+            data-estimator-send
+        >
+            Send this estimate
+        </a>
+        <p class="summary__small">
+            An estimate, not a quote. Excl. VAT. I'll reply with a fixed price
+            and a planning.
+        </p>
+    </aside>
+</form>
+
+<script>
+    type Pkg = {
+        id: string;
+        name: string;
+        price: number;
+        weeks: [number, number];
+        care: string;
+    };
+    type Addon = {
+        id: string;
+        name: string;
+        once?: number;
+        monthly?: number;
+        weeks?: number;
+        note?: string;
+    };
+    type Plan = { id: string; name: string; monthly: number; yearly: number };
+    type Config = {
+        email: string;
+        subject: string;
+        leadWeeks: number;
+        packages: Pkg[];
+        addons: Addon[];
+        plans: Plan[];
+    };
+
+    const euro = new Intl.NumberFormat("en-IE", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 0,
+    });
+    const monthYear = new Intl.DateTimeFormat("en-GB", {
+        month: "long",
+        year: "numeric",
+    });
+
+    // Umami is optional: only track when its script is on the page
+    function track(name: string, data: Record<string, string | number>) {
+        const umami = (
+            window as unknown as {
+                umami?: { track: (n: string, d?: object) => void };
+            }
+        ).umami;
+        umami?.track(name, data);
+    }
+
+    function addWeeks(date: Date, weeks: number) {
+        const d = new Date(date);
+        d.setDate(d.getDate() + Math.round(weeks * 7));
+        return d;
+    }
+
+    function liveWindow(lead: number, min: number, max: number) {
+        const now = new Date();
+        const from = monthYear.format(addWeeks(now, lead + min));
+        const to = monthYear.format(addWeeks(now, lead + max));
+        return from === to ? from : `${from.split(" ")[0]} – ${to}`;
+    }
+
+    function phases(total: number) {
+        const design = Math.max(1, Math.round(total * 0.4));
+        const launch = 1;
+        const build = Math.max(1, total - design - launch);
+        return [
+            { name: "Design", weeks: design },
+            { name: "Build", weeks: build },
+            { name: "Launch", weeks: launch },
+        ];
+    }
+
+    function init() {
+        const form = document.querySelector<HTMLFormElement>(
+            "[data-estimator]"
+        );
+        const raw = form?.querySelector("[data-estimator-config]")?.textContent;
+        if (!form || !raw || form.dataset.ready) return;
+        form.dataset.ready = "true";
+
+        const config: Config = JSON.parse(raw);
+        const out = (key: string) =>
+            form.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
+        const send = form.querySelector<HTMLAnchorElement>(
+            "[data-estimator-send]"
+        )!;
+        const bar = form.querySelector<HTMLElement>("[data-estimator-bar]");
+        let careTouched = false;
+
+        function state() {
+            const fd = new FormData(form!);
+            const pkg =
+                config.packages.find((p) => p.id === fd.get("package")) ??
+                config.packages[0];
+            const care = config.plans.find((p) => p.id === fd.get("care"));
+            const addons = config.addons
+                .map((a) => {
+                    const input = form!.querySelector<HTMLInputElement>(
+                        `[data-addon="${a.id}"]`
+                    );
+                    if (!input) return { addon: a, qty: 0 };
+                    const qty =
+                        input.type === "checkbox"
+                            ? Number(input.checked)
+                            : Math.min(
+                                  10,
+                                  Math.max(0, Math.floor(Number(input.value) || 0))
+                              );
+                    return { addon: a, qty };
+                })
+                .filter((x) => x.qty > 0);
+            return { pkg, care, addons };
+        }
+
+        function render() {
+            const { pkg, care, addons } = state();
+
+            let once = pkg.price;
+            let monthly = care?.monthly ?? 0;
+            let extraWeeks = 0;
+            const lines: [string, string][] = [
+                [pkg.name, euro.format(pkg.price)],
+            ];
+
+            for (const { addon, qty } of addons) {
+                const label = qty > 1 ? `${addon.name} × ${qty}` : addon.name;
+                const parts: string[] = [];
+                if (addon.once !== undefined) {
+                    once += addon.once * qty;
+                    parts.push(euro.format(addon.once * qty));
+                }
+                if (addon.monthly !== undefined) {
+                    monthly += addon.monthly * qty;
+                    parts.push(`${euro.format(addon.monthly * qty)}/mo`);
+                }
+                if (addon.note) parts.push(addon.note);
+                extraWeeks += (addon.weeks ?? 0) * qty;
+                lines.push([label, parts.join(" + ")]);
+            }
+
+            if (care) {
+                lines.push([
+                    `Care: ${care.name}`,
+                    `${euro.format(care.monthly)}/mo`,
+                ]);
+            }
+
+            const min = Math.ceil(pkg.weeks[0] + extraWeeks);
+            const max = Math.ceil(pkg.weeks[1] + extraWeeks);
+
+            const list = out("lines");
+            list.replaceChildren(
+                ...lines.map(([name, price]) => {
+                    const li = document.createElement("li");
+                    const a = document.createElement("span");
+                    const b = document.createElement("span");
+                    a.textContent = name;
+                    b.textContent = price;
+                    li.append(a, b);
+                    return li;
+                })
+            );
+
+            out("once").textContent = euro.format(once);
+            out("monthly").textContent = monthly ? euro.format(monthly) : "—";
+            out("weeks").textContent = `${min}–${max} weeks`;
+
+            out("live").textContent = `Live around ${liveWindow(
+                config.leadWeeks,
+                min,
+                max
+            )}, if we start within ${config.leadWeeks} weeks.`;
+            const phaseList = out("phases");
+            phaseList.replaceChildren(
+                ...phases(max).map((p) => {
+                    const li = document.createElement("li");
+                    li.style.flexGrow = String(p.weeks);
+                    li.textContent = `${p.name} · ${p.weeks}w`;
+                    return li;
+                })
+            );
+            out("plan").hidden = false;
+
+            out("bar").textContent = `From ${euro.format(once)}${
+                monthly ? ` + ${euro.format(monthly)}/mo` : ""
+            }`;
+            if (bar) bar.hidden = false;
+
+            const body = [
+                "Hi Maarten,",
+                "",
+                "I'd like a quote for:",
+                "",
+                ...lines.map(([n, p]) => `- ${n}: ${p}`),
+                "",
+                `Estimate: from ${euro.format(once)} one-off${
+                    monthly ? `, ${euro.format(monthly)} a month` : ""
+                }`,
+                `Planning: ${min}–${max} weeks`,
+                "",
+                "About my project:",
+                "",
+            ].join("\n");
+            send.href = `mailto:${config.email}?subject=${encodeURIComponent(
+                config.subject
+            )}&body=${encodeURIComponent(body)}`;
+
+            return { pkg, care, addons, once, monthly };
+        }
+
+        form.addEventListener("submit", (e) => e.preventDefault());
+
+        form.addEventListener("change", (e) => {
+            const target = e.target as HTMLInputElement;
+
+            if (target.name === "package") {
+                const pkg = config.packages.find((p) => p.id === target.value);
+                // Suggest the matching care plan until the visitor picks one
+                if (pkg && !careTouched) {
+                    const radio = form.querySelector<HTMLInputElement>(
+                        `#care-${pkg.care}`
+                    );
+                    if (radio) radio.checked = true;
+                }
+                track("estimator-package", { package: target.value });
+            } else if (target.name === "care") {
+                careTouched = true;
+                track("estimator-care", { care: target.value });
+            } else if (target.dataset.addon) {
+                const on =
+                    target.type === "checkbox"
+                        ? Number(target.checked)
+                        : Number(target.value) || 0;
+                track("estimator-addon", {
+                    addon: target.dataset.addon,
+                    value: on,
+                });
+            }
+            render();
+        });
+
+        form.addEventListener("input", (e) => {
+            if ((e.target as HTMLInputElement).type === "number") render();
+        });
+
+        send.addEventListener("click", () => {
+            const s = render();
+            track("estimator-send", {
+                package: s.pkg.id,
+                care: s.care?.id ?? "none",
+                addons: s.addons.map((a) => a.addon.id).join(",") || "none",
+                once: s.once,
+                monthly: s.monthly,
+            });
+        });
+
+        render();
+    }
+
+    document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+    .estimator {
+        display: grid;
+        gap: var(--space-l);
+        align-items: start;
+    }
+
+    @media (min-width: 64rem) {
+        .estimator {
+            grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+        }
+    }
+
+    .estimator__steps {
+        display: grid;
+        gap: var(--space-xl);
+        min-width: 0;
+    }
+
+    .step {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+    }
+
+    .step__title {
+        padding: 0;
+        margin-bottom: var(--space-s);
+        font-size: var(--step-1);
+        font-weight: 500;
+    }
+
+    .step__note {
+        max-width: 60ch;
+        margin: var(--space-s) 0 0;
+        font-size: var(--step--1);
+        line-height: 1.4;
+        color: var(--color-text-muted);
+    }
+
+    .step__note--top {
+        margin: 0 0 var(--space-s);
+    }
+
+    /* Selectable cards: the label stretches over the whole card */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: var(--space-s);
+    }
+
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-s);
+        padding: var(--space-s);
+        border: 1px solid var(--color-border);
+        border-radius: var(--space-2xs);
+        background: color-mix(in oklch, var(--color-text) 4%, var(--color-bg));
+        transition:
+            background-color 120ms ease,
+            border-color 120ms ease;
+    }
+
+    .card:hover {
+        border-color: var(--color-text-muted);
+    }
+
+    .card:has(input:checked) {
+        background: var(--color-text);
+        color: var(--color-bg);
+        border-color: var(--color-text);
+    }
+
+    .card:has(input:focus-visible) {
+        outline: 2px solid var(--color-accent);
+        outline-offset: var(--space-3xs);
+    }
+
+    .card__label {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3xs);
+        cursor: pointer;
+    }
+
+    .card__label::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    .card__name {
+        font-size: var(--step-1);
+        font-weight: 500;
+    }
+
+    .card__badge {
+        position: absolute;
+        top: var(--space-s);
+        right: var(--space-s);
+        font-size: var(--step--2);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        opacity: 0.7;
+    }
+
+    .card__for,
+    .card__meta {
+        font-size: var(--step--1);
+        line-height: 1.3;
+        opacity: 0.75;
+    }
+
+    .card__price {
+        margin-top: var(--space-2xs);
+        font-size: var(--step-3);
+        line-height: 1;
+    }
+
+    .card__from {
+        font-size: var(--step--1);
+    }
+
+    .card__items {
+        margin: 0;
+        padding: var(--space-s) 0 0;
+        list-style: none;
+        border-top: 1px solid currentColor;
+        font-size: var(--step--1);
+    }
+
+    .card__items li {
+        line-height: 1.35;
+        padding-left: var(--space-s);
+        text-indent: calc(var(--space-s) * -1);
+    }
+
+    .card__items li::before {
+        content: "✓";
+        display: inline-block;
+        width: var(--space-s);
+        text-indent: 0;
+    }
+
+    /* Add-ons */
+    .addons {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .addon {
+        display: grid;
+        grid-template-columns: 3.5rem minmax(0, 1fr);
+        gap: var(--space-3xs) var(--space-s);
+        align-items: baseline;
+        padding-block: var(--space-xs);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    @media (min-width: 40rem) {
+        .addon {
+            grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+        }
+    }
+
+    .addon__check {
+        width: var(--space-s);
+        height: var(--space-s);
+        justify-self: start;
+        accent-color: var(--color-text);
+    }
+
+    .addon__qty {
+        width: 3.5rem;
+        padding: var(--space-3xs) var(--space-3xs);
+        font: inherit;
+        font-size: var(--step--1);
+        color: var(--color-text);
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--space-3xs);
+    }
+
+    .addon__label {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3xs);
+        cursor: pointer;
+    }
+
+    .addon__name {
+        line-height: 1.2;
+    }
+
+    .addon__each {
+        color: var(--color-text-muted);
+    }
+
+    .addon__body {
+        font-size: var(--step--1);
+        line-height: 1.35;
+        color: var(--color-text-muted);
+    }
+
+    .addon__price {
+        grid-column: 2;
+        font-size: var(--step--1);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    @media (min-width: 40rem) {
+        .addon__price {
+            grid-column: 3;
+            text-align: right;
+        }
+    }
+
+    .addon input:focus-visible,
+    .none input:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: var(--space-3xs);
+    }
+
+    .none {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2xs);
+        margin-top: var(--space-s);
+        font-size: var(--step--1);
+    }
+
+    .none input {
+        accent-color: var(--color-text);
+    }
+
+    /* Summary */
+    .summary {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-s);
+        padding: var(--space-m);
+        border: 1px solid var(--color-border);
+        border-radius: var(--space-2xs);
+        scroll-margin-top: var(--space-l);
+    }
+
+    @media (min-width: 64rem) {
+        .summary {
+            position: sticky;
+            top: var(--space-l);
+        }
+    }
+
+    .summary__title {
+        margin: 0;
+        font-size: var(--step-1);
+        font-weight: 500;
+    }
+
+    .summary__lines {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--step--1);
+    }
+
+    .summary__lines :global(li) {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-s);
+        padding-block: var(--space-3xs);
+        border-bottom: 1px solid var(--color-border);
+        line-height: 1.3;
+    }
+
+    .summary__lines :global(li span:last-child) {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text-muted);
+    }
+
+    .summary__totals {
+        display: grid;
+        gap: var(--space-2xs);
+        margin: 0;
+    }
+
+    .summary__totals div {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-s);
+    }
+
+    .summary__totals dt {
+        font-size: var(--step--1);
+        color: var(--color-text-muted);
+    }
+
+    .summary__totals dd {
+        margin: 0;
+        font-size: var(--step-1);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .summary__totals div:first-child dd {
+        font-size: var(--step-3);
+    }
+
+    .plan__live {
+        margin: 0 0 var(--space-2xs);
+        font-size: var(--step--1);
+        line-height: 1.35;
+    }
+
+    .plan__bar {
+        display: flex;
+        gap: 2px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--step--2);
+    }
+
+    .plan__bar :global(li) {
+        flex-basis: auto;
+        padding: var(--space-3xs) var(--space-2xs);
+        white-space: nowrap;
+        background: color-mix(in oklch, var(--color-text) 12%, var(--color-bg));
+    }
+
+    .plan__bar :global(li:first-child) {
+        border-radius: var(--space-3xs) 0 0 var(--space-3xs);
+    }
+
+    .plan__bar :global(li:last-child) {
+        border-radius: 0 var(--space-3xs) var(--space-3xs) 0;
+    }
+
+    .summary__send {
+        display: inline-flex;
+        justify-content: center;
+        padding: var(--space-2xs) var(--space-s);
+        border-radius: 100vw;
+        background: var(--color-text);
+        color: var(--color-bg);
+        font-size: var(--step--1);
+        font-weight: 500;
+        text-decoration: none;
+        transition: opacity 120ms ease;
+    }
+
+    .summary__send:hover {
+        opacity: 0.85;
+    }
+
+    .summary__send:focus-visible,
+    .bar:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: var(--space-3xs);
+    }
+
+    .summary__small {
+        margin: 0;
+        font-size: var(--step--2);
+        line-height: 1.35;
+        color: var(--color-text-muted);
+    }
+
+    /* Mobile: sticky total while scrolling through the steps */
+    .bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 3;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-s);
+        margin-inline: calc(var(--space-s) * -1);
+        padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-s);
+        background: var(--color-text);
+        color: var(--color-bg);
+        font-size: var(--step--1);
+        text-decoration: none;
+    }
+
+    .bar[hidden] {
+        display: none;
+    }
+
+    .bar__total {
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 64rem) {
+        .bar {
+            display: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .card,
+        .summary__send {
+            transition: none;
+        }
+    }
+</style>

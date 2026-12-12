@@ -1,0 +1,237 @@
+# Content for /services. Prices excl. VAT. Plan limits checked December 2026.
+title: Websites
+subtitle: Fast, accessible websites you can edit yourself. Designed and built in Rotterdam, looked after for as long as you need.
+metaDescription: How I design, build and maintain websites with Astro, Sanity and Netlify. What every site includes, what it costs and what the care plans cover.
+cta:
+  label: Start a project
+  subject: New website
+
+intro: |
+  I design and build websites for independents, studios and small businesses. No page builders, no plugin soup, no surprise invoices. Just a fast site that is easy to edit, easy to find and still runs smoothly years from now.
+
+  You get one person from first sketch to launch, and after launch I stay on to keep things updated, secure and online.
+
+stackTitle: What I build with
+stack:
+  - name: Astro
+    role: Framework
+    url: https://astro.build
+    body: The site itself. Astro sends plain HTML to the browser and only adds JavaScript where it actually does something. That makes pages load fast, score well in Google and work on any device.
+    specs:
+      - Always the latest Astro version
+      - Static or server-rendered, whatever the page needs
+      - No database or WordPress-style plugins to patch
+  - name: Sanity
+    role: CMS
+    url: https://www.sanity.io
+    body: Where you edit your content. A clean editor with live preview of the page you are working on, structured content and image cropping that keeps the important part in view. I add a short manual right inside the editor.
+    specs:
+      - "Free plan: 20 users, 10,000 documents, 100 GB assets and 100 GB bandwidth a month"
+      - "1M CDN and 250k API requests a month, 3 days of change history"
+      - "Growth plan ($15 per user a month) adds editor roles, comments, scheduled publishing and 90 days of history"
+      - Almost every site I build runs on the free plan
+  - name: Netlify
+    role: Hosting
+    url: https://www.netlify.com
+    body: Fast hosting on a global CDN with SSL, deploy previews and a built-in contact form. Every change is first checked on a private preview before it goes live.
+    specs:
+      - "Free plan: 300 credits, custom domain and SSL included"
+      - "Personal plan ($9 a month) for sites with more traffic or frequent publishing"
+      - Hosting is included in every care plan
+  - name: Umami
+    role: Statistics
+    url: https://umami.is
+    body: Privacy-friendly visitor statistics. No cookies, no personal data, so no cookie banner. You see your numbers right inside the CMS.
+    specs:
+      - "Free plan: 100,000 events a month, 6 months of data"
+      - "Pro plan ($20 a month): 1M events, 2 years of data"
+      - "Need Google Analytics? Possible, but only after visitor consent"
+
+featuresTitle: Included in every site
+features:
+  - title: Fast by default
+    body: Lightweight pages, optimised images in modern formats and responsive sizes.
+  - title: Accessible
+    body: Built to WCAG 2.2 AA. Keyboard navigation, visible focus, enough contrast, respect for reduced motion.
+  - title: Privacy first (GDPR)
+    body: No banner up front. Video and other embeds only load after a click. Statistics without cookies.
+  - title: Findable
+    body: Meta tags, social share images, structured data, sitemap, robots.txt and llms.txt, so search engines and AI assistants understand your site.
+  - title: Edit it yourself
+    body: Sanity Studio with live preview, site settings for menu, footer and SEO, and a built-in manual.
+  - title: Light and dark
+    body: Follows the visitor's system setting, with an optional toggle.
+  - title: Fluid design
+    body: Type and spacing scale smoothly from phone to large screen, with no awkward breakpoints.
+  - title: Safe changes
+    body: Every change is tested on a preview first and released in bundles. Code lives in Git, your content is backed up.
+  - title: Yours to keep
+    body: The code and content belong to you. If you ever leave, you get the full repository and a content export.
+
+processTitle: How it works
+process:
+  - title: Intro
+    body: A call or coffee about what you need, who it is for and what it should do. You get a fixed quote.
+  - title: Design
+    body: A clear structure and a design in your style, shared as a clickable prototype. Revision rounds depend on the package, extra rounds go in strips.
+  - title: Build
+    body: I build the site on a private preview, so you can click through and give feedback.
+  - title: Launch
+    body: Content in, domain connected, statistics on. You get a short handover of the CMS.
+  - title: Care
+    body: A care plan keeps the site updated, backed up and online.
+
+estimatorTitle: Put your site together
+estimatorIntro: Pick a starting point, add what you need and choose a care plan. You'll see an estimate and a rough planning on the right. Send it over and I'll come back with a fixed quote.
+leadWeeks: 2
+
+packagesTitle: 1. Design & build
+packages:
+  - id: essentials
+    name: Essentials
+    for: A one-pager or up to 3 pages
+    price: 1750
+    weeks: [2, 3]
+    care: personal
+    items:
+      - Layouts from a proven set, styled with your colours and type
+      - Up to 3 pages
+      - 1 revision round
+      - Sanity CMS with built-in manual
+  - id: custom
+    name: Custom
+    for: A site designed around your brand
+    price: 4950
+    weeks: [4, 6]
+    care: studio
+    featured: true
+    items:
+      - Custom design
+      - Up to 5 page templates
+      - CMS structured around your content
+      - 2 revision rounds
+  - id: customplus
+    name: Custom+
+    for: Larger sites with more moving parts
+    price: 8950
+    weeks: [6, 10]
+    care: business
+    items:
+      - Custom design
+      - Up to 10 page templates
+      - Custom section types and interaction
+      - 3 revision rounds
+
+addonsTitle: 2. Add-ons
+addons:
+  - id: template
+    name: Extra page template
+    body: A new page layout, designed and built.
+    once: 595
+    weeks: 0.5
+    quantity: true
+  - id: form
+    name: Extra form
+    body: Another form, with an email notification.
+    once: 250
+  - id: newsletter
+    name: Newsletter signup
+    body: Connected to Mailchimp or Laposta.
+    once: 395
+  - id: blog
+    name: Blog or news section
+    body: Overview, article page and categories in the CMS.
+    once: 750
+    weeks: 1
+  - id: multilingual
+    name: Multilingual
+    body: Language switch and a second language in the CMS. Translation not included.
+    once: 950
+    weeks: 1
+  - id: stats
+    name: Extended statistics
+    body: Umami on my Pro plan, with goals and funnels set up. Two years of data.
+    once: 150
+    monthly: 15
+  - id: sanitygrowth
+    name: Sanity Growth
+    body: Editor roles, comments, scheduled publishing and a private dataset. Set up for free.
+    note: at cost, $15 per user a month
+addonsNote: Content entry is billed in strips. Copywriting, photography and logo design on request.
+
+careTitle: 3. Care plan
+careIntro: Hosting and maintenance after launch. Monthly, or yearly with two months free.
+careNone: No care plan, I'll host it myself
+
+plans:
+  - id: personal
+    name: Personal
+    for: Freelancer or artist, a simple one-pager
+    monthly: 19
+    yearly: 190
+    items:
+      - Hosting, SSL, CDN and contact form
+      - Sanity CMS
+      - Updates once a year
+      - Security fixes with the next update
+      - Monthly content backup
+      - Uptime monitoring
+      - "Response: 2 working days if the site is down"
+  - id: studio
+    name: Studio
+    for: Portfolio, agency or studio
+    monthly: 39
+    yearly: 390
+    items:
+      - Hosting, SSL, CDN and contact form
+      - Sanity CMS
+      - Updates twice a year
+      - Security fixes within 5 working days
+      - Monthly content backup
+      - Uptime monitoring
+      - "Response: 1 working day if the site is down"
+  - id: business
+    name: Business
+    for: Small and medium businesses
+    monthly: 69
+    yearly: 690
+    items:
+      - Hosting, SSL, CDN and contact form
+      - Sanity CMS
+      - Updates four times a year
+      - Security fixes within 2 working days
+      - Weekly content backup
+      - Uptime monitoring
+      - "Response: 4 working hours if the site is down"
+      - 10% extra on strip cards
+
+stripsTitle: Changes and extras
+stripsIntro: Care plans don't include hours for changes. For those there's a strip card. One strip is 15 minutes of work, and I always tell you up front how many strips a job takes. Larger work, like a new section type or a redesign, gets its own quote.
+strips:
+  - name: Small
+    strips: 10
+    price: 250
+  - name: Medium
+    strips: 20
+    price: 475
+  - name: Large
+    strips: 40
+    price: 900
+stripsNote: Cards are valid for 12 months. Without a card, a strip costs €25, invoiced monthly.
+
+faqTitle: Good to know
+faq:
+  - q: Do I pay Sanity, Netlify or Umami separately?
+    a: Usually not. Almost every site fits within the free plans, and hosting is part of the care plan. Only if a site outgrows them, for example lots of traffic or many editors, do we discuss a paid plan first.
+  - q: Can I edit everything myself?
+    a: Text, images, pages, menu, footer and SEO, yes. New features or new section types are a job for me.
+  - q: What if I want to leave?
+    a: You get the full source code and a content export. No lock-in.
+  - q: How long does a project take?
+    a: A one-pager can be live in a few weeks. Larger sites depend on content and feedback rounds. You get a planning with the quote.
+
+finePrint:
+  - All prices excl. VAT. Build prices are starting points; you get a fixed quote after the intro.
+  - Prices of Sanity, Netlify and Umami are in US dollars, set by those companies and may change.
+  - On Sanity's free plan the dataset is public. Published content can be read through the Sanity API by anyone who knows the project ID. Drafts stay private. Need private content? That takes the Growth plan.
+  - Care plans run for 12 months, then renew yearly with one month notice.

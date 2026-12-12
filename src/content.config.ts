@@ -86,4 +86,73 @@ const seo = defineCollection({
   }),
 });
 
-export const collections = { footer, feed, main, marquee, seo };
+const titled = z.object({ title: z.string(), body: z.string() });
+
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,json}', base: './src/content/services' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    metaDescription: z.string(),
+    cta: z.object({ label: z.string(), subject: z.string() }),
+    intro: z.string(),
+    stackTitle: z.string(),
+    stack: z.array(z.object({
+      name: z.string(),
+      role: z.string(),
+      url: z.string().url(),
+      body: z.string(),
+      specs: z.array(z.string()),
+    })),
+    featuresTitle: z.string(),
+    features: z.array(titled),
+    processTitle: z.string(),
+    process: z.array(titled),
+    estimatorTitle: z.string(),
+    estimatorIntro: z.string(),
+    leadWeeks: z.number(),
+    packagesTitle: z.string(),
+    packages: z.array(z.object({
+      id: z.string(),
+      name: z.string(),
+      for: z.string(),
+      price: z.number(),
+      weeks: z.tuple([z.number(), z.number()]),
+      care: z.string(),
+      featured: z.boolean().optional(),
+      items: z.array(z.string()),
+    })),
+    addonsTitle: z.string(),
+    addons: z.array(z.object({
+      id: z.string(),
+      name: z.string(),
+      body: z.string(),
+      once: z.number().optional(),
+      monthly: z.number().optional(),
+      weeks: z.number().optional(),
+      quantity: z.boolean().optional(),
+      note: z.string().optional(),
+    })),
+    addonsNote: z.string(),
+    careTitle: z.string(),
+    careIntro: z.string(),
+    careNone: z.string(),
+    plans: z.array(z.object({
+      id: z.string(),
+      name: z.string(),
+      for: z.string(),
+      monthly: z.number(),
+      yearly: z.number(),
+      items: z.array(z.string()),
+    })),
+    stripsTitle: z.string(),
+    stripsIntro: z.string(),
+    strips: z.array(z.object({ name: z.string(), strips: z.number(), price: z.number() })),
+    stripsNote: z.string(),
+    faqTitle: z.string(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })),
+    finePrint: z.array(z.string()),
+  }),
+});
+
+export const collections = { footer, feed, main, marquee, seo, services };
