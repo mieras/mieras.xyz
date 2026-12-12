@@ -193,6 +193,8 @@ const paragraphs = (text: string) =>
         --services-measure: 60ch;
         padding-inline: var(--space-s);
         padding-block: var(--space-xl) var(--space-2xl);
+        /* Safety net against sideways scroll on iOS; clip keeps sticky working */
+        overflow-x: clip;
     }
 
     /* Hero */
