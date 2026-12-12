@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- `/services` on iOS: no sideways scroll (add-on prices and planning bar wrap, page clips overflow), custom checkboxes and radio with good contrast in dark mode, aligned with the add-on title; quantity field normalises input like "03"
+
 ---
 
 ## 2026-12-12
