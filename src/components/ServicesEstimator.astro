@@ -22,8 +22,11 @@ const euro = new Intl.NumberFormat("en-IE", {
     maximumFractionDigits: 0,
 });
 
-const defaultPackage = d.packages.find((p) => p.featured) ?? d.packages[0];
-const defaultCare = d.plans.find((p) => p.id === defaultPackage.care);
+// Start with the first starting point selected, so the estimate is real from the start
+const defaultType = d.types[0];
+const defaultPackage =
+    d.packages.find((p) => p.id === defaultType.package) ?? d.packages[0];
+const defaultCare = d.plans.find((p) => p.id === defaultType.care);
 
 const config = {
     texts: { success: d.detailsSuccess, error: d.detailsError },
@@ -111,6 +114,7 @@ const config = {
                                 name="type"
                                 id={`type-${t.id}`}
                                 value={t.id}
+                                checked={t.id === defaultType.id}
                             />
                             <label class="type__label" for={`type-${t.id}`}>
                                 <span class="type__name">{t.name}</span>
@@ -1059,7 +1063,7 @@ const config = {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         min-width: 0;
-        container-type: inline-size;
+        container: steps / inline-size;
     }
 
     /* Vertical progress stepper: marker + line on the left, step on the right */
@@ -1129,7 +1133,11 @@ const config = {
     }
 
     .step[data-done] .step__marker::after {
-        content: "✓";
+        content: "";
+        width: 60%;
+        height: 60%;
+        background: currentColor;
+        mask: var(--icon-check) center / contain no-repeat;
     }
 
     .step__body {
@@ -1409,7 +1417,10 @@ const config = {
     }
 
     .card {
+        --card-line: color-mix(in oklch, currentColor 20%, transparent);
+
         position: relative;
+        container: card / inline-size;
         display: flex;
         flex-direction: column;
         gap: var(--space-s);
@@ -1456,30 +1467,30 @@ const config = {
         font-weight: 500;
     }
 
-    /* Pill on the top edge, so it never collides with the name in narrow cards */
     .card__badge {
         position: absolute;
-        top: 0;
-        left: var(--space-s);
-        translate: 0 -50%;
-        padding: 0.15em var(--space-2xs);
-        border-radius: 100vw;
-        background: var(--color-text);
-        color: var(--color-bg);
+        top: var(--space-s);
+        right: var(--space-s);
         font-size: var(--step--2);
         letter-spacing: 0.04em;
         text-transform: uppercase;
+        opacity: 0.7;
+    }
+
+    /* Narrow card: the badge moves above the name instead of over it */
+    @container card (width < 20rem) {
+        .card__badge {
+            position: static;
+            order: -1;
+        }
+
+        .card__price {
+            font-size: var(--step-2);
+        }
+    }
+
+    .card__price {
         white-space: nowrap;
-    }
-
-    .card:has(input:checked) .card__badge {
-        background: var(--color-bg);
-        color: var(--color-text);
-        box-shadow: 0 0 0 1px var(--color-text);
-    }
-
-    .cards {
-        padding-top: var(--space-2xs);
     }
 
     .card__for,
@@ -1503,7 +1514,7 @@ const config = {
         margin: 0;
         padding: var(--space-s) 0 0;
         list-style: none;
-        border-top: 1px solid currentColor;
+        border-top: 1px solid var(--card-line);
         font-size: var(--step--1);
     }
 
@@ -1514,10 +1525,15 @@ const config = {
     }
 
     .card__items li::before {
-        content: "✓";
+        content: "";
         display: inline-block;
-        width: var(--space-s);
+        width: 0.9em;
+        height: 0.9em;
+        margin-right: calc(var(--space-s) - 0.9em);
+        vertical-align: -0.1em;
         text-indent: 0;
+        background: currentColor;
+        mask: var(--icon-check) center / contain no-repeat;
     }
 
     /* Three side by side when they fit */
@@ -1528,7 +1544,7 @@ const config = {
     }
 
     /* One column with room to spare: name and price left, inclusions right */
-    @container (34rem <= width < 40rem) {
+    @container steps (34rem <= width < 40rem) {
         .card {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1539,7 +1555,7 @@ const config = {
         .card__items {
             padding: 0 0 0 var(--space-m);
             border-top: 0;
-            border-left: 1px solid currentColor;
+            border-left: 1px solid var(--card-line);
         }
 
     }
@@ -1602,7 +1618,11 @@ const config = {
     }
 
     input:checked + .box::after {
-        content: "✓";
+        content: "";
+        width: 80%;
+        height: 80%;
+        background: currentColor;
+        mask: var(--icon-check) center / contain no-repeat;
     }
 
     input:focus-visible + .box {

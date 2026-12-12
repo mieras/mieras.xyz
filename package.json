@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@astrojs/netlify": "^8.2.10",
+    "@hackernoon/pixel-icon-library": "^1.1.0",
     "@netlify/blobs": "^11.1.5",
     "astro": "^7.4.1",
     "gsap": "^3.15.0",

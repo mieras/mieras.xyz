@@ -6,6 +6,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ServicesEstimator from "../components/ServicesEstimator.astro";
 import { getEntry } from "astro:content";
+import { iconVars } from "../lib/pixel-icons";
 
 const entry = await getEntry("services", "services");
 const main = await getEntry("main", "main");
@@ -34,23 +35,22 @@ const paragraphs = (text: string) =>
 >
     <Header />
 
-    <main id="main" class="services">
-        <div class="services__top">
-        <header class="services__hero">
+    <main id="main" class="services" style={iconVars}>
+        <header class="services__top">
             <h1 class="services__title">{d.heading}</h1>
-            <p class="services__subtitle">{d.subtitle}</p>
-            <a
-                class="services__cta"
-                href="#pricing"
-                data-umami-event="services-cta"
-                data-umami-event-position="hero">{d.heroCta}</a
-            >
-        </header>
-
+            <div class="services__hero">
+                <p class="services__subtitle">{d.subtitle}</p>
+                <a
+                    class="services__cta"
+                    href="#pricing"
+                    data-umami-event="services-cta"
+                    data-umami-event-position="hero">{d.heroCta}</a
+                >
+            </div>
         <div class="services__intro">
             {paragraphs(d.intro).map((p) => <p>{p}</p>)}
         </div>
-        </div>
+        </header>
 
         <section class="services__section" aria-labelledby="stack-heading">
             <div class="services__side">
@@ -237,7 +237,10 @@ const paragraphs = (text: string) =>
     }
 
     .services__title {
-        margin: 0;
+        grid-column: 1 / -1;
+        max-width: 18ch;
+        margin: 0 0 var(--space-m);
+        text-wrap: balance;
         font-size: var(--step-5);
         font-weight: 500;
         line-height: 0.95;
@@ -531,9 +534,38 @@ const paragraphs = (text: string) =>
     }
 
     .faq__item summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-s);
         padding-block: var(--space-2xs);
         cursor: pointer;
         line-height: 1.3;
+        list-style: none;
+    }
+
+    .faq__item summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq__item summary::after {
+        content: "";
+        flex: none;
+        width: 1em;
+        height: 1em;
+        background: currentColor;
+        mask: var(--icon-chevron-down) center / contain no-repeat;
+        transition: rotate 150ms ease;
+    }
+
+    .faq__item[open] summary::after {
+        rotate: 180deg;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .faq__item summary::after {
+            transition: none;
+        }
     }
 
     .faq__item p {
