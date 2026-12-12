@@ -56,7 +56,9 @@ features:
   - title: Privacy first (GDPR)
     body: No banner up front. Video and other embeds only load after a click. Statistics without cookies.
   - title: Findable
-    body: Meta tags, social share images, structured data, sitemap, robots.txt and llms.txt, so search engines and AI assistants understand your site.
+    body: Meta tags, social share images, structured data (JSON-LD), a sitemap and clean URLs, so search engines understand your site.
+  - title: Ready for AI search
+    body: An llms.txt summary of your site and robots rules that let ChatGPT, Claude and Perplexity find and quote your pages. Training AI models on your content stays off.
   - title: Edit it yourself
     body: Sanity Studio with live preview, site settings for menu, footer and SEO, and a built-in manual.
   - title: Light and dark
