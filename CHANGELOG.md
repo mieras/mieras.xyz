@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `/services` wizard step 0 "What are you making?" (personal, studio, business, not sure) that presets package, add-ons and care plan; Umami event `estimator-type`
+
 ---
 
 ## 2026-12-12
