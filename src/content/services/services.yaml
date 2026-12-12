@@ -1,5 +1,7 @@
 # Content for /services. Prices excl. VAT. Plan limits checked December 2026.
 title: Websites
+heading: Let's build your new website
+heroCta: Get a quote
 subtitle: Fast, accessible websites you can edit yourself. Designed and built in Rotterdam, looked after for as long as you need.
 metaDescription: How I design, build and maintain websites with Astro, Sanity and Netlify. What every site includes, what it costs and what the care plans cover.
 cta:
@@ -12,6 +14,7 @@ intro: |
   You get one person from first sketch to launch, and after launch I stay on to keep things updated, secure and online.
 
 stackTitle: What I build with
+stackIntro: A small set of proven tools, picked for speed, ease of use and low running costs.
 stack:
   - name: Astro
     role: Framework
@@ -48,6 +51,7 @@ stack:
       - "Need Google Analytics? Possible, but only after visitor consent"
 
 featuresTitle: Included in every site
+featuresIntro: No upsells for the basics. Every site I build gets all of this, from the smallest to the largest.
 features:
   - title: Fast by default
     body: Lightweight pages, optimised images in modern formats and responsive sizes.
@@ -71,6 +75,7 @@ features:
     body: The code and content belong to you. If you ever leave, you get the full repository and a content export.
 
 processTitle: How it works
+processIntro: From the first chat to launch day, and I stick around after.
 process:
   - title: Intro
     body: A call or coffee about what you need, who it is for and what it should do. You get a fixed quote.
@@ -84,7 +89,7 @@ process:
     body: A care plan keeps the site updated, backed up and online.
 
 estimatorTitle: Put your site together
-estimatorIntro: Tell me what you're making, adjust the package, add what you need and choose a care plan. You'll see an estimate and a rough planning on the right. Send it over and I'll come back with a fixed quote.
+estimatorIntro: Tell me what you're making, adjust the package, add what you need and choose a care plan. You'll see an estimate and a rough planning as you go. Send it over and I'll come back with a fixed quote.
 leadWeeks: 2
 
 typesTitle: What are you making?
@@ -190,8 +195,19 @@ addons:
 addonsNote: Content entry is billed in strips. Copywriting, photography and logo design on request.
 
 careTitle: Care plan
-careIntro: Hosting and maintenance after launch. Monthly, or yearly with two months free.
-careNone: No care plan, I'll host it myself
+careIntro: Every site comes with a care plan. It's part of the deal, so your site stays fast, safe and online. Monthly, or yearly with two months free.
+
+detailsTitle: Your details
+detailsIntro: Leave your details and your estimate comes along. I'll get back to you with a fixed quote and a planning.
+detailsTiming:
+  - As soon as possible
+  - Within 3 months
+  - Later this year
+  - Just exploring
+detailsPrivacy: I only use your details to reply to this request. Submissions are stored with Netlify (EU-US Data Privacy Framework) and deleted after 90 days.
+detailsSubmit: Send request
+detailsSuccess: Thanks, your request is on its way. I'll get back to you with a fixed quote and a planning.
+detailsError: Sending didn't work. Please try again, or email me at
 
 plans:
   - id: personal
@@ -250,6 +266,7 @@ strips:
 stripsNote: Cards are valid for 12 months. Without a card, a strip costs €25, invoiced monthly.
 
 faqTitle: Good to know
+faqIntro: The questions I get asked most.
 faq:
   - q: Do I pay Sanity, Netlify or Umami separately?
     a: Usually not. Almost every site fits within the free plans, and hosting is part of the care plan. Only if a site outgrows them, for example lots of traffic or many editors, do we discuss a paid plan first.

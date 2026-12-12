@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Pixel Icon Library (`@hackernoon/pixel-icon-library`, MIT) for the checks and FAQ chevron on `/services`, as CSS masks via `src/lib/pixel-icons.ts`
+- `/services` request form: step 5 "Your details" sends the estimate plus contact details via Netlify Forms (`estimate`, registered in `public/__forms.html`); honeypot, privacy note, Umami event `estimator-submit` without personal data
 - "Ready for AI search" feature on `/services` (llms.txt, robots rules for AI answers, no training)
 - Text link to `/services` after the homepage studio intro
 - `/services` wizard step 0 "What are you making?" (personal, studio, business, not sure) that presets package, add-ons and care plan; Umami event `estimator-type`
@@ -21,6 +23,13 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- `/services` estimate block is inverted; its button opens the details step, email stays as fallback link
+- `/services` desktop layout is 50/50 like the homepage: section title and intro on the left, sticky until the next section; the estimate sits sticky beside the wizard steps (container queries inside)
+- `/services` hero reads "Let's build your new website" with a "Get a quote" button; section titles are real headings with a subtitle and a line on top, so both columns align
+- `/services` estimate sits in the left column on desktop, sticky right below the section title and intro; on mobile it follows the last step
+- `/services` "What are you making?" in 2 columns; package and care plan cards in 3 columns when they fit, otherwise 1; card dividers at 20% opacity
+- `/services` hero title spans the full width (balanced, max 18ch); subtitle and intro start at the same height below it
+- `/services` wizard starts with "A personal site" selected, so the estimate is real from the start
 - `/services` is public: indexable, in the sitemap and in `llms.txt`
 
 ### Fixed
@@ -28,6 +37,10 @@ All notable changes to this project are documented here.
 - `/services` cards wider than the screen on iOS Safari: all wizard grid tracks are `minmax(0, 1fr)`, cards stack on mobile, two columns from 40rem, three from 90rem
 - `/services` on iOS: no sideways scroll (add-on prices and planning bar wrap, page clips overflow), custom checkboxes and radio with good contrast in dark mode, aligned with the add-on title; quantity field normalises input like "03"
 - Netlify `ignore` rule always builds production: release merges were canceled as "no content change" because staging had the same tree
+
+### Removed
+
+- `/services` "No care plan" option: a care plan is part of every site
 
 ---
 
