@@ -35,6 +35,7 @@ const paragraphs = (text: string) =>
     <Header />
 
     <main id="main" class="services">
+        <div class="services__top">
         <header class="services__hero">
             <h1 class="services__title">{d.title}</h1>
             <p class="services__subtitle">{d.subtitle}</p>
@@ -49,9 +50,13 @@ const paragraphs = (text: string) =>
         <div class="services__intro">
             {paragraphs(d.intro).map((p) => <p>{p}</p>)}
         </div>
+        </div>
 
         <section class="services__section" aria-labelledby="stack-heading">
-            <h2 id="stack-heading" class="services__cat">{d.stackTitle}</h2>
+            <div class="services__side">
+                <h2 id="stack-heading" class="services__cat">{d.stackTitle}</h2>
+            </div>
+            <div class="services__body">
             <ul class="stack" role="list">
                 {
                     d.stack.map((tool) => (
@@ -72,12 +77,16 @@ const paragraphs = (text: string) =>
                     ))
                 }
             </ul>
+            </div>
         </section>
 
         <section class="services__section" aria-labelledby="features-heading">
-            <h2 id="features-heading" class="services__cat">
-                {d.featuresTitle}
-            </h2>
+            <div class="services__side">
+                <h2 id="features-heading" class="services__cat">
+                    {d.featuresTitle}
+                </h2>
+            </div>
+            <div class="services__body">
             <ul class="features" role="list">
                 {
                     d.features.map((f) => (
@@ -88,12 +97,16 @@ const paragraphs = (text: string) =>
                     ))
                 }
             </ul>
+            </div>
         </section>
 
         <section class="services__section" aria-labelledby="process-heading">
-            <h2 id="process-heading" class="services__cat">
-                {d.processTitle}
-            </h2>
+            <div class="services__side">
+                <h2 id="process-heading" class="services__cat">
+                    {d.processTitle}
+                </h2>
+            </div>
+            <div class="services__body">
             <ol class="process">
                 {
                     d.process.map((step) => (
@@ -104,25 +117,31 @@ const paragraphs = (text: string) =>
                     ))
                 }
             </ol>
+            </div>
         </section>
 
         <section
-            class="services__section"
+            class="services__section services__section--pricing"
             id="pricing"
             aria-labelledby="estimator-heading"
         >
-            <h2 id="estimator-heading" class="services__cat">
-                {d.estimatorTitle}
-            </h2>
-            <p class="services__lead" id="estimator-intro">
-                {d.estimatorIntro}
-            </p>
-            <ServicesEstimator data={d} email={email} />
+            <!-- Heading + intro sit in the estimator's left column -->
+            <ServicesEstimator data={d} email={email}>
+                <h2 id="estimator-heading" class="services__cat">
+                    {d.estimatorTitle}
+                </h2>
+                <p class="services__lead" id="estimator-intro">
+                    {d.estimatorIntro}
+                </p>
+            </ServicesEstimator>
         </section>
 
         <section class="services__section" aria-labelledby="strips-heading">
-            <h2 id="strips-heading" class="services__cat">{d.stripsTitle}</h2>
-            <p class="services__lead">{d.stripsIntro}</p>
+            <div class="services__side">
+                <h2 id="strips-heading" class="services__cat">{d.stripsTitle}</h2>
+                <p class="services__lead">{d.stripsIntro}</p>
+            </div>
+            <div class="services__body">
             <table class="strips">
                 <caption class="visually-hidden">Strip cards</caption>
                 <thead>
@@ -152,10 +171,14 @@ const paragraphs = (text: string) =>
                 </tbody>
             </table>
             <p class="services__note">{d.stripsNote}</p>
+            </div>
         </section>
 
         <section class="services__section" aria-labelledby="faq-heading">
-            <h2 id="faq-heading" class="services__cat">{d.faqTitle}</h2>
+            <div class="services__side">
+                <h2 id="faq-heading" class="services__cat">{d.faqTitle}</h2>
+            </div>
+            <div class="services__body">
             <div class="faq">
                 {
                     d.faq.map((item) => (
@@ -169,6 +192,7 @@ const paragraphs = (text: string) =>
             <ul class="services__fine" role="list">
                 {d.finePrint.map((line) => <li>{line}</li>)}
             </ul>
+            </div>
         </section>
 
         <section class="services__outro" aria-label="Contact">
@@ -191,7 +215,7 @@ const paragraphs = (text: string) =>
 <style>
     .services {
         --services-measure: 60ch;
-        padding-inline: var(--space-s);
+        padding-inline: var(--space-xs);
         padding-block: var(--space-xl) var(--space-2xl);
         /* Safety net against sideways scroll on iOS; clip keeps sticky working */
         overflow-x: clip;
@@ -261,6 +285,44 @@ const paragraphs = (text: string) =>
         margin-top: var(--space-s);
     }
 
+    /*
+     * Desktop: 50/50 like the homepage. Left the section title and intro,
+     * sticky until the next section; right the content.
+     */
+    .services__top,
+    .services__section:not(.services__section--pricing) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 55rem) {
+        .services__top,
+        .services__section:not(.services__section--pricing) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: var(--space-xs);
+            align-items: start;
+        }
+
+        .services__side {
+            position: sticky;
+            top: 0;
+        }
+
+        .services__side .services__cat {
+            position: static;
+        }
+
+        .services__side .services__lead {
+            margin-bottom: 0;
+            padding-right: 1ch;
+        }
+    }
+
+    .services__body {
+        min-width: 0;
+        container-type: inline-size;
+    }
+
     /* Sections share the feed's sticky category heading */
     .services__section + .services__section {
         margin-top: var(--space-xl);
@@ -312,12 +374,18 @@ const paragraphs = (text: string) =>
         padding-top: 0;
     }
 
-    @media (min-width: 56rem) {
+    @container (min-width: 36rem) {
         .stack__row {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(
-                    0,
-                    2fr
-                );
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        }
+
+        .stack__name {
+            grid-row: span 2;
+        }
+
+        .stack__body,
+        .stack__specs {
+            grid-column: 2;
         }
     }
 

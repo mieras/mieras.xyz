@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 ### Changed
 
 - `/services` estimate block is inverted; its button opens the details step, email stays as fallback link
+- `/services` desktop layout is 50/50 like the homepage: section title and intro on the left, sticky until the next section; the estimate sits sticky beside the wizard steps (container queries inside)
 
 ---
 

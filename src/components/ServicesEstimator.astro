@@ -77,6 +77,8 @@ const config = {
         set:html={JSON.stringify(config)}
     />
 
+    <slot />
+
     <div class="estimator__steps">
         <div class="step" data-step="type">
             <span class="step__marker" aria-hidden="true">
@@ -1013,16 +1015,26 @@ const config = {
      * Every grid track is minmax(0, 1fr): Safari sizes auto tracks by the
      * min-content of nested grids and fieldsets, which pushed cards off-screen.
      */
+    /*
+     * Slotted section heading + intro come first. Desktop (50/50 like the
+     * homepage): heading, intro and estimate in the left column, steps right.
+     */
     .estimator {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-l);
         align-items: start;
     }
 
-    @media (min-width: 64rem) {
+    @media (min-width: 55rem) {
         .estimator {
-            grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: auto auto 1fr;
+            column-gap: var(--space-xs);
+        }
+
+        .estimator__steps {
+            grid-column: 2;
+            grid-row: 1 / -1;
         }
     }
 
@@ -1030,6 +1042,7 @@ const config = {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         min-width: 0;
+        container-type: inline-size;
     }
 
     /* Vertical progress stepper: marker + line on the left, step on the right */
@@ -1043,7 +1056,7 @@ const config = {
         padding-bottom: var(--space-xl);
     }
 
-    @media (min-width: 40rem) {
+    @container (min-width: 36rem) {
         .step {
             column-gap: var(--space-s);
         }
@@ -1163,7 +1176,7 @@ const config = {
         gap: var(--space-s);
     }
 
-    @media (min-width: 40rem) {
+    @container (min-width: 30rem) {
         .fields {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -1374,19 +1387,19 @@ const config = {
         gap: var(--space-s);
     }
 
-    @media (min-width: 40rem) {
+    @container (min-width: 32rem) {
         .cards {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
-    @media (min-width: 80rem) {
+    @container (min-width: 46rem) {
         .types {
             grid-template-columns: repeat(4, minmax(0, 1fr));
         }
     }
 
-    @media (min-width: 90rem) {
+    @container (min-width: 56rem) {
         .cards {
             grid-template-columns: repeat(3, minmax(0, 1fr));
         }
@@ -1511,7 +1524,7 @@ const config = {
         border-bottom: 1px solid var(--color-border);
     }
 
-    @media (min-width: 40rem) {
+    @container (min-width: 30rem) {
         .addon {
             grid-template-columns: 3.5rem minmax(0, 1fr) auto;
         }
@@ -1610,7 +1623,7 @@ const config = {
         font-variant-numeric: tabular-nums;
     }
 
-    @media (min-width: 40rem) {
+    @container (min-width: 30rem) {
         .addon__price {
             grid-column: 3;
             text-align: right;
@@ -1648,12 +1661,22 @@ const config = {
         --summary-line: color-mix(in oklch, var(--color-bg) 25%, transparent);
         background: var(--color-text);
         color: var(--color-bg);
+        margin-top: var(--space-m);
     }
 
-    @media (min-width: 64rem) {
+    @media (min-width: 55rem) {
+        /* Sticks below the sticky section heading until the next section */
         .summary {
+            --heading-height: calc(
+                var(--step--2) * 1.25 + var(--space-3xs) * 2 + 1px
+            );
+
             position: sticky;
-            top: var(--space-l);
+            top: calc(var(--heading-height) + var(--space-s));
+            grid-column: 1;
+            grid-row: 3;
+            max-width: 30rem;
+            margin-top: 0;
         }
     }
 
@@ -1796,8 +1819,8 @@ const config = {
         justify-content: space-between;
         align-items: center;
         gap: var(--space-s);
-        margin-inline: calc(var(--space-s) * -1);
-        padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-s);
+        margin-inline: calc(var(--space-xs) * -1);
+        padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-xs);
         background: var(--color-text);
         color: var(--color-bg);
         font-size: var(--step--1);
@@ -1812,7 +1835,7 @@ const config = {
         font-variant-numeric: tabular-nums;
     }
 
-    @media (min-width: 64rem) {
+    @media (min-width: 55rem) {
         .bar {
             display: none;
         }
