@@ -6,6 +6,7 @@ export const prerender = true;
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import ServicesEstimator from "../components/ServicesEstimator.astro";
 import { getEntry } from "astro:content";
 
 const entry = await getEntry("services", "services");
@@ -40,7 +41,12 @@ const paragraphs = (text: string) =>
         <header class="services__hero">
             <h1 class="services__title">{d.title}</h1>
             <p class="services__subtitle">{d.subtitle}</p>
-            <a class="services__cta" href={mailto}>{d.cta.label}</a>
+            <a
+                class="services__cta"
+                href="#pricing"
+                data-umami-event="services-cta"
+                data-umami-event-position="hero">See prices</a
+            >
         </header>
 
         <div class="services__intro">
@@ -103,38 +109,18 @@ const paragraphs = (text: string) =>
             </ol>
         </section>
 
-        <section class="services__section" aria-labelledby="plans-heading">
-            <h2 id="plans-heading" class="services__cat">{d.plansTitle}</h2>
-            <p class="services__lead">{d.plansIntro}</p>
-            <ul class="plans" role="list">
-                {
-                    d.plans.map((plan) => (
-                        <li
-                            class:list={[
-                                "plan",
-                                { "plan--featured": plan.featured },
-                            ]}
-                        >
-                            <h3 class="plan__name">{plan.name}</h3>
-                            <p class="plan__for">{plan.for}</p>
-                            <p class="plan__price">
-                                <span class="plan__amount">
-                                    {euro.format(plan.monthly)}
-                                </span>
-                                <span class="plan__per">/ month</span>
-                            </p>
-                            <p class="plan__yearly">
-                                or {euro.format(plan.yearly)} a year
-                            </p>
-                            <ul class="plan__items" role="list">
-                                {plan.items.map((item) => (
-                                    <li>{item}</li>
-                                ))}
-                            </ul>
-                        </li>
-                    ))
-                }
-            </ul>
+        <section
+            class="services__section"
+            id="pricing"
+            aria-labelledby="estimator-heading"
+        >
+            <h2 id="estimator-heading" class="services__cat">
+                {d.estimatorTitle}
+            </h2>
+            <p class="services__lead" id="estimator-intro">
+                {d.estimatorIntro}
+            </p>
+            <ServicesEstimator data={d} email={email} />
         </section>
 
         <section class="services__section" aria-labelledby="strips-heading">
@@ -183,6 +169,9 @@ const paragraphs = (text: string) =>
                     ))
                 }
             </div>
+            <ul class="services__fine" role="list">
+                {d.finePrint.map((line) => <li>{line}</li>)}
+            </ul>
         </section>
 
         <section class="services__outro" aria-label="Contact">
@@ -190,7 +179,12 @@ const paragraphs = (text: string) =>
                 Have a project in mind? Tell me what you need and I'll come back
                 with a plan and a fixed quote.
             </p>
-            <a class="services__cta" href={mailto}>{d.cta.label}</a>
+            <a
+                class="services__cta"
+                href={mailto}
+                data-umami-event="services-cta"
+                data-umami-event-position="outro">{d.cta.label}</a
+            >
         </section>
     </main>
 
@@ -200,12 +194,6 @@ const paragraphs = (text: string) =>
 <style>
     .services {
         --services-measure: 60ch;
-        --services-tint: color-mix(
-            in oklch,
-            var(--color-text) 6%,
-            var(--color-bg)
-        );
-
         padding-inline: var(--space-s);
         padding-block: var(--space-xl) var(--space-2xl);
     }
@@ -431,76 +419,6 @@ const paragraphs = (text: string) =>
         color: var(--color-text-muted);
     }
 
-    /* Plans */
-    .plans {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-        gap: var(--space-s);
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    .plan {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2xs);
-        padding: var(--space-m);
-        border: 1px solid var(--color-border);
-        border-radius: var(--space-2xs);
-        background: var(--services-tint);
-    }
-
-    .plan--featured {
-        background: var(--color-text);
-        color: var(--color-bg);
-        border-color: var(--color-text);
-    }
-
-    .plan__name {
-        margin: 0;
-        font-size: var(--step-1);
-        font-weight: 500;
-    }
-
-    .plan__for,
-    .plan__yearly {
-        margin: 0;
-        font-size: var(--step--1);
-        line-height: 1.3;
-        opacity: 0.75;
-    }
-
-    .plan__price {
-        display: flex;
-        align-items: baseline;
-        gap: var(--space-3xs);
-        margin: var(--space-xs) 0 0;
-    }
-
-    .plan__amount {
-        font-size: var(--step-4);
-        line-height: 1;
-    }
-
-    .plan__per {
-        font-size: var(--step--1);
-    }
-
-    .plan__items {
-        margin: var(--space-s) 0 0;
-        padding: var(--space-s) 0 0;
-        list-style: none;
-        border-top: 1px solid currentColor;
-        font-size: var(--step--1);
-    }
-
-    .plan__items li::before {
-        content: "✓";
-        display: inline-block;
-        width: var(--space-s);
-    }
-
     /* Strip cards */
     .strips {
         width: 100%;
@@ -549,6 +467,20 @@ const paragraphs = (text: string) =>
         font-size: var(--step--1);
         line-height: 1.4;
         color: var(--color-text-muted);
+    }
+
+    .services__fine {
+        max-width: var(--services-measure);
+        margin: var(--space-l) 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--step--2);
+        line-height: 1.4;
+        color: var(--color-text-muted);
+    }
+
+    .services__fine li + li {
+        margin-top: var(--space-3xs);
     }
 
     /* Outro */

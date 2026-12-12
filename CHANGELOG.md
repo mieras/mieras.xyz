@@ -8,6 +8,8 @@ All notable changes to this project are documented here.
 
 - `/services` sales page (stack, standard features, process, care plans, strip cards, FAQ) from the `services` content collection; prerendered, `noindex, nofollow` and not in the menu, sitemap or `llms.txt` yet
 - Optional `robots` prop on `BaseLayout` / `SeoMeta`
+- `/services` pricing wizard: build package, add-ons and care plan with live total, planning and a prefilled mail; Umami events ready (`estimator-*`, `services-cta`)
+- `/services` fine print (Sanity free plan has a public dataset, USD prices, excl. VAT)
 
 ---
 

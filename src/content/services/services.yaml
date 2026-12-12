@@ -73,7 +73,7 @@ process:
   - title: Intro
     body: A call or coffee about what you need, who it is for and what it should do. You get a fixed quote.
   - title: Design
-    body: A clear structure and a design in your style, shared as a clickable prototype.
+    body: A clear structure and a design in your style, shared as a clickable prototype. Revision rounds depend on the package, extra rounds go in strips.
   - title: Build
     body: I build the site on a private preview, so you can click through and give feedback.
   - title: Launch
@@ -81,10 +81,91 @@ process:
   - title: Care
     body: A care plan keeps the site updated, backed up and online.
 
-plansTitle: Care plans
-plansIntro: The build is a fixed quote per project. After launch, a care plan covers hosting and maintenance. Monthly, or yearly with two months free. Prices excl. VAT.
+estimatorTitle: Put your site together
+estimatorIntro: Pick a starting point, add what you need and choose a care plan. You'll see an estimate and a rough planning on the right. Send it over and I'll come back with a fixed quote.
+leadWeeks: 2
+
+packagesTitle: 1. Design & build
+packages:
+  - id: essentials
+    name: Essentials
+    for: A one-pager or up to 3 pages
+    price: 1750
+    weeks: [2, 3]
+    care: personal
+    items:
+      - Layouts from a proven set, styled with your colours and type
+      - Up to 3 pages
+      - 1 revision round
+      - Sanity CMS with built-in manual
+  - id: custom
+    name: Custom
+    for: A site designed around your brand
+    price: 4950
+    weeks: [4, 6]
+    care: studio
+    featured: true
+    items:
+      - Custom design
+      - Up to 5 page templates
+      - CMS structured around your content
+      - 2 revision rounds
+  - id: customplus
+    name: Custom+
+    for: Larger sites with more moving parts
+    price: 8950
+    weeks: [6, 10]
+    care: business
+    items:
+      - Custom design
+      - Up to 10 page templates
+      - Custom section types and interaction
+      - 3 revision rounds
+
+addonsTitle: 2. Add-ons
+addons:
+  - id: template
+    name: Extra page template
+    body: A new page layout, designed and built.
+    once: 595
+    weeks: 0.5
+    quantity: true
+  - id: form
+    name: Extra form
+    body: Another form, with an email notification.
+    once: 250
+  - id: newsletter
+    name: Newsletter signup
+    body: Connected to Mailchimp or Laposta.
+    once: 395
+  - id: blog
+    name: Blog or news section
+    body: Overview, article page and categories in the CMS.
+    once: 750
+    weeks: 1
+  - id: multilingual
+    name: Multilingual
+    body: Language switch and a second language in the CMS. Translation not included.
+    once: 950
+    weeks: 1
+  - id: stats
+    name: Extended statistics
+    body: Umami on my Pro plan, with goals and funnels set up. Two years of data.
+    once: 150
+    monthly: 15
+  - id: sanitygrowth
+    name: Sanity Growth
+    body: Editor roles, comments, scheduled publishing and a private dataset. Set up for free.
+    note: at cost, $15 per user a month
+addonsNote: Content entry is billed in strips. Copywriting, photography and logo design on request.
+
+careTitle: 3. Care plan
+careIntro: Hosting and maintenance after launch. Monthly, or yearly with two months free.
+careNone: No care plan, I'll host it myself
+
 plans:
-  - name: Personal
+  - id: personal
+    name: Personal
     for: Freelancer or artist, a simple one-pager
     monthly: 19
     yearly: 190
@@ -96,11 +177,11 @@ plans:
       - Monthly content backup
       - Uptime monitoring
       - "Response: 2 working days if the site is down"
-  - name: Studio
+  - id: studio
+    name: Studio
     for: Portfolio, agency or studio
     monthly: 39
     yearly: 390
-    featured: true
     items:
       - Hosting, SSL, CDN and contact form
       - Sanity CMS
@@ -109,7 +190,8 @@ plans:
       - Monthly content backup
       - Uptime monitoring
       - "Response: 1 working day if the site is down"
-  - name: Business
+  - id: business
+    name: Business
     for: Small and medium businesses
     monthly: 69
     yearly: 690
@@ -147,3 +229,9 @@ faq:
     a: You get the full source code and a content export. No lock-in.
   - q: How long does a project take?
     a: A one-pager can be live in a few weeks. Larger sites depend on content and feedback rounds. You get a planning with the quote.
+
+finePrint:
+  - All prices excl. VAT. Build prices are starting points; you get a fixed quote after the intro.
+  - Prices of Sanity, Netlify and Umami are in US dollars, set by those companies and may change.
+  - On Sanity's free plan the dataset is public. Published content can be read through the Sanity API by anyone who knows the project ID. Drafts stay private. Need private content? That takes the Growth plan.
+  - Care plans run for 12 months, then renew yearly with one month notice.
