@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Forms</title>
+    </head>
+    <body>
+        <!--
+            Netlify Forms registration for the /services estimator.
+            The page posts here with fetch (SSR routes can't receive form posts).
+            Keep the field names in sync with ServicesEstimator.astro.
+        -->
+        <form name="estimate" netlify netlify-honeypot="bot-field" hidden>
+            <input type="hidden" name="subject" data-remove-prefix />
+            <input name="bot-field" />
+            <input name="name" />
+            <input name="email" type="email" />
+            <input name="company" />
+            <input name="website" />
+            <input name="timing" />
+            <textarea name="message"></textarea>
+            <input name="type" />
+            <input name="package" />
+            <input name="care" />
+            <input name="addons" />
+            <input name="once" />
+            <input name="monthly" />
+            <input name="planning" />
+            <textarea name="estimate"></textarea>
+            <input name="addon-template" />
+            <input name="addon-form" />
+            <input name="addon-newsletter" />
+            <input name="addon-blog" />
+            <input name="addon-multilingual" />
+            <input name="addon-stats" />
+            <input name="addon-sanitygrowth" />
+        </form>
+    </body>
+</html>

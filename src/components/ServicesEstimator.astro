@@ -26,6 +26,7 @@ const defaultPackage = d.packages.find((p) => p.featured) ?? d.packages[0];
 const defaultCare = d.plans.find((p) => p.id === defaultPackage.care);
 
 const config = {
+    texts: { success: d.detailsSuccess, error: d.detailsError },
     email,
     subject: d.cta.subject,
     leadWeeks: d.leadWeeks,
@@ -54,7 +55,22 @@ const config = {
 };
 ---
 
-<form class="estimator" data-estimator aria-describedby="estimator-intro">
+<form
+    class="estimator"
+    data-estimator
+    aria-describedby="estimator-intro"
+    name="estimate"
+    method="POST"
+    action="/__forms.html"
+>
+    <!-- Netlify Forms: field list registered in public/__forms.html -->
+    <input type="hidden" name="form-name" value="estimate" />
+    <input type="hidden" name="subject" value={d.cta.subject} data-out-field="subject" />
+    <input type="hidden" name="addons" data-out-field="addons" />
+    <input type="hidden" name="once" data-out-field="once" />
+    <input type="hidden" name="monthly" data-out-field="monthly" />
+    <input type="hidden" name="planning" data-out-field="planning" />
+    <input type="hidden" name="estimate" data-out-field="estimate" />
     <script
         type="application/json"
         data-estimator-config
@@ -75,7 +91,7 @@ const config = {
                         aria-controls="step-type-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 1 of 4: </span>
+                        <span class="visually-hidden">Step 1 of 5: </span>
                         <span class="step__title">{d.typesTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -123,7 +139,7 @@ const config = {
                         aria-controls="step-package-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 2 of 4: </span>
+                        <span class="visually-hidden">Step 2 of 5: </span>
                         <span class="step__title">{d.packagesTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -192,7 +208,7 @@ const config = {
                         aria-controls="step-addons-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 3 of 4: </span>
+                        <span class="visually-hidden">Step 3 of 5: </span>
                         <span class="step__title">{d.addonsTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -277,7 +293,7 @@ const config = {
                         aria-controls="step-care-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 4 of 4: </span>
+                        <span class="visually-hidden">Step 4 of 5: </span>
                         <span class="step__title">{d.careTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -332,8 +348,106 @@ const config = {
             </div>
             </fieldset>
                     <button type="button" class="step__next" data-step-next>
-                        Show my estimate
+                        Next: {d.detailsTitle}
                     </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="step" data-step="details">
+            <span class="step__marker" aria-hidden="true">
+                <span class="step__num">5</span>
+            </span>
+            <div class="step__main">
+                <h3 class="step__head">
+                    <button
+                        type="button"
+                        class="step__toggle"
+                        aria-expanded="true"
+                        aria-controls="step-details-panel"
+                        data-step-toggle
+                    >
+                        <span class="visually-hidden">Step 5 of 5: </span>
+                        <span class="step__title">{d.detailsTitle}</span>
+                        <span class="step__choice" data-step-choice></span>
+                    </button>
+                </h3>
+                <div class="step__panel" id="step-details-panel" data-step-panel>
+                    <fieldset class="step__body">
+                        <legend class="visually-hidden">{d.detailsTitle}</legend>
+                        <p class="step__note step__note--top">{d.detailsIntro}</p>
+                        <div class="fields">
+                            <div class="field">
+                                <label for="f-name">Name</label>
+                                <input
+                                    id="f-name"
+                                    name="name"
+                                    type="text"
+                                    autocomplete="name"
+                                    required
+                                />
+                            </div>
+                            <div class="field">
+                                <label for="f-email">Email</label>
+                                <input
+                                    id="f-email"
+                                    name="email"
+                                    type="email"
+                                    autocomplete="email"
+                                    required
+                                />
+                            </div>
+                            <div class="field">
+                                <label for="f-company">
+                                    Company or project <span>(optional)</span>
+                                </label>
+                                <input
+                                    id="f-company"
+                                    name="company"
+                                    type="text"
+                                    autocomplete="organization"
+                                />
+                            </div>
+                            <div class="field">
+                                <label for="f-website">
+                                    Current website <span>(optional)</span>
+                                </label>
+                                <input
+                                    id="f-website"
+                                    name="website"
+                                    type="text"
+                                    inputmode="url"
+                                    autocomplete="url"
+                                />
+                            </div>
+                            <div class="field field--full">
+                                <label for="f-timing">When would you like to start?</label>
+                                <select id="f-timing" name="timing">
+                                    {d.detailsTiming.map((t) => (
+                                        <option value={t}>{t}</option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div class="field field--full">
+                                <label for="f-message">
+                                    Anything else I should know? <span>(optional)</span>
+                                </label>
+                                <textarea id="f-message" name="message" rows="4"
+                                ></textarea>
+                            </div>
+                        </div>
+                        <p class="visually-hidden" aria-hidden="true">
+                            <label>
+                                Leave this empty
+                                <input name="bot-field" tabindex="-1" autocomplete="off" />
+                            </label>
+                        </p>
+                        <p class="step__note">{d.detailsPrivacy}</p>
+                    </fieldset>
+                    <button type="submit" class="step__submit" data-estimator-submit>
+                        {d.detailsSubmit}
+                    </button>
+                    <p class="form-status" role="status" data-form-status></p>
                 </div>
             </div>
         </div>
@@ -378,16 +492,15 @@ const config = {
             <ol class="plan__bar" role="list" data-out="phases"></ol>
         </div>
 
-        <a
-            class="summary__send"
-            href={`mailto:${email}?subject=${encodeURIComponent(d.cta.subject)}`}
-            data-estimator-send
-        >
-            Send this estimate
-        </a>
+        <button type="button" class="summary__send" data-estimator-send>
+            Request a quote
+        </button>
         <p class="summary__small">
-            An estimate, not a quote. Excl. VAT. I'll reply with a fixed price
-            and a planning.
+            An estimate, not a quote. Excl. VAT. Prefer email?
+            <a
+                href={`mailto:${email}?subject=${encodeURIComponent(d.cta.subject)}`}
+                data-estimator-mailto>Send it to {email}</a
+            >
         </p>
     </aside>
 </form>
@@ -416,7 +529,9 @@ const config = {
         care: string;
         addons?: Record<string, number>;
     };
+    type Texts = { success: string; error: string };
     type Config = {
+        texts: Texts;
         types: Type[];
         email: string;
         subject: string;
@@ -481,9 +596,15 @@ const config = {
         const config: Config = JSON.parse(raw);
         const out = (key: string) =>
             form.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
-        const send = form.querySelector<HTMLAnchorElement>(
+        const send = form.querySelector<HTMLButtonElement>(
             "[data-estimator-send]"
         )!;
+        const mailto = form.querySelector<HTMLAnchorElement>(
+            "[data-estimator-mailto]"
+        )!;
+        const status = form.querySelector<HTMLElement>("[data-form-status]")!;
+        const field = (name: string) =>
+            form.querySelector<HTMLInputElement>(`[data-out-field="${name}"]`)!;
         const bar = form.querySelector<HTMLElement>("[data-estimator-bar]");
         let careTouched = false;
 
@@ -663,9 +784,28 @@ const config = {
                 "About my project:",
                 "",
             ].join("\n");
-            send.href = `mailto:${config.email}?subject=${encodeURIComponent(
+            mailto.href = `mailto:${config.email}?subject=${encodeURIComponent(
                 config.subject
             )}&body=${encodeURIComponent(body)}`;
+
+            // Hidden fields that travel with the form submission
+            const addonText = addons.length
+                ? addons
+                      .map(({ addon, qty }) =>
+                          qty > 1 ? `${addon.name} × ${qty}` : addon.name
+                      )
+                      .join(", ")
+                : "None";
+            field("subject").value = `New website request: ${
+                type?.name ?? pkg.name
+            } · from ${euro.format(once)}`;
+            field("addons").value = addonText;
+            field("once").value = euro.format(once);
+            field("monthly").value = monthly ? euro.format(monthly) : "—";
+            field("planning").value = `${min}–${max} weeks`;
+            field("estimate").value = lines
+                .map(([n, p]) => `${n}: ${p}`)
+                .join("\n");
 
             const choices: Record<string, string> = {
                 type: type?.name ?? "",
@@ -680,6 +820,7 @@ const config = {
                 care: care
                     ? `${care.name} · ${euro.format(care.monthly)} / month`
                     : "No care plan",
+                details: form.dataset.sent ? "Sent" : "",
             };
             stepEls.forEach((el) => {
                 const name = el.dataset.step!;
@@ -693,7 +834,86 @@ const config = {
             return { type, pkg, care, addons, once, monthly };
         }
 
-        form.addEventListener("submit", (e) => e.preventDefault());
+        const FIELDS = [
+            "form-name",
+            "subject",
+            "bot-field",
+            "name",
+            "email",
+            "company",
+            "website",
+            "timing",
+            "message",
+            "type",
+            "package",
+            "care",
+            "addons",
+            "once",
+            "monthly",
+            "planning",
+            "estimate",
+        ];
+
+        function showStatus(kind: "sending" | "success" | "error") {
+            status.dataset.kind = kind;
+            if (kind === "sending") {
+                status.textContent = "Sending…";
+            } else if (kind === "success") {
+                status.textContent = config.texts.success;
+            } else {
+                const link = document.createElement("a");
+                link.href = mailto.href;
+                link.textContent = config.email;
+                status.replaceChildren(`${config.texts.error} `, link, ".");
+            }
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (form.dataset.sending || form.dataset.sent) return;
+
+            // Enter in an earlier step: go to the details step first
+            if (openStep !== "details") {
+                setOpen("details", true);
+                return;
+            }
+            if (!form.reportValidity()) return;
+
+            const s = render();
+            const fd = new FormData(form);
+            const body = new URLSearchParams();
+            for (const key of FIELDS) body.append(key, String(fd.get(key) ?? ""));
+
+            form.dataset.sending = "true";
+            showStatus("sending");
+            try {
+                const res = await fetch("/__forms.html", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: body.toString(),
+                });
+                if (!res.ok) throw new Error(String(res.status));
+                form.dataset.sent = "true";
+                done.add("details");
+                showStatus("success");
+                render();
+                // No personal data in analytics: only the choices
+                track("estimator-submit", {
+                    type: s.type?.id ?? "none",
+                    package: s.pkg.id,
+                    care: s.care?.id ?? "none",
+                    addons: s.addons.map((a) => a.addon.id).join(",") || "none",
+                    once: s.once,
+                    monthly: s.monthly,
+                });
+            } catch {
+                showStatus("error");
+            } finally {
+                delete form.dataset.sending;
+            }
+        });
 
         form.addEventListener("change", (e) => {
             const target = e.target as HTMLInputElement;
@@ -740,6 +960,10 @@ const config = {
         });
 
         send.addEventListener("click", () => {
+            setOpen("details", true);
+            form.querySelector<HTMLInputElement>("#f-name")?.focus({
+                preventScroll: true,
+            });
             const s = render();
             track("estimator-send", {
                 type: s.type?.id ?? "none",
@@ -825,7 +1049,7 @@ const config = {
         }
     }
 
-    .step:not([data-step="care"])::before {
+    .step:not([data-step="details"])::before {
         content: "";
         position: absolute;
         top: calc(var(--rail) + var(--space-3xs));
@@ -836,7 +1060,7 @@ const config = {
         transition: background-color 200ms ease;
     }
 
-    .step[data-done]:not([data-step="care"])::before {
+    .step[data-done]:not([data-step="details"])::before {
         background: var(--color-text);
     }
 
@@ -916,7 +1140,8 @@ const config = {
     }
 
     .step__toggle:focus-visible,
-    .step__next:focus-visible {
+    .step__next:focus-visible,
+    .step__submit:focus-visible {
         outline: 2px solid var(--color-accent);
         outline-offset: var(--space-3xs);
     }
@@ -926,8 +1151,97 @@ const config = {
         cursor: default;
     }
 
-    .estimator:not([data-stepper]) .step__next {
+    .estimator:not([data-stepper]) .step__next,
+    .estimator:not([data-stepper]) .summary__send {
         display: none;
+    }
+
+    /* Details form */
+    .fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-s);
+    }
+
+    @media (min-width: 40rem) {
+        .fields {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .field--full {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3xs);
+        min-width: 0;
+    }
+
+    .field label {
+        font-size: var(--step--1);
+    }
+
+    .field label span {
+        color: var(--color-text-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        width: 100%;
+        padding: var(--space-2xs) var(--space-xs);
+        font: inherit;
+        font-size: var(--step-0);
+        line-height: 1.3;
+        color: var(--color-text);
+        background: var(--color-bg);
+        border: 1px solid var(--color-text-muted);
+        border-radius: var(--space-3xs);
+    }
+
+    .field textarea {
+        resize: vertical;
+        min-height: 6rem;
+    }
+
+    .field input:focus-visible,
+    .field select:focus-visible,
+    .field textarea:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 1px;
+    }
+
+    .form-status {
+        margin: var(--space-s) 0 0;
+        font-size: var(--step--1);
+        line-height: 1.4;
+    }
+
+    .form-status:empty {
+        display: none;
+    }
+
+    .form-status a {
+        color: inherit;
+    }
+
+    .estimator[data-sent] .step[data-step="details"] .step__body,
+    .estimator[data-sent] .step__submit,
+    .estimator[data-sent] .summary__send {
+        display: none;
+    }
+
+    .estimator[data-sent] .form-status {
+        margin-top: 0;
+        font-size: var(--step-0);
+    }
+
+    .estimator[data-sending] .step__submit {
+        opacity: 0.6;
+        cursor: progress;
     }
 
     .step__title {
@@ -968,7 +1282,8 @@ const config = {
         padding-bottom: var(--space-m);
     }
 
-    .step__next {
+    .step__next,
+    .step__submit {
         margin-top: var(--space-m);
         padding: var(--space-2xs) var(--space-s);
         border: 1px solid var(--color-text);
@@ -983,7 +1298,13 @@ const config = {
             color 120ms ease;
     }
 
-    .step__next:hover {
+    .step__submit {
+        background: var(--color-text);
+        color: var(--color-bg);
+    }
+
+    .step__next:hover,
+    .step__submit:hover {
         background: var(--color-text);
         color: var(--color-bg);
     }
@@ -1321,9 +1642,12 @@ const config = {
         flex-direction: column;
         gap: var(--space-s);
         padding: var(--space-m);
-        border: 1px solid var(--color-border);
         border-radius: var(--space-2xs);
         scroll-margin-top: var(--space-l);
+        /* Inverted block: muted text and lines derive from the bg colour */
+        --summary-line: color-mix(in oklch, var(--color-bg) 25%, transparent);
+        background: var(--color-text);
+        color: var(--color-bg);
     }
 
     @media (min-width: 64rem) {
@@ -1351,14 +1675,14 @@ const config = {
         justify-content: space-between;
         gap: var(--space-s);
         padding-block: var(--space-3xs);
-        border-bottom: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--summary-line);
         line-height: 1.3;
     }
 
     .summary__lines :global(li span:last-child) {
         text-align: right;
         font-variant-numeric: tabular-nums;
-        color: var(--color-text-muted);
+        opacity: 0.75;
     }
 
     .summary__totals {
@@ -1376,7 +1700,7 @@ const config = {
 
     .summary__totals dt {
         font-size: var(--step--1);
-        color: var(--color-text-muted);
+        opacity: 0.75;
     }
 
     .summary__totals dd {
@@ -1409,7 +1733,7 @@ const config = {
         flex-basis: auto;
         padding: var(--space-3xs) var(--space-2xs);
         white-space: nowrap;
-        background: color-mix(in oklch, var(--color-text) 12%, var(--color-bg));
+        background: color-mix(in oklch, var(--color-bg) 18%, var(--color-text));
     }
 
     .plan__bar :global(li:first-child) {
@@ -1424,12 +1748,15 @@ const config = {
         display: inline-flex;
         justify-content: center;
         padding: var(--space-2xs) var(--space-s);
+        border: 0;
         border-radius: 100vw;
-        background: var(--color-text);
-        color: var(--color-bg);
+        background: var(--color-bg);
+        color: var(--color-text);
+        font: inherit;
         font-size: var(--step--1);
         font-weight: 500;
         text-decoration: none;
+        cursor: pointer;
         transition: opacity 120ms ease;
     }
 
@@ -1438,6 +1765,11 @@ const config = {
     }
 
     .summary__send:focus-visible,
+    .summary__small a:focus-visible {
+        outline: 2px solid var(--color-bg);
+        outline-offset: var(--space-3xs);
+    }
+
     .bar:focus-visible {
         outline: 2px solid var(--color-accent);
         outline-offset: var(--space-3xs);
@@ -1447,7 +1779,12 @@ const config = {
         margin: 0;
         font-size: var(--step--2);
         line-height: 1.35;
-        color: var(--color-text-muted);
+        opacity: 0.75;
+    }
+
+    .summary__small a {
+        color: inherit;
+        text-underline-offset: 0.2em;
     }
 
     /* Mobile: sticky total while scrolling through the steps */
@@ -1485,6 +1822,7 @@ const config = {
         .step::before,
         .step__marker,
         .step__next,
+        .step__submit,
         .card,
         .type__label,
         .summary__send {

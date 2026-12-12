@@ -193,6 +193,18 @@ careTitle: Care plan
 careIntro: Hosting and maintenance after launch. Monthly, or yearly with two months free.
 careNone: No care plan, I'll host it myself
 
+detailsTitle: Your details
+detailsIntro: Leave your details and your estimate comes along. I'll get back to you with a fixed quote and a planning.
+detailsTiming:
+  - As soon as possible
+  - Within 3 months
+  - Later this year
+  - Just exploring
+detailsPrivacy: I only use your details to reply to this request. Submissions are stored with Netlify (EU-US Data Privacy Framework) and deleted after 90 days.
+detailsSubmit: Send request
+detailsSuccess: Thanks, your request is on its way. I'll get back to you with a fixed quote and a planning.
+detailsError: Sending didn't work. Please try again, or email me at
+
 plans:
   - id: personal
     name: Personal
