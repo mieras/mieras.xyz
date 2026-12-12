@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- Netlify `ignore` rule always builds production: release merges were canceled as "no content change" because staging had the same tree
+
 ---
 
 ## 2026-12-12
