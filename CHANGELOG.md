@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- `/services` on mobile: the estimate opens as a bottom sheet (modal `<dialog>`) from the sticky total bar instead of sitting below the steps
+- `/services` hosting copy: sites run on my Netlify account, no Netlify plan prices; extra usage is passed on at cost after discussing it
+
 ---
 
 ## 2026-12-12
