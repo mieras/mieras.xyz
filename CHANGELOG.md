@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+---
+
+## 2026-12-21
+
 ### Added
 
 - Umami Cloud analytics on all pages: cookieless, only counted on `mieras.xyz` (not on deploy previews or localhost), respects Do Not Track; CSP allows `cloud.umami.is` (script) and `gateway.umami.is` (collect endpoint)
