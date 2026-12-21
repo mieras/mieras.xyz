@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Form mail: `netlify/functions/form-mail.mts` (from `_standards` FORMS.md) emails each verified `/services` request to `FORM_NOTIFY_TO` via Mailgun (EU), with the requester as Reply-To; needs `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `FORM_FROM` and `FORM_NOTIFY_TO` in Netlify
+
 ---
 
 ## 2026-12-21
