@@ -62,4 +62,4 @@ mieras.xyz is the studio of Maarten Mieras. I work as a freelancer and co-own [A
 
 Most of my work sits somewhere between UX, product design and visual craft. I've worked with small independents, cultural institutions and larger Dutch brands. The scale changes, the approach doesn't. I ask the right questions early, I work closely with the people involved, and I stay until it's right.
 
-Need a website? [Here's how I build them, and what it costs.](/services)
+Need a website? [See services and prices](/services)

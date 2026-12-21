@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Umami click tracking site-wide (`src/lib/analytics.ts`): `nav` (internal link, with from/to/label), `outbound` and `email` events
+
+### Changed
+
+- `/services` events use `data-track` instead of `data-umami-event`: Umami's own link handler did a full page load and skipped the page transition
+- Homepage link to `/services`: "See services and prices"
+
 ---
 
 ## 2026-12-21
