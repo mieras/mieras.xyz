@@ -13,6 +13,10 @@ All notable changes to this project are documented here.
 - `/services` events use `data-track` instead of `data-umami-event`: Umami's own link handler did a full page load and skipped the page transition
 - Homepage link to `/services`: "See services and prices"
 
+### Fixed
+
+- Page transition "tick": the new page was visible for a few frames before the enter fade; it is now hidden in `astro:after-swap`, before the first paint
+
 ---
 
 ## 2026-12-21
