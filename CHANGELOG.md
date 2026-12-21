@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- Umami Cloud analytics on all pages: cookieless, only counted on `mieras.xyz` (not on deploy previews or localhost), respects Do Not Track; CSP allows `cloud.umami.is` and `api-gateway.umami.dev`
+- Umami Cloud analytics on all pages: cookieless, only counted on `mieras.xyz` (not on deploy previews or localhost), respects Do Not Track; CSP allows `cloud.umami.is` (script) and `gateway.umami.is` (collect endpoint)
 - Umami events on `/services`: `services-stack` (stack link clicks, per tool) and `services-faq` (which FAQ question gets opened)
 
 ### Changed
