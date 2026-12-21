@@ -6,8 +6,6 @@
  */
 import check from "@hackernoon/pixel-icon-library/icons/SVG/regular/check.svg?raw";
 import chevronDown from "@hackernoon/pixel-icon-library/icons/SVG/regular/chevron-down.svg?raw";
-import chevronUp from "@hackernoon/pixel-icon-library/icons/SVG/regular/chevron-up.svg?raw";
-import times from "@hackernoon/pixel-icon-library/icons/SVG/regular/times.svg?raw";
 
 const toUrl = (svg: string) =>
     `url("data:image/svg+xml,${encodeURIComponent(svg.trim())}")`;
@@ -15,6 +13,4 @@ const toUrl = (svg: string) =>
 export const iconVars = [
     `--icon-check: ${toUrl(check)}`,
     `--icon-chevron-down: ${toUrl(chevronDown)}`,
-    `--icon-chevron-up: ${toUrl(chevronUp)}`,
-    `--icon-close: ${toUrl(times)}`,
 ].join("; ");

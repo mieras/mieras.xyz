@@ -63,7 +63,11 @@ const paragraphs = (text: string) =>
                     d.stack.map((tool) => (
                         <li class="stack__row">
                             <div class="stack__name">
-                                <a href={tool.url} rel="noopener">
+                                <a
+                                    href={tool.url}
+                                    rel="noopener"
+                                    data-umami-event="services-stack"
+                                    data-umami-event-tool={tool.name}>
                                     {tool.name}
                                 </a>
                                 <span class="stack__role">{tool.role}</span>
@@ -188,7 +192,7 @@ const paragraphs = (text: string) =>
             <div class="faq">
                 {
                     d.faq.map((item) => (
-                        <details class="faq__item">
+                        <details class="faq__item" data-faq-question={item.q}>
                             <summary>{item.q}</summary>
                             <p>{item.a}</p>
                         </details>
@@ -217,6 +221,27 @@ const paragraphs = (text: string) =>
 
     <Footer />
 </BaseLayout>
+
+<script>
+    // Umami: count which FAQ questions get opened (not closed). `toggle` does
+    // not bubble, so listen in the capture phase; the document survives view
+    // transitions, so one listener is enough.
+    document.addEventListener(
+        "toggle",
+        (event) => {
+            const item = event.target;
+            if (!(item instanceof HTMLDetailsElement) || !item.open) return;
+            const question = item.dataset.faqQuestion;
+            if (!question) return;
+            (
+                window as Window & {
+                    umami?: { track: (n: string, d?: object) => void };
+                }
+            ).umami?.track("services-faq", { question });
+        },
+        true
+    );
+</script>
 
 <style>
     .services {

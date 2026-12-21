@@ -4,11 +4,22 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Umami Cloud analytics on all pages: cookieless, only counted on `mieras.xyz` (not on deploy previews or localhost), respects Do Not Track; CSP allows `cloud.umami.is` (script) and `gateway.umami.is` (collect endpoint)
+- Umami events on `/services`: `services-stack` (stack link clicks, per tool) and `services-faq` (which FAQ question gets opened)
+
+### Removed
+
+- `/services` sticky estimate, mobile total bar and bottom sheet (replaced by the estimate step), plus their chevron-up and close icons
+
 ### Changed
 
-- `/services` on mobile: the estimate opens as a bottom sheet (modal `<dialog>`) from the sticky total bar instead of sitting below the steps
+- `/services` estimator: the Personal care plan is only available with "A personal site" (`onlyFor` on the plan); for other starting points it is disabled and the package's suggested plan is picked
+- `/services` estimator: the estimate is now step 5 "Your estimate", a check before "Your details", instead of a separate sticky block (desktop) or bottom sheet (mobile); `estimator-send` fires on "Next: Your details"
 - `/services` hosting copy: sites run on my Netlify account, no Netlify plan prices; extra usage is passed on at cost after discussing it
 - Dependencies: minor and patch updates (Dependabot #43), astro 7.5.1, security bumps for cross-spawn, toml and @netlify/zip-it-and-ship-it
+- Dependencies: security bumps for vite 8.4.5 and semver 7.8.6 on staging instead of Dependabot PRs #67 and #68 to main
 
 ---
 
