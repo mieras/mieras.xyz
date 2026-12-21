@@ -49,11 +49,12 @@ const config = {
         weeks,
         note,
     })),
-    plans: d.plans.map(({ id, name, monthly, yearly }) => ({
+    plans: d.plans.map(({ id, name, monthly, yearly, onlyFor }) => ({
         id,
         name,
         monthly,
         yearly,
+        onlyFor,
     })),
 };
 ---
@@ -323,6 +324,15 @@ const config = {
                             <label class="card__label" for={`care-${plan.id}`}>
                                 <span class="card__name">{plan.name}</span>
                                 <span class="card__for">{plan.for}</span>
+                                {plan.onlyFor && (
+                                    <span class="card__only">
+                                        Only with{" "}
+                                        {d.types
+                                            .find((t) => t.id === plan.onlyFor)
+                                            ?.name.toLowerCase() ??
+                                            plan.onlyFor}
+                                    </span>
+                                )}
                                 <span class="card__price">
                                     {euro.format(plan.monthly)}
                                     <span class="card__from"> / month</span>
@@ -536,7 +546,13 @@ const config = {
         weeks?: number;
         note?: string;
     };
-    type Plan = { id: string; name: string; monthly: number; yearly: number };
+    type Plan = {
+        id: string;
+        name: string;
+        monthly: number;
+        yearly: number;
+        onlyFor?: string;
+    };
     type Type = {
         id: string;
         name: string;
@@ -716,7 +732,44 @@ const config = {
             careTouched = false;
         }
 
+        // Some care plans only fit one starting point (Personal → a personal
+        // site). Disable those for other types; if one was selected, fall back
+        // to the package's suggested plan, else the first plan that is allowed.
+        function enforceCare() {
+            const typeId = form!.querySelector<HTMLInputElement>(
+                'input[name="type"]:checked'
+            )?.value;
+            let lost = false;
+            for (const plan of config.plans) {
+                const input = form!.querySelector<HTMLInputElement>(
+                    `#care-${plan.id}`
+                );
+                if (!input) continue;
+                const allowed = !plan.onlyFor || plan.onlyFor === typeId;
+                input.disabled = !allowed;
+                if (!allowed && input.checked) {
+                    input.checked = false;
+                    lost = true;
+                }
+            }
+            if (!lost) return;
+            const pkgId = form!.querySelector<HTMLInputElement>(
+                'input[name="package"]:checked'
+            )?.value;
+            const suggested = config.packages.find((p) => p.id === pkgId)?.care;
+            for (const id of [suggested, ...config.plans.map((p) => p.id)]) {
+                const radio = form!.querySelector<HTMLInputElement>(
+                    `#care-${id}`
+                );
+                if (radio && !radio.disabled) {
+                    radio.checked = true;
+                    break;
+                }
+            }
+        }
+
         function render() {
+            enforceCare();
             const { type, pkg, care, addons } = state();
 
             let once = pkg.price;
@@ -1512,6 +1565,25 @@ const config = {
         background: var(--color-text);
         color: var(--color-bg);
         border-color: var(--color-text);
+    }
+
+    /* Care plan that doesn't fit the chosen starting point */
+    .card:has(input:disabled) {
+        opacity: 0.5;
+    }
+
+    .card:has(input:disabled):hover {
+        border-color: var(--color-border);
+    }
+
+    .card:has(input:disabled) .card__label {
+        cursor: not-allowed;
+    }
+
+    .card__only {
+        font-size: var(--step--2);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
     }
 
     .card:has(input:focus-visible) {

@@ -163,6 +163,8 @@ const services = defineCollection({
       for: z.string(),
       monthly: z.number(),
       yearly: z.number(),
+      // Only selectable with this starting point (type id), e.g. Personal → personal
+      onlyFor: z.string().optional(),
       items: z.array(z.string()),
     })),
     stripsTitle: z.string(),

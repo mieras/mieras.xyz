@@ -214,6 +214,7 @@ plans:
   - id: personal
     name: Personal
     for: Freelancer or artist, a simple one-pager
+    onlyFor: personal
     monthly: 19
     yearly: 190
     items:

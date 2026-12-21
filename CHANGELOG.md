@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- `/services` estimator: the Personal care plan is only available with "A personal site" (`onlyFor` on the plan); for other starting points it is disabled and the package's suggested plan is picked
 - `/services` on mobile: the estimate opens as a bottom sheet (modal `<dialog>`) from the sticky total bar instead of sitting below the steps
 - `/services` hosting copy: sites run on my Netlify account, no Netlify plan prices; extra usage is passed on at cost after discussing it
 - Dependencies: minor and patch updates (Dependabot #43), astro 7.5.1, security bumps for cross-spawn, toml and @netlify/zip-it-and-ship-it
