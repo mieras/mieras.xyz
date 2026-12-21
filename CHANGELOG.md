@@ -21,6 +21,7 @@ All notable changes to this project are documented here.
 
 - `/services` estimator: the Personal care plan is only available with "A personal site" (`onlyFor` on the plan); for other starting points it is disabled and the package's suggested plan is picked
 - `/services` estimator: the estimate is now step 5 "Your estimate", a check before "Your details", instead of a separate sticky block (desktop) or bottom sheet (mobile); `estimator-send` fires on "Next: Your details"
+- `/services` privacy note on the request form: mentions the email copy of each submission; both are deleted within 90 days if no project starts
 - `/services` hosting copy: sites run on my Netlify account, no Netlify plan prices; extra usage is passed on at cost after discussing it
 - Dependencies: minor and patch updates (Dependabot #43), astro 7.5.1, security bumps for cross-spawn, toml and @netlify/zip-it-and-ship-it
 - Dependencies: security bumps for vite 8.4.5 and semver 7.8.6 on staging instead of Dependabot PRs #67 and #68 to main
