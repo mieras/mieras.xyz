@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Umami click tracking site-wide (`src/lib/analytics.ts`): `nav` (internal link, with from/to/label), `outbound` and `email` events
+- Form mail: `netlify/functions/form-mail.mts` (from `_standards` FORMS.md) emails each verified `/services` request to `FORM_NOTIFY_TO` via Mailgun (EU), with the requester as Reply-To; needs `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `FORM_FROM` and `FORM_NOTIFY_TO` in Netlify
 - Umami Cloud analytics on all pages: cookieless, only counted on `mieras.xyz` (not on deploy previews or localhost), respects Do Not Track; CSP allows `cloud.umami.is` (script) and `gateway.umami.is` (collect endpoint)
 - Umami events on `/services`: `services-stack` (stack link clicks, per tool) and `services-faq` (which FAQ question gets opened)
 
@@ -19,12 +21,19 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- `/services` events use `data-track` instead of `data-umami-event`: Umami's own link handler did a full page load and skipped the page transition
+- Homepage link to `/services`: "See services and prices"
 - `/services` estimator: the Personal care plan is only available with "A personal site" (`onlyFor` on the plan); for other starting points it is disabled and the package's suggested plan is picked
 - `/services` estimator: the estimate is now step 5 "Your estimate", a check before "Your details", instead of a separate sticky block (desktop) or bottom sheet (mobile); `estimator-send` fires on "Next: Your details"
 - `/services` privacy note on the request form: mentions the email copy of each submission; both are deleted within 90 days if no project starts
 - `/services` hosting copy: sites run on my Netlify account, no Netlify plan prices; extra usage is passed on at cost after discussing it
 - Dependencies: minor and patch updates (Dependabot #43), astro 7.5.1, security bumps for cross-spawn, toml and @netlify/zip-it-and-ship-it
 - Dependencies: security bumps for vite 8.4.5 and semver 7.8.6 on staging instead of Dependabot PRs #67 and #68 to main
+
+### Fixed
+
+- `/services` request form: own chevron on the "When would you like to start?" select (the native arrow sat against the edge and differed per browser); fields get a max-width of 36rem
+- Page transition "tick": the new page was visible for a few frames before the enter fade; it is now hidden in `astro:after-swap`, before the first paint
 
 ---
 
