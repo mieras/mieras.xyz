@@ -16,6 +16,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- `/services` request form: own chevron on the "When would you like to start?" select (the native arrow sat against the edge and differed per browser); fields get a max-width of 36rem
 - Page transition "tick": the new page was visible for a few frames before the enter fade; it is now hidden in `astro:after-swap`, before the first paint
 
 ---
