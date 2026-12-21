@@ -43,6 +43,14 @@ const canonicalURL = new URL(
             href={canonicalURL.toString()}
         />
         <ClientRouter />
+        <!-- Umami: cookieless analytics, only counted on mieras.xyz (not on previews or localhost), respects Do Not Track -->
+        <script
+            is:inline
+            defer
+            src="https://cloud.umami.is/script.js"
+            data-website-id="8e64ae6c-c1bb-43e1-9ce2-1602ded301e3"
+            data-domains="mieras.xyz"
+            data-do-not-track="true"></script>
         <slot name="head" />
     </head>
     <body>

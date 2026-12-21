@@ -2,8 +2,10 @@
 /**
  * Pricing wizard for /services: package → add-ons → care plan, with a live
  * total and rough planning. Works as a plain price list without JS.
+ * The estimate is step 5 ("Your estimate"), a check before "Your details".
  * Umami events (sent only when Umami is loaded): estimator-type, estimator-package,
- * estimator-addon, estimator-care, estimator-send.
+ * estimator-addon, estimator-care, estimator-send (leaving the estimate step for
+ * the details), estimator-submit.
  */
 import type { CollectionEntry } from "astro:content";
 
@@ -49,11 +51,12 @@ const config = {
         weeks,
         note,
     })),
-    plans: d.plans.map(({ id, name, monthly, yearly }) => ({
+    plans: d.plans.map(({ id, name, monthly, yearly, onlyFor }) => ({
         id,
         name,
         monthly,
         yearly,
+        onlyFor,
     })),
 };
 ---
@@ -96,7 +99,7 @@ const config = {
                         aria-controls="step-type-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 1 of 5: </span>
+                        <span class="visually-hidden">Step 1 of 6: </span>
                         <span class="step__title">{d.typesTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -145,7 +148,7 @@ const config = {
                         aria-controls="step-package-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 2 of 5: </span>
+                        <span class="visually-hidden">Step 2 of 6: </span>
                         <span class="step__title">{d.packagesTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -214,7 +217,7 @@ const config = {
                         aria-controls="step-addons-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 3 of 5: </span>
+                        <span class="visually-hidden">Step 3 of 6: </span>
                         <span class="step__title">{d.addonsTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -299,7 +302,7 @@ const config = {
                         aria-controls="step-care-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 4 of 5: </span>
+                        <span class="visually-hidden">Step 4 of 6: </span>
                         <span class="step__title">{d.careTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -323,6 +326,15 @@ const config = {
                             <label class="card__label" for={`care-${plan.id}`}>
                                 <span class="card__name">{plan.name}</span>
                                 <span class="card__for">{plan.for}</span>
+                                {plan.onlyFor && (
+                                    <span class="card__only">
+                                        Only with{" "}
+                                        {d.types
+                                            .find((t) => t.id === plan.onlyFor)
+                                            ?.name.toLowerCase() ??
+                                            plan.onlyFor}
+                                    </span>
+                                )}
                                 <span class="card__price">
                                     {euro.format(plan.monthly)}
                                     <span class="card__from"> / month</span>
@@ -342,6 +354,77 @@ const config = {
             </div>
             </fieldset>
                     <button type="button" class="step__next" data-step-next>
+                        Next: Your estimate
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="step" data-step="estimate">
+            <span class="step__marker" aria-hidden="true">
+                <span class="step__num">5</span>
+            </span>
+            <div class="step__main">
+                <h3 class="step__head">
+                    <button
+                        type="button"
+                        class="step__toggle"
+                        aria-expanded="true"
+                        aria-controls="step-estimate-panel"
+                        data-step-toggle
+                    >
+                        <span class="visually-hidden">Step 5 of 6: </span>
+                        <span class="step__title" id="estimate-heading">Your estimate</span>
+                        <span class="step__choice" data-step-choice></span>
+                    </button>
+                </h3>
+                <div class="step__panel" id="step-estimate-panel" data-step-panel>
+                    <div class="summary" id="estimate" role="group" aria-labelledby="estimate-heading">
+                        <ul class="summary__lines" role="list" data-out="lines">
+                            <li>
+                                <span>{defaultPackage.name}</span>
+                                <span>{euro.format(defaultPackage.price)}</span>
+                            </li>
+                        </ul>
+
+                        <dl class="summary__totals" aria-live="polite">
+                            <div>
+                                <dt>One-off, from</dt>
+                                <dd data-out="once">{euro.format(defaultPackage.price)}</dd>
+                            </div>
+                            <div>
+                                <dt>Per month</dt>
+                                <dd data-out="monthly">
+                                    {defaultCare ? euro.format(defaultCare.monthly) : "—"}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Planning</dt>
+                                <dd data-out="weeks">
+                                    {defaultPackage.weeks[0]}–{defaultPackage.weeks[1]} weeks
+                                </dd>
+                            </div>
+                        </dl>
+
+                        <div class="plan" data-out="plan" hidden>
+                            <p class="plan__live" data-out="live"></p>
+                            <ol class="plan__bar" role="list" data-out="phases"></ol>
+                        </div>
+
+                        <p class="summary__small">
+                            An estimate, not a quote. Excl. VAT. Prefer email?{" "}
+                            <a
+                                href={`mailto:${email}?subject=${encodeURIComponent(d.cta.subject)}`}
+                                data-estimator-mailto>Send it to {email}</a
+                            >
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        class="step__next"
+                        data-step-next
+                        data-estimator-send
+                    >
                         Next: {d.detailsTitle}
                     </button>
                 </div>
@@ -350,7 +433,7 @@ const config = {
 
         <div class="step" data-step="details">
             <span class="step__marker" aria-hidden="true">
-                <span class="step__num">5</span>
+                <span class="step__num">6</span>
             </span>
             <div class="step__main">
                 <h3 class="step__head">
@@ -361,7 +444,7 @@ const config = {
                         aria-controls="step-details-panel"
                         data-step-toggle
                     >
-                        <span class="visually-hidden">Step 5 of 5: </span>
+                        <span class="visually-hidden">Step 6 of 6: </span>
                         <span class="step__title">{d.detailsTitle}</span>
                         <span class="step__choice" data-step-choice></span>
                     </button>
@@ -446,57 +529,9 @@ const config = {
             </div>
         </div>
 
-        <a class="bar" href="#estimate" data-estimator-bar hidden>
-            <span class="bar__total" data-out="bar"></span>
-            <span class="bar__link">See estimate ↓</span>
-        </a>
     </div>
 
-    <aside class="summary" id="estimate" aria-labelledby="estimate-heading">
-        <h3 class="summary__title" id="estimate-heading">Your estimate</h3>
 
-        <ul class="summary__lines" role="list" data-out="lines">
-            <li>
-                <span>{defaultPackage.name}</span>
-                <span>{euro.format(defaultPackage.price)}</span>
-            </li>
-        </ul>
-
-        <dl class="summary__totals" aria-live="polite">
-            <div>
-                <dt>One-off, from</dt>
-                <dd data-out="once">{euro.format(defaultPackage.price)}</dd>
-            </div>
-            <div>
-                <dt>Per month</dt>
-                <dd data-out="monthly">
-                    {defaultCare ? euro.format(defaultCare.monthly) : "—"}
-                </dd>
-            </div>
-            <div>
-                <dt>Planning</dt>
-                <dd data-out="weeks">
-                    {defaultPackage.weeks[0]}–{defaultPackage.weeks[1]} weeks
-                </dd>
-            </div>
-        </dl>
-
-        <div class="plan" data-out="plan" hidden>
-            <p class="plan__live" data-out="live"></p>
-            <ol class="plan__bar" role="list" data-out="phases"></ol>
-        </div>
-
-        <button type="button" class="summary__send" data-estimator-send>
-            Request a quote
-        </button>
-        <p class="summary__small">
-            An estimate, not a quote. Excl. VAT. Prefer email?
-            <a
-                href={`mailto:${email}?subject=${encodeURIComponent(d.cta.subject)}`}
-                data-estimator-mailto>Send it to {email}</a
-            >
-        </p>
-    </aside>
 </form>
 
 <script>
@@ -515,7 +550,13 @@ const config = {
         weeks?: number;
         note?: string;
     };
-    type Plan = { id: string; name: string; monthly: number; yearly: number };
+    type Plan = {
+        id: string;
+        name: string;
+        monthly: number;
+        yearly: number;
+        onlyFor?: string;
+    };
     type Type = {
         id: string;
         name: string;
@@ -599,7 +640,6 @@ const config = {
         const status = form.querySelector<HTMLElement>("[data-form-status]")!;
         const field = (name: string) =>
             form.querySelector<HTMLInputElement>(`[data-out-field="${name}"]`)!;
-        const bar = form.querySelector<HTMLElement>("[data-estimator-bar]");
         let careTouched = false;
 
         // Stepper: one step open at a time. Leaving a step marks it done
@@ -688,7 +728,44 @@ const config = {
             careTouched = false;
         }
 
+        // Some care plans only fit one starting point (Personal → a personal
+        // site). Disable those for other types; if one was selected, fall back
+        // to the package's suggested plan, else the first plan that is allowed.
+        function enforceCare() {
+            const typeId = form!.querySelector<HTMLInputElement>(
+                'input[name="type"]:checked'
+            )?.value;
+            let lost = false;
+            for (const plan of config.plans) {
+                const input = form!.querySelector<HTMLInputElement>(
+                    `#care-${plan.id}`
+                );
+                if (!input) continue;
+                const allowed = !plan.onlyFor || plan.onlyFor === typeId;
+                input.disabled = !allowed;
+                if (!allowed && input.checked) {
+                    input.checked = false;
+                    lost = true;
+                }
+            }
+            if (!lost) return;
+            const pkgId = form!.querySelector<HTMLInputElement>(
+                'input[name="package"]:checked'
+            )?.value;
+            const suggested = config.packages.find((p) => p.id === pkgId)?.care;
+            for (const id of [suggested, ...config.plans.map((p) => p.id)]) {
+                const radio = form!.querySelector<HTMLInputElement>(
+                    `#care-${id}`
+                );
+                if (radio && !radio.disabled) {
+                    radio.checked = true;
+                    break;
+                }
+            }
+        }
+
         function render() {
+            enforceCare();
             const { type, pkg, care, addons } = state();
 
             let once = pkg.price;
@@ -757,10 +834,6 @@ const config = {
             );
             out("plan").hidden = false;
 
-            out("bar").textContent = `From ${euro.format(once)}${
-                monthly ? ` + ${euro.format(monthly)}/mo` : ""
-            }`;
-            if (bar) bar.hidden = false;
 
             const body = [
                 "Hi Maarten,",
@@ -814,6 +887,9 @@ const config = {
                 care: care
                     ? `${care.name} · ${euro.format(care.monthly)} / month`
                     : "No care plan",
+                estimate: `From ${euro.format(once)}${
+                    monthly ? ` + ${euro.format(monthly)}/mo` : ""
+                }`,
                 details: form.dataset.sent ? "Sent" : "",
             };
             stepEls.forEach((el) => {
@@ -953,11 +1029,9 @@ const config = {
             if ((e.target as HTMLInputElement).type === "number") render();
         });
 
+        // Leaving the estimate step for the details: the visitor wants a quote
+        // (the step itself opens through the generic "Next" handler below)
         send.addEventListener("click", () => {
-            setOpen("details", true);
-            form.querySelector<HTMLInputElement>("#f-name")?.focus({
-                preventScroll: true,
-            });
             const s = render();
             track("estimator-send", {
                 type: s.type?.id ?? "none",
@@ -981,29 +1055,8 @@ const config = {
                 const index = stepEls.indexOf(step);
                 const next = stepEls[index + 1]?.dataset.step ?? null;
                 setOpen(next, true);
-                if (!next) {
-                    // Last step: hand over to the estimate
-                    document
-                        .getElementById("estimate")
-                        ?.scrollIntoView({
-                            behavior: reduceMotion ? "auto" : "smooth",
-                            block: "nearest",
-                        });
-                    send.focus({ preventScroll: true });
-                }
             }
         });
-
-        // The estimate sticks right below the sticky section heading + intro
-        const side = form.querySelector<HTMLElement>(":scope > .services__side");
-        if (side && "ResizeObserver" in window) {
-            new ResizeObserver(([entry]) => {
-                form.style.setProperty(
-                    "--side-height",
-                    `${Math.ceil(entry.borderBoxSize[0].blockSize)}px`
-                );
-            }).observe(side);
-        }
 
         form.dataset.stepper = "on";
         setOpen(openStep, false, false);
@@ -1044,18 +1097,6 @@ const config = {
         .estimator__steps {
             grid-column: 2;
             grid-row: 1 / -1;
-        }
-
-        /*
-         * Left column under the heading + intro, sticky right below them
-         * (--side-height is measured in the script) until the section ends.
-         */
-        .summary {
-            position: sticky;
-            top: calc(var(--side-height, 0px) + var(--space-m));
-            grid-column: 1;
-            grid-row: 2;
-            margin-top: var(--space-m);
         }
     }
 
@@ -1189,8 +1230,7 @@ const config = {
         cursor: default;
     }
 
-    .estimator:not([data-stepper]) .step__next,
-    .estimator:not([data-stepper]) .summary__send {
+    .estimator:not([data-stepper]) .step__next {
         display: none;
     }
 
@@ -1267,8 +1307,7 @@ const config = {
     }
 
     .estimator[data-sent] .step[data-step="details"] .step__body,
-    .estimator[data-sent] .step__submit,
-    .estimator[data-sent] .summary__send {
+    .estimator[data-sent] .step__submit {
         display: none;
     }
 
@@ -1441,6 +1480,25 @@ const config = {
         background: var(--color-text);
         color: var(--color-bg);
         border-color: var(--color-text);
+    }
+
+    /* Care plan that doesn't fit the chosen starting point */
+    .card:has(input:disabled) {
+        opacity: 0.5;
+    }
+
+    .card:has(input:disabled):hover {
+        border-color: var(--color-border);
+    }
+
+    .card:has(input:disabled) .card__label {
+        cursor: not-allowed;
+    }
+
+    .card__only {
+        font-size: var(--step--2);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
     }
 
     .card:has(input:focus-visible) {
@@ -1698,8 +1756,7 @@ const config = {
         --summary-line: color-mix(in oklch, var(--color-bg) 25%, transparent);
         background: var(--color-text);
         color: var(--color-bg);
-        max-width: 32rem;
-        margin-top: var(--space-m);
+        margin-bottom: var(--space-s);
     }
 
     .summary__title {
@@ -1789,34 +1846,8 @@ const config = {
         border-radius: 0 var(--space-3xs) var(--space-3xs) 0;
     }
 
-    .summary__send {
-        display: inline-flex;
-        justify-content: center;
-        padding: var(--space-2xs) var(--space-s);
-        border: 0;
-        border-radius: 100vw;
-        background: var(--color-bg);
-        color: var(--color-text);
-        font: inherit;
-        font-size: var(--step--1);
-        font-weight: 500;
-        text-decoration: none;
-        cursor: pointer;
-        transition: opacity 120ms ease;
-    }
-
-    .summary__send:hover {
-        opacity: 0.85;
-    }
-
-    .summary__send:focus-visible,
     .summary__small a:focus-visible {
         outline: 2px solid var(--color-bg);
-        outline-offset: var(--space-3xs);
-    }
-
-    .bar:focus-visible {
-        outline: 2px solid var(--color-accent);
         outline-offset: var(--space-3xs);
     }
 
@@ -1832,46 +1863,13 @@ const config = {
         text-underline-offset: 0.2em;
     }
 
-    /* Mobile: sticky total while scrolling through the steps */
-    .bar {
-        position: sticky;
-        bottom: 0;
-        z-index: 3;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: var(--space-s);
-        margin-inline: calc(var(--space-xs) * -1);
-        padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-xs);
-        background: var(--color-text);
-        color: var(--color-bg);
-        font-size: var(--step--1);
-        text-decoration: none;
-    }
-
-    .bar[hidden] {
-        display: none;
-    }
-
-    .bar__total {
-        font-variant-numeric: tabular-nums;
-    }
-
-    /* Estimate is always in view next to the steps: no sticky total needed */
-    @media (min-width: 55rem) {
-        .bar {
-            display: none;
-        }
-    }
-
     @media (prefers-reduced-motion: reduce) {
         .step::before,
         .step__marker,
         .step__next,
         .step__submit,
         .card,
-        .type__label,
-        .summary__send {
+        .type__label {
             transition: none;
         }
     }

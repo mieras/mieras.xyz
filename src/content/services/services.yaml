@@ -38,9 +38,10 @@ stack:
     url: https://www.netlify.com
     body: Fast hosting on a global CDN with SSL, deploy previews and a built-in contact form. Every change is first checked on a private preview before it goes live.
     specs:
-      - "Free plan: 300 credits, custom domain and SSL included"
-      - "Personal plan ($9 a month) for sites with more traffic or frequent publishing"
+      - Runs on my Netlify account, so there's nothing for you to set up or pay
+      - Custom domain, SSL and deploy previews included
       - Hosting is included in every care plan
+      - Very heavy traffic or publishing? Extra usage is passed on at cost, always discussed first
   - name: Umami
     role: Statistics
     url: https://umami.is
@@ -204,7 +205,7 @@ detailsTiming:
   - Within 3 months
   - Later this year
   - Just exploring
-detailsPrivacy: I only use your details to reply to this request. Submissions are stored with Netlify (EU-US Data Privacy Framework) and deleted after 90 days.
+detailsPrivacy: I only use your details to reply to this request. Submissions are stored with Netlify (EU-US Data Privacy Framework) and I receive a copy by email. If we don't start a project, I delete both within 90 days.
 detailsSubmit: Send request
 detailsSuccess: Thanks, your request is on its way. I'll get back to you with a fixed quote and a planning.
 detailsError: Sending didn't work. Please try again, or email me at
@@ -213,6 +214,7 @@ plans:
   - id: personal
     name: Personal
     for: Freelancer or artist, a simple one-pager
+    onlyFor: personal
     monthly: 19
     yearly: 190
     items:
@@ -269,7 +271,7 @@ faqTitle: Good to know
 faqIntro: The questions I get asked most.
 faq:
   - q: Do I pay Sanity, Netlify or Umami separately?
-    a: Usually not. Almost every site fits within the free plans, and hosting is part of the care plan. Only if a site outgrows them, for example lots of traffic or many editors, do we discuss a paid plan first.
+    a: Usually not. Your site runs on my Netlify account and hosting is part of the care plan. Sanity and Umami fit their free plans for almost every site. If a site needs much more, for example very heavy traffic or many editors, we discuss it first and extra costs are passed on at cost.
   - q: Can I edit everything myself?
     a: Text, images, pages, menu, footer and SEO, yes. New features or new section types are a job for me.
   - q: What if I want to leave?
@@ -279,6 +281,6 @@ faq:
 
 finePrint:
   - All prices excl. VAT. Build prices are starting points; you get a fixed quote after the intro.
-  - Prices of Sanity, Netlify and Umami are in US dollars, set by those companies and may change.
+  - Third-party prices (Sanity, Umami and extra Netlify usage) are in US dollars, set by those companies and may change.
   - On Sanity's free plan the dataset is public. Published content can be read through the Sanity API by anyone who knows the project ID. Drafts stay private. Need private content? That takes the Growth plan.
   - Care plans run for 12 months, then renew yearly with one month notice.

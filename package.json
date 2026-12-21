@@ -11,20 +11,20 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@astrojs/netlify": "^8.2.10",
+    "@astrojs/netlify": "^8.2.15",
     "@hackernoon/pixel-icon-library": "^1.1.0",
     "@netlify/blobs": "^11.1.5",
-    "astro": "^7.4.1",
-    "gsap": "^3.15.0",
-    "lenis": "^1.3.27",
-    "marked": "^18.1.1",
-    "sass": "^1.106.0",
-    "three": "^0.186.1",
+    "astro": "^7.5.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "marked": "^18.4.1",
+    "sass": "^1.109.0",
+    "three": "^0.187.0",
     "utopia-core-scss": "^1.3.1",
     "weather-icons": "^1.3.2",
     "web-haptics": "^0.0.6"
   },
   "devDependencies": {
-    "prettier": "^3.9.10"
+    "prettier": "^3.10.2"
   }
 }
