@@ -15,9 +15,9 @@
  *   FORM_NOTIFY_TO   bv. info@bakkerijjansen.nl (meerdere: komma ertussen)
  */
 
-// Eigen typen, zodat de snippet geen extra dependency nodig heeft
+// Eigen type, zodat de snippet geen extra dependency nodig heeft.
+// Env via process.env: server-side secrets lezen we overal zo (AGENTS.md).
 type FormSubmittedEvent = { data: Record<string, unknown> };
-declare const Netlify: { env: { get(key: string): string | undefined } };
 
 // Velden die niet in de mail horen
 const SKIP = new Set(["form-name", "bot-field", "subject", "g-recaptcha-response"]);
@@ -47,15 +47,15 @@ function body(data: Record<string, unknown>): string {
 }
 
 async function send(data: Record<string, unknown>) {
-    const apiKey = Netlify.env.get("MAILGUN_API_KEY");
-    const domain = Netlify.env.get("MAILGUN_DOMAIN");
-    const from = Netlify.env.get("FORM_FROM");
-    const to = Netlify.env.get("FORM_NOTIFY_TO");
+    const apiKey = process.env.MAILGUN_API_KEY;
+    const domain = process.env.MAILGUN_DOMAIN;
+    const from = process.env.FORM_FROM;
+    const to = process.env.FORM_NOTIFY_TO;
     if (!apiKey || !domain || !from || !to) {
         throw new Error("form-mail: MAILGUN_API_KEY, MAILGUN_DOMAIN, FORM_FROM of FORM_NOTIFY_TO ontbreekt");
     }
     const host =
-        Netlify.env.get("MAILGUN_REGION") === "us" ? "api.mailgun.net" : "api.eu.mailgun.net";
+        process.env.MAILGUN_REGION === "us" ? "api.mailgun.net" : "api.eu.mailgun.net";
 
     const message = new URLSearchParams({
         from,
