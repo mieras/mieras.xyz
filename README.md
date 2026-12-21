@@ -37,6 +37,10 @@ Features go via a PR to `staging`. Only bundled releases (PR `staging → main`)
 | `SPOTIFY_CLIENT_ID`     | No       | Spotify app client ID for recently played marquee.                                                                            |
 | `SPOTIFY_CLIENT_SECRET` | No       | Spotify app client secret.                                                                                                    |
 | `SPOTIFY_REFRESH_TOKEN` | No       | Spotify OAuth refresh token.                                                                                                  |
+| `MAILGUN_API_KEY`       | No       | Mailgun sending key for `mg.mieras.xyz` (secret, Netlify only). Without the four form variables, requests stay in Netlify Forms without an email. |
+| `MAILGUN_DOMAIN`        | No       | Mailgun sending domain, `mg.mieras.xyz` (EU region).                                                                         |
+| `FORM_FROM`             | No       | Sender of the request emails, e.g. `Website mieras.xyz <forms@mg.mieras.xyz>`.                                                |
+| `FORM_NOTIFY_TO`        | No       | Where request emails go. See `_standards/FORMS.md`.                                                                           |
 
 See `.env.example` for all variables.
 
