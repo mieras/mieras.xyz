@@ -43,8 +43,8 @@ const paragraphs = (text: string) =>
                 <a
                     class="services__cta"
                     href="#pricing"
-                    data-umami-event="services-cta"
-                    data-umami-event-position="hero">{d.heroCta}</a
+                    data-track="services-cta"
+                    data-track-position="hero">{d.heroCta}</a
                 >
             </div>
         <div class="services__intro">
@@ -66,8 +66,8 @@ const paragraphs = (text: string) =>
                                 <a
                                     href={tool.url}
                                     rel="noopener"
-                                    data-umami-event="services-stack"
-                                    data-umami-event-tool={tool.name}>
+                                    data-track="services-stack"
+                                    data-track-tool={tool.name}>
                                     {tool.name}
                                 </a>
                                 <span class="stack__role">{tool.role}</span>
@@ -213,8 +213,8 @@ const paragraphs = (text: string) =>
             <a
                 class="services__cta"
                 href={mailto}
-                data-umami-event="services-cta"
-                data-umami-event-position="outro">{d.cta.label}</a
+                data-track="services-cta"
+                data-track-position="outro">{d.cta.label}</a
             >
         </section>
     </main>
