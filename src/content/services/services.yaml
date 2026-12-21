@@ -205,7 +205,7 @@ detailsTiming:
   - Within 3 months
   - Later this year
   - Just exploring
-detailsPrivacy: I only use your details to reply to this request. Submissions are stored with Netlify (EU-US Data Privacy Framework) and deleted after 90 days.
+detailsPrivacy: I only use your details to reply to this request. Submissions are stored with Netlify (EU-US Data Privacy Framework) and I receive a copy by email. If we don't start a project, I delete both within 90 days.
 detailsSubmit: Send request
 detailsSuccess: Thanks, your request is on its way. I'll get back to you with a fixed quote and a planning.
 detailsError: Sending didn't work. Please try again, or email me at
