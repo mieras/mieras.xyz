@@ -499,11 +499,13 @@ const config = {
                             </div>
                             <div class="field field--full">
                                 <label for="f-timing">When would you like to start?</label>
-                                <select id="f-timing" name="timing">
-                                    {d.detailsTiming.map((t) => (
-                                        <option value={t}>{t}</option>
-                                    ))}
-                                </select>
+                                <div class="field__select">
+                                    <select id="f-timing" name="timing">
+                                        {d.detailsTiming.map((t) => (
+                                            <option value={t}>{t}</option>
+                                        ))}
+                                    </select>
+                                </div>
                             </div>
                             <div class="field field--full">
                                 <label for="f-message">
@@ -1239,6 +1241,8 @@ const config = {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-s);
+        /* Comfortable line length for a form; matches the notes around it */
+        max-width: 36rem;
     }
 
     @container (min-width: 30rem) {
@@ -1278,6 +1282,31 @@ const config = {
         background: var(--color-bg);
         border: 1px solid var(--color-text-muted);
         border-radius: var(--space-3xs);
+    }
+
+    /* Own chevron: the native arrow sits against the edge and differs per
+       browser. The wrapper carries it, because a <select> has no ::after. */
+    .field__select {
+        position: relative;
+    }
+
+    .field__select select {
+        appearance: none;
+        padding-right: calc(var(--space-xs) * 2 + 0.6em);
+        cursor: pointer;
+    }
+
+    .field__select::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: calc(var(--space-xs) + 0.1em);
+        width: 0.45em;
+        height: 0.45em;
+        border-right: 1.5px solid var(--color-text);
+        border-bottom: 1.5px solid var(--color-text);
+        transform: translateY(-70%) rotate(45deg);
+        pointer-events: none;
     }
 
     .field textarea {
