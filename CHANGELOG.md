@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Umami Cloud analytics on all pages: cookieless, only counted on `mieras.xyz` (not on deploy previews or localhost), respects Do Not Track; CSP allows `cloud.umami.is` and `api-gateway.umami.dev`
+- Umami events on `/services`: `services-stack` (stack link clicks, per tool) and `services-faq` (which FAQ question gets opened)
+
 ### Changed
 
 - `/services` on mobile: the estimate opens as a bottom sheet (modal `<dialog>`) from the sticky total bar instead of sitting below the steps
