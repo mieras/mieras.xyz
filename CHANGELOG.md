@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Umami event `spotify` (song, artist and page) on track links in the homepage marquee and on `/feed`
+
+### Fixed
+
+- Umami click tracking: dragging a marquee no longer counts as a click on the link under the cursor
+
 ---
 
 ## 2026-12-21

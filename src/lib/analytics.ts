@@ -8,6 +8,7 @@
  *
  * Events (no personal data, only paths and link labels):
  * - `data-track="name"` on a link: that event, with `data-track-*` as data
+ *   (e.g. spotify: { song, artist, from })
  * - nav:      internal link to another page { to, from, label }
  * - outbound: link to another site { url, from }
  * - email:    mailto link { from }
@@ -74,4 +75,7 @@ function onClick(event: MouseEvent) {
     track("nav", { to: url.pathname, from, label: label(link) });
 }
 
-document.addEventListener("click", onClick, { capture: true });
+// Bubble phase on <html>: after GSAP Draggable, which stops the click that ends
+// a marquee drag, and before ClientRouter, which cancels clicks on `document`.
+// <html> itself survives page transitions, so one listener is enough.
+document.documentElement.addEventListener("click", onClick);
