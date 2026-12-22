@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - Umami event `spotify` (song, artist and page) on track links in the homepage marquee and on `/feed`
 
+### Changed
+
+- `/services` estimate card: max width of 48rem on wide screens, so labels and amounts stay readable as one line
+
 ### Fixed
 
 - Umami click tracking: dragging a marquee no longer counts as a click on the link under the cursor
