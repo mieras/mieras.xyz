@@ -1554,23 +1554,17 @@ const config = {
         font-weight: 500;
     }
 
+    /* In the flow above the name, so it never overlaps the item list
+       (wide cards put the items in a second column) */
     .card__badge {
-        position: absolute;
-        top: var(--space-s);
-        right: var(--space-s);
+        order: -1;
         font-size: var(--step--2);
         letter-spacing: 0.04em;
         text-transform: uppercase;
         opacity: 0.7;
     }
 
-    /* Narrow card: the badge moves above the name instead of over it */
     @container card (width < 20rem) {
-        .card__badge {
-            position: static;
-            order: -1;
-        }
-
         .card__price {
             font-size: var(--step-2);
         }

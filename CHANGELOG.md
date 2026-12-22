@@ -11,9 +11,11 @@ All notable changes to this project are documented here.
 ### Changed
 
 - `/services` estimate card: max width of 48rem on wide screens, so labels and amounts stay readable as one line
+- `/services` FAQ: clearer ownership (content, domain, code; reusable building blocks stay mine), leaving and stopping care, continuity; Umami described as running on my account instead of a free plan
 
 ### Fixed
 
+- `/services` "Most chosen" badge no longer overlaps the item list on mid-width screens
 - Umami click tracking: dragging a marquee no longer counts as a click on the link under the cursor
 
 ---
