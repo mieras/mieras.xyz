@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- `/terms`: terms & conditions as a page, rewritten in plain language, with a print button and print styles; linked in the footer, sitemap and `llms.txt`
+- `/terms`: terms & conditions as a page, rewritten in plain language, with a print button and print styles; linked under the KVK, BTW and IBAN numbers on the homepage, in the sitemap and `llms.txt`
 - Umami event `spotify` (song, artist and page) on track links in the homepage marquee and on `/feed`
 
 ### Fixed

@@ -46,7 +46,7 @@ See `.env.example` for all variables.
 
 ## T&C
 
-The terms live at `/terms` (print button for a PDF). Edit the text in `src/content/terms/terms.yaml`; update `version` and `updated` with every change. Linked from the footer.
+The terms live at `/terms` (print button for a PDF). Edit the text in `src/content/terms/terms.yaml`; update `version` and `updated` with every change. Linked under the KVK, BTW and IBAN numbers on the homepage.
 
 ## AI readiness
 

@@ -126,6 +126,9 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
                         </a>
                     </li>
                 </ul>
+                <p class="main__terms">
+                    <a href="/terms">Terms & conditions</a>
+                </p>
             </section>
             <section
                 class="main__col main__studio"
@@ -508,6 +511,18 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
     .main__list--small a:hover {
         color: var(--color-bg);
         background: var(--color-accent);
+    }
+    .main__terms {
+        margin: var(--space-2xs) 0 0;
+        font-size: var(--step--2);
+        line-height: 1.5;
+    }
+    .main__terms a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+    }
+    .main__terms a:hover {
+        text-decoration: none;
     }
     .main__copy-link {
         display: inline-flex;
