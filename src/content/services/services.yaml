@@ -45,10 +45,10 @@ stack:
   - name: Umami
     role: Statistics
     url: https://umami.is
-    body: Privacy-friendly visitor statistics. No cookies, no personal data, so no cookie banner. You see your numbers right inside the CMS.
+    body: Privacy-friendly visitor statistics, available as an add-on. No cookies, no personal data, so no cookie banner. You see your numbers right inside the CMS.
     specs:
-      - Runs on my Umami account, included in every care plan
-      - "Extended statistics add-on: goals, funnels and two years of data"
+      - Optional on every site, for a fixed monthly price
+      - Goals and funnels set up, two years of data
       - "Need Google Analytics? Possible, but only after visitor consent"
 
 featuresTitle: Included in every site
@@ -59,7 +59,7 @@ features:
   - title: Accessible
     body: Built to WCAG 2.2 AA. Keyboard navigation, visible focus, enough contrast, respect for reduced motion.
   - title: Privacy first (GDPR)
-    body: No banner up front. Video and other embeds only load after a click. Statistics without cookies.
+    body: No banner up front. Video and other embeds only load after a click. Statistics, if you add them, without cookies.
   - title: Findable
     body: Meta tags, social share images, structured data (JSON-LD), a sitemap and clean URLs, so search engines understand your site.
   - title: Ready for AI search
@@ -85,7 +85,7 @@ process:
   - title: Build
     body: I build the site on a private preview, so you can click through and give feedback.
   - title: Launch
-    body: Content in, domain connected, statistics on. You get a short handover of the CMS.
+    body: Content in and domain connected. You get a short handover of the CMS.
   - title: Care
     body: A care plan keeps the site updated, backed up and online.
 
@@ -185,8 +185,8 @@ addons:
     once: 950
     weeks: 1
   - id: stats
-    name: Extended statistics
-    body: Umami on my Pro plan, with goals and funnels set up. Two years of data.
+    name: Statistics
+    body: Privacy-friendly Umami statistics in your CMS, with goals and funnels set up. Two years of data.
     once: 150
     monthly: 15
   - id: sanitygrowth
@@ -271,7 +271,7 @@ faqTitle: Good to know
 faqIntro: The questions I get asked most.
 faq:
   - q: Do I pay Sanity, Netlify or Umami separately?
-    a: Not for a normal site. Hosting on Netlify and statistics in Umami run on my accounts and are part of the care plan, and Sanity's free plan fits almost every site. Only if a site needs much more, like very heavy traffic, many editors or the Sanity Growth plan, do extra costs apply. We always discuss that first, and I pass them on at cost.
+    a: Not for a normal site. Hosting on Netlify is part of the care plan, Sanity's free plan fits almost every site and statistics are an add-on with a fixed monthly price. Only if a site needs much more, like very heavy traffic, many editors or the Sanity Growth plan, do extra costs apply. We always discuss that first, and I pass them on at cost.
   - q: Can I edit everything myself?
     a: Text, images, pages, menu, footer and SEO, yes. New features or new section types are a job for me.
   - q: Who owns the site?
@@ -289,6 +289,6 @@ faq:
 
 finePrint:
   - All prices excl. VAT. Build prices are starting points; you get a fixed quote after the intro.
-  - Third-party prices (Sanity, Umami and extra Netlify usage) are in US dollars, set by those companies and may change.
+  - Third-party prices (Sanity and extra Netlify usage) are in US dollars, set by those companies and may change.
   - On Sanity's free plan the dataset is public. Published content can be read through the Sanity API by anyone who knows the project ID. Drafts stay private. Need private content? That takes the Growth plan.
   - Care plans run for 12 months, then renew yearly with one month notice.
