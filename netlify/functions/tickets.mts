@@ -46,10 +46,12 @@ type Env = Record<string, string | undefined>;
 class NotionFout extends Error {
     status: number;
     code: string;
-    constructor(status: number, code: string) {
+    uitleg: string;
+    constructor(status: number, code: string, uitleg = "") {
         super(`Notion ${status} ${code}`);
         this.status = status;
         this.code = code;
+        this.uitleg = uitleg;
     }
 }
 
@@ -138,7 +140,13 @@ function notion(token: string, haal: typeof fetch) {
             signal: AbortSignal.timeout(8000),
         });
         const data = (await res.json().catch(() => ({}))) as Json;
-        if (!res.ok) throw new NotionFout(res.status, String(data.code ?? ""));
+        if (!res.ok) {
+            throw new NotionFout(
+                res.status,
+                String(data.code ?? ""),
+                String(data.message ?? "").slice(0, 300)
+            );
+        }
         return data;
     };
 }
@@ -170,6 +178,20 @@ const kop = (waarde: string) => ({
     type: "heading_3",
     heading_3: { rich_text: rijk(waarde) },
 });
+
+// Hoogstens 60 alinea's (Notion: 100 blokken per keer); wat daarna komt, staat samen in de laatste
+function alineas(waarde: string) {
+    const delen = waarde.split(/\n{2,}/).filter(Boolean);
+    return [...delen.slice(0, 59), delen.slice(59).join("\n\n")]
+        .filter(Boolean)
+        .map(alinea);
+}
+
+const screenshotUrl = (doc: Json): string =>
+    typeof doc.screenshotUrl === "string" &&
+    doc.screenshotUrl.startsWith("https://cdn.sanity.io/images/")
+        ? doc.screenshotUrl.slice(0, 1000)
+        : "";
 
 async function zoek(
     api: Notion,
@@ -231,26 +253,29 @@ async function maakPagina(
     const koppelingen: Json = {
         ...(project ? { Project: { relation: [{ id: project }] } } : {}),
         ...(repo ? { Repo: { relation: [{ id: repo }] } } : {}),
-        ...(config.toegewezen
-            ? {
-                  Toegewezen: {
-                      people: [{ object: "user", id: config.toegewezen }],
-                  },
-              }
-            : {}),
     };
+    const persoon: Json = config.toegewezen
+        ? {
+              Toegewezen: {
+                  people: [{ object: "user", id: config.toegewezen }],
+              },
+          }
+        : {};
+    const beeld = screenshotUrl(doc);
     const inhoud = [
-        ...omschrijving
-            .split(/\n{2,}/)
-            .slice(0, 60)
-            .filter(Boolean)
-            .map(alinea),
+        ...alineas(omschrijving),
         ...(verwacht ? [kop("Verwacht"), alinea(verwacht)] : []),
         ...(pagina && !url ? [kop("Pagina"), alinea(pagina)] : []),
+        // De link staat er meteen in: valt de function daarna uit, dan is de screenshot niet kwijt
+        ...(beeld ? [alinea(`Screenshot: ${beeld}`)] : []),
     ];
     const gegevens = `${soort} · ${naam} ${email} · ${pagina} · ${omgeving}`;
     const pogingen: [Json, Json[]][] = [
-        [{ ...velden, ...koppelingen }, inhoud],
+        [{ ...velden, ...koppelingen, ...persoon }, inhoud],
+        [
+            { ...velden, ...koppelingen },
+            [alinea("Let op: niet toegewezen."), ...inhoud],
+        ],
         [
             velden,
             [
@@ -271,9 +296,10 @@ async function maakPagina(
         ],
     ];
 
+    const geweigerd: string[] = [];
     for (const [i, [properties, children]] of pogingen.entries()) {
         try {
-            const pagina = await api("POST", "/pages", {
+            const nieuw = await api("POST", "/pages", {
                 parent: {
                     type: "data_source_id",
                     data_source_id: config.database,
@@ -281,41 +307,40 @@ async function maakPagina(
                 properties,
                 children,
             });
-            return { pagina, volledig: i === 0 };
+            return { pagina: nieuw, geweigerd };
         } catch (fout) {
             const veldfout =
                 fout instanceof NotionFout &&
                 [400, 403, 404].includes(fout.status);
             if (!veldfout || i === pogingen.length - 1) throw fout;
+            geweigerd.push(`${fout.status} ${fout.code} ${fout.uitleg}`.trim());
         }
     }
     throw new Error("onbereikbaar");
 }
 
-/** Kopieert de screenshot naar Notion. Lukt dat niet, dan komt de link in het ticket. */
+/** Kopieert de screenshot naar Notion. Lukt dat niet, dan staat de link al in het ticket. */
 async function voegScreenshotToe(
     api: Notion,
     haal: typeof fetch,
     paginaId: string,
-    bron: unknown
+    bron: string
 ) {
-    if (
-        typeof bron !== "string" ||
-        !bron.startsWith("https://cdn.sanity.io/images/")
-    )
-        return;
-    let blok: Json;
+    if (!bron) return;
     try {
         const res = await haal(bron, {
             signal: AbortSignal.timeout(5000),
             redirect: "error",
         });
         const type = (res.headers.get("content-type") ?? "").split(";")[0];
-        const omvang = Number(res.headers.get("content-length") ?? 0);
-        if (!res.ok || !BEELDTYPES.test(type) || omvang > MAX_SCREENSHOT)
-            throw new Error("ongeschikt");
+        if (
+            !res.ok ||
+            !BEELDTYPES.test(type) ||
+            Number(res.headers.get("content-length") ?? 0) > MAX_SCREENSHOT
+        )
+            return;
         const bytes = await res.arrayBuffer();
-        if (bytes.byteLength > MAX_SCREENSHOT) throw new Error("te groot");
+        if (bytes.byteLength > MAX_SCREENSHOT) return;
         const formulier = new FormData();
         const naam = `screenshot.${type.slice(6)}`;
         formulier.set("file", new Blob([bytes], { type }), naam);
@@ -324,17 +349,13 @@ async function voegScreenshotToe(
             content_type: type,
         });
         await api("POST", `/file_uploads/${upload.id}/send`, formulier);
-        blok = {
-            object: "block",
-            type: "image",
-            image: { type: "file_upload", file_upload: { id: upload.id } },
-        };
+        const image = { type: "file_upload", file_upload: { id: upload.id } };
+        await api("PATCH", `/blocks/${paginaId}/children`, {
+            children: [{ object: "block", type: "image", image }],
+        });
     } catch {
-        blok = alinea(`Screenshot: ${bron}`);
+        // Bewust stil: het ticket staat er, met de link
     }
-    await api("PATCH", `/blocks/${paginaId}/children`, {
-        children: [blok],
-    }).catch(() => {});
 }
 
 async function ontvang(
@@ -374,9 +395,13 @@ async function ontvang(
     // Sanity levert minstens één keer af: bestaat het ticket al, dan klaar
     if ((await zoek(api, config, [id])).length)
         return antwoord({ ok: true, bestond: true });
-    const { pagina, volledig } = await maakPagina(api, config, site, id, doc);
-    await voegScreenshotToe(api, haal, pagina.id, doc.screenshotUrl);
-    return antwoord({ ok: true, volledig });
+    const { pagina, geweigerd } = await maakPagina(api, config, site, id, doc);
+    await voegScreenshotToe(api, haal, pagina.id, screenshotUrl(doc));
+    return antwoord({
+        ok: true,
+        volledig: !geweigerd.length,
+        ...(geweigerd.length ? { geweigerd } : {}),
+    });
 }
 
 const platteTekst = (delen: Json[] | undefined) =>
