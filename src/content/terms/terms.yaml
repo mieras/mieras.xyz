@@ -22,11 +22,16 @@ sections:
 
     - title: Working together
       items:
-          - I do the work with care and keep you up to date. Planning dates are estimates, unless we agree on a fixed deadline in writing.
-          - You send me the content, information and feedback I need on time, and you make sure they are correct.
+          - The quote describes what I make for you. I do the work with care and keep you up to date. Planning dates are estimates, unless we agree on a fixed deadline in writing.
+          - You choose one contact person who can make decisions. You send me the content, information and feedback I need on time, and you make sure they are correct.
           - The quote says how many revision rounds are included. Changes beyond that, or extra work caused by late or changed input, are charged separately. I tell you the cost before I start.
+
+    - title: Delivery and fixes
+      items:
           - You get to check and approve the result before it goes live or into production.
-          - Found something that isn't right? Tell me within 10 working days after delivery. I fix my own mistakes at no cost.
+          - I build for the current versions of the common browsers and devices. I can't promise that everything looks the same or works without errors everywhere.
+          - Does something not work as agreed? Tell me within 30 days after delivery and I fix it at no cost. A matter of taste is a revision, not a fault.
+          - This doesn't cover problems caused by changes that you or others make to the code, or by later changes in browsers and services. Editing your content in the CMS is always fine.
 
     - title: Other suppliers
       items:
@@ -44,14 +49,18 @@ sections:
       items:
           - Once everything is paid, the final design, the code written for you and your content are yours. I transfer the copyright in them to you in the signed quote or a separate signed document.
           - Until then you may use the work only to review it.
-          - Open-source software, fonts, stock images and other third-party material keep their own licence. General building blocks that I also use in other projects stay mine, and you may keep using them in your project without limit.
+          - My projects build on each other. Your project benefits from blocks and features I made earlier, and I may reuse and adapt new blocks and features from your project in other work. Neither of us pays extra for that, and this permission has no end date.
+          - Reuse is only about code and general solutions. It never includes your content, logo, brand, the recognisable look of your design, or confidential information.
+          - Do you want something to stay exclusively yours? We then agree on that explicitly in the quote, before I start.
+          - Blocks I made earlier stay mine. You may keep using and changing them in your project without limit, also with another developer. Open-source software, fonts, stock images and other third-party material keep their own licence.
           - Sketches and concepts we didn't choose stay mine.
-          - I may show the finished work in my portfolio, unless we agree otherwise.
+          - I may show the finished work in my portfolio and put a small credit on the site, unless we agree otherwise.
 
     - title: Rights of others
       items:
           - I make the work myself or have it made for you. As far as I know, it doesn't infringe anyone else's rights.
           - You have the rights to everything you give me, such as text, photos and logos. If someone makes a claim about that material, you handle it and cover the costs.
+          - If the project needs a paid licence, for a font or photo for example, I tell you beforehand. The licence is in your name and at your cost, unless the quote says otherwise.
           - I don't check trademarks, patents or legal requirements in your industry, unless that's in the quote.
 
     - title: Stopping early
@@ -59,6 +68,11 @@ sections:
           - You can stop a project at any time, in writing. You then pay for the work done so far and for costs I can no longer cancel.
           - If you are a business client, you also pay 30% of the remaining fee, because I kept that time free for you.
           - Either of us can end the agreement straight away if the other goes bankrupt, or doesn't keep to it after a written reminder with a reasonable deadline.
+
+    - title: Things beyond our control
+      items:
+          - If illness, an outage, a cyberattack or something else beyond our control gets in the way, neither of us is liable for the delay. We tell each other as soon as possible.
+          - If it lasts longer than 60 days, either of us can end the agreement. You then pay for the work done so far and for costs I can no longer cancel.
 
     - title: Liability
       items:
