@@ -29,6 +29,7 @@ sections:
     - title: Delivery and fixes
       items:
           - You get to check and approve the result before it goes live or into production.
+          - Keep your own copies of what you send me and of what I deliver. After the project I don't have to keep files, unless we agree on that.
           - I build for the current versions of the common browsers and devices. I can't promise that everything looks the same or works without errors everywhere.
           - Does something not work as agreed? Tell me within 30 days after delivery and I fix it at no cost. A matter of taste is a revision, not a fault.
           - This doesn't cover problems caused by changes that you or others make to the code, or by later changes in browsers and services. Editing your content in the CMS is always fine.
@@ -48,7 +49,8 @@ sections:
     - title: Who owns the work
       items:
           - Once everything is paid, the final design, the code written for you and your content are yours. I transfer the copyright in them to you in the signed quote or a separate signed document.
-          - Until then you may use the work only to review it.
+          - Until everything is paid, you may use the work only to review it.
+          - If the copyright transfer hasn't been signed yet, you may use and change the work without limit once everything is paid, also with another developer.
           - My projects build on each other. Your project benefits from blocks and features I made earlier, and I may reuse and adapt new blocks and features from your project in other work. We don't charge each other for this reuse, and this permission has no end date. Making something new for you is paid work, based on a quote.
           - Reuse is only about code and general solutions. It never includes your content, logo, brand, the recognisable look of your design, or confidential information.
           - Do you want something to stay exclusively yours? We then agree on that explicitly in the quote, before I start.
@@ -68,6 +70,7 @@ sections:
           - You can stop a project at any time, in writing. You then pay for the work done so far and for costs I can no longer cancel.
           - If you are a business client, you also pay 30% of the remaining fee, because I kept that time free for you.
           - Either of us can end the agreement straight away if the other goes bankrupt, or doesn't keep to it after a written reminder with a reasonable deadline.
+          - If I end the agreement because you don't keep to it, you pay the same as when you stop it yourself.
 
     - title: Things beyond our control
       items:
@@ -85,7 +88,7 @@ sections:
     - title: Confidentiality and privacy
       items:
           - We both keep confidential information to ourselves, also after the project ends.
-          - If I process personal data for you, the data processing agreement that comes with the SLA applies.
+          - If I process personal data for you, we sign a data processing agreement. If you have an SLA, it's part of that.
 
     - title: Law and disputes
       items:
