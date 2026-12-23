@@ -1,0 +1,98 @@
+# Content for /terms. English version; the Dutch one is nl.yaml. Change both, and update version and date.
+title: Terms & conditions
+metaDescription: The terms for working with MIERAS. Quotes, payment, who owns the work, cancelling and liability, in plain language.
+version: "1.0"
+updated: 2026-12-23
+intro: These terms apply to design and build work by MIERAS. I've kept them short and in plain language. Something unclear? Just ask.
+printLabel: Print or save as PDF
+
+sections:
+    - title: When these terms apply
+      items:
+          - These terms apply to every quote from and agreement with MIERAS, the business of Maarten Mieras ("I"). "You" are the client.
+          - Hosting and maintenance are covered by a separate service level agreement (SLA). If documents contradict each other, the signed quote or client sheet comes first, then the SLA, then these terms.
+          - Your own purchasing terms don't apply. Different arrangements are fine, as long as we both confirm them in writing. Email counts as writing.
+          - If you're a consumer, your statutory rights always come before these terms.
+
+    - title: Quotes and assignments
+      items:
+          - A quote is valid for two months. Prices exclude VAT, unless the quote says otherwise.
+          - An assignment starts when you accept the quote in writing, or when you ask me to begin.
+          - A price in one quote doesn't automatically apply to later work.
+
+    - title: Working together
+      items:
+          - The quote describes what I make for you. I do the work with care and keep you up to date. Planning dates are estimates, unless we agree on a fixed deadline in writing.
+          - You choose one contact person who can make decisions. You send me the content, information and feedback I need on time, and you make sure they are correct.
+          - The quote says how many revision rounds are included. Changes beyond that, or extra work caused by late or changed input, are charged separately. I tell you the cost before I start.
+
+    - title: Delivery and fixes
+      items:
+          - You get to check and approve the result before it goes live or into production.
+          - Keep your own copies of what you send me and of what I deliver. After the project I don't have to keep files, unless we agree on that.
+          - I build for the current versions of the common browsers and devices. I can't promise that everything looks the same or works without errors everywhere.
+          - Does something not work as agreed? Tell me within 30 days after delivery and I fix it at no cost. A matter of taste is a revision, not a fault.
+          - This doesn't cover problems caused by changes that you or others make to the code, or by later changes in browsers and services. Editing your content in the CMS is always fine.
+
+    - title: Other suppliers
+      items:
+          - Some work depends on other companies, such as hosting, a CMS, fonts or a printer. Their own terms apply to their services.
+          - I only make costs with other suppliers for you after you agree to them.
+          - Want to involve someone else in the same project? Let me know first, so we can divide the work properly.
+
+    - title: Payment
+      items:
+          - The payment term is 14 days from the invoice date. For larger projects I can invoice in parts, as set out in the quote.
+          - If you pay late, I send a reminder. After that I may charge statutory interest and the statutory collection costs.
+          - If an invoice stays unpaid 14 days after a written reminder, I may pause the work until it's paid.
+
+    - title: Who owns the work
+      items:
+          - Once everything is paid, the final design, the code written for you and your content are yours. I transfer the copyright in them to you in the signed quote or a separate signed document.
+          - Until everything is paid, you may use the work only to review it.
+          - If the copyright transfer hasn't been signed yet, you may use and change the work without limit once everything is paid, also with another developer.
+          - My projects build on each other. Your project benefits from blocks and features I made earlier, and I may reuse and adapt new blocks and features from your project in other work. We don't charge each other for this reuse, and this permission has no end date. Making something new for you is paid work, based on a quote.
+          - Reuse is only about code and general solutions. It never includes your content, logo, brand, the recognisable look of your design, or confidential information.
+          - Do you want something to stay exclusively yours? We then agree on that explicitly in the quote, before I start.
+          - Blocks I made earlier stay mine. You may keep using and changing them in your project without limit, also with another developer. Open-source software, fonts, stock images and other third-party material keep their own licence.
+          - Sketches and concepts we didn't choose stay mine.
+          - I may show the finished work in my portfolio and put a small credit on the site, unless we agree otherwise.
+
+    - title: Rights of others
+      items:
+          - I make the work myself or have it made for you. As far as I know, it doesn't infringe anyone else's rights.
+          - You have the rights to everything you give me, such as text, photos and logos. If someone makes a claim about that material, you handle it and cover the costs.
+          - If the project needs a paid licence, for a font or photo for example, I tell you beforehand. The licence is in your name and at your cost, unless the quote says otherwise.
+          - I don't check trademarks, patents or legal requirements in your industry, unless that's in the quote.
+
+    - title: Stopping early
+      items:
+          - You can stop a project at any time, in writing. You then pay for the work done so far and for costs I can no longer cancel.
+          - If you are a business client, you also pay 30% of the remaining fee, because I kept that time free for you.
+          - Either of us can end the agreement straight away if the other goes bankrupt, or doesn't keep to it after a written reminder with a reasonable deadline.
+          - If I end the agreement because you don't keep to it, you pay the same as when you stop it yourself.
+
+    - title: Things beyond our control
+      items:
+          - If illness, an outage, a cyberattack or something else beyond our control gets in the way, neither of us is liable for the delay. We tell each other as soon as possible.
+          - If it lasts longer than 60 days, either of us can end the agreement. You then pay for the work done so far and for costs I can no longer cancel.
+
+    - title: Liability
+      items:
+          - If something goes wrong through my fault, let me know in writing and give me a reasonable time to fix it.
+          - I'm liable for direct damage only, up to the fee for the project concerned, and never more than €50,000. I'm not liable for indirect damage, such as lost profit or lost data.
+          - I'm not liable for mistakes or outages at other suppliers.
+          - These limits don't apply to intent or gross negligence.
+          - A claim expires two years after the project ends.
+
+    - title: Confidentiality and privacy
+      items:
+          - We both keep confidential information to ourselves, also after the project ends.
+          - If I process personal data for you, we sign a data processing agreement. If you have an SLA, it's part of that.
+
+    - title: Law and disputes
+      items:
+          - Dutch law applies. If we disagree, we first try to work it out together. If that fails, the competent Dutch court decides.
+          - These terms exist in Dutch and English. If the two differ, the Dutch version applies.
+          - If one of these terms turns out to be invalid, the others stay in force.
+          - The version you received with your quote applies to that project. A newer version doesn't change it.

@@ -178,4 +178,17 @@ const services = defineCollection({
   }),
 });
 
-export const collections = { footer, feed, main, marquee, seo, services };
+const terms = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,json}', base: './src/content/terms' }),
+  schema: z.object({
+    title: z.string(),
+    metaDescription: z.string(),
+    version: z.string(),
+    updated: z.coerce.date(),
+    intro: z.string(),
+    printLabel: z.string(),
+    sections: z.array(z.object({ title: z.string(), items: z.array(z.string()) })),
+  }),
+});
+
+export const collections = { footer, feed, main, marquee, seo, services, terms };

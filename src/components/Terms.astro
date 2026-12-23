@@ -1,0 +1,337 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { getEntry } from "astro:content";
+
+interface Props {
+    lang: "en" | "nl";
+}
+const { lang } = Astro.props;
+
+const versions = [
+    { lang: "en", path: "/terms", short: "EN", name: "English" },
+    { lang: "nl", path: "/terms/nl", short: "NL", name: "Nederlands" },
+] as const;
+
+const entry = await getEntry("terms", lang === "nl" ? "nl" : "terms");
+const main = await getEntry("main", "main");
+const footer = await getEntry("footer", "footer");
+if (!entry || !main) throw new Error("Missing terms or main content");
+
+const d = entry.data;
+const { contact, address } = main.data;
+const kvk = footer?.data?.kvk;
+const btw = footer?.data?.btw;
+const addressLine = address
+    ?.split(/\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join(", ");
+
+const date = new Intl.DateTimeFormat(lang === "nl" ? "nl-NL" : "en-GB", {
+    dateStyle: "long",
+    timeZone: "UTC",
+}).format(d.updated);
+---
+
+<BaseLayout
+    title={`${d.title} • Maarten Mieras`}
+    description={d.metaDescription}
+    {lang}
+>
+    <Fragment slot="head">
+        {
+            versions.map((v) => (
+                <link
+                    rel="alternate"
+                    hreflang={v.lang}
+                    href={new URL(v.path, Astro.site ?? "https://mieras.xyz").href}
+                />
+            ))
+        }
+    </Fragment>
+    <Header />
+
+    <main id="main" class="terms">
+        <header class="terms__top">
+            <nav
+                class="terms__languages"
+                aria-label={lang === "nl" ? "Taal" : "Language"}
+            >
+                {
+                    versions.map((v) => (
+                        <a
+                            href={v.path}
+                            hreflang={v.lang}
+                            lang={v.lang}
+                            aria-label={`${v.short}, ${v.name}`}
+                            aria-current={v.lang === lang ? "page" : undefined}
+                        >
+                            {v.short}
+                        </a>
+                    ))
+                }
+            </nav>
+            <h1 class="terms__title">{d.title}</h1>
+            <p class="terms__intro">{d.intro}</p>
+            <p class="terms__meta">
+                {lang === "nl" ? "Versie" : "Version"} {d.version}, <time
+                    datetime={d.updated.toISOString().slice(0, 10)}>{date}</time
+                >
+            </p>
+            <button type="button" class="terms__print" data-print>
+                {d.printLabel}
+            </button>
+        </header>
+
+        <div class="terms__body">
+            {
+                d.sections.map((section, i) => (
+                    <section aria-labelledby={`terms-${i + 1}`}>
+                        <h2 class="terms__heading" id={`terms-${i + 1}`}>
+                            {i + 1}. {section.title}
+                        </h2>
+                        <ol class="terms__list" role="list">
+                            {section.items.map((item, j) => (
+                                <li>
+                                    <span class="terms__number">
+                                        {i + 1}.{j + 1}
+                                    </span>
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
+                ))
+            }
+
+            <address class="terms__sender">
+                MIERAS, {addressLine}<br />
+                <a href={`mailto:${contact}`}>{contact}</a><br />
+                KVK {kvk}, BTW {btw}
+            </address>
+        </div>
+    </main>
+
+    <Footer />
+</BaseLayout>
+
+<script>
+    // The document survives view transitions, so one listener is enough.
+    document.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("[data-print]"))
+            window.print();
+    });
+</script>
+
+<style>
+    .terms {
+        padding-inline: var(--space-xs);
+        padding-block: var(--space-xl) var(--space-2xl);
+    }
+
+    .terms__top {
+        margin-bottom: var(--space-xl);
+    }
+
+    .terms__languages {
+        display: flex;
+        gap: var(--space-2xs);
+        margin-bottom: var(--space-m);
+        font-size: var(--step--1);
+        line-height: 1.2;
+    }
+
+    .terms__languages a {
+        padding: var(--space-2xs) var(--space-xs);
+        border-radius: 100vw;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .terms__languages a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .terms__languages a[aria-current] {
+        background: rgb(from var(--color-text) r g b / 0.08);
+    }
+
+    .terms__title {
+        margin: 0 0 var(--space-m);
+        font-size: var(--step-5);
+        font-weight: 500;
+        line-height: 0.95;
+        text-wrap: balance;
+    }
+
+    .terms__intro {
+        max-width: 34ch;
+        margin: 0 0 var(--space-s);
+        font-size: var(--step-2);
+        font-weight: 450;
+        line-height: 1.15;
+        color: var(--color-text-muted);
+    }
+
+    .terms__meta {
+        margin: 0 0 var(--space-s);
+        font-size: var(--step--1);
+        line-height: 1.4;
+        color: var(--color-text-muted);
+    }
+
+    .terms__print {
+        padding: var(--space-2xs) var(--space-s);
+        border: 0;
+        border-radius: 100vw;
+        background: var(--color-text);
+        color: var(--color-bg);
+        font: inherit;
+        font-size: var(--step--1);
+        line-height: 1.2;
+        cursor: pointer;
+        transition: opacity 120ms ease;
+    }
+
+    .terms__print:hover {
+        opacity: 0.85;
+    }
+
+    .terms__body {
+        max-width: 65ch;
+    }
+
+    .terms__heading {
+        margin: var(--space-l) 0 var(--space-xs);
+        font-size: var(--step-1);
+        font-weight: 500;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    .terms__list {
+        display: grid;
+        gap: var(--space-2xs);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .terms__list li {
+        display: grid;
+        grid-template-columns: 5ch minmax(0, 1fr);
+        font-weight: 450;
+        line-height: 1.45;
+        text-wrap: pretty;
+    }
+
+    .terms__number {
+        color: var(--color-text-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .terms__sender {
+        margin-top: var(--space-xl);
+        padding-top: var(--space-s);
+        border-top: 1px solid var(--color-border);
+        font-size: var(--step--1);
+        font-style: normal;
+        line-height: 1.5;
+    }
+
+    .terms__sender a {
+        color: inherit;
+    }
+
+    @media (min-width: 55rem) {
+        .terms__body {
+            margin-left: calc(50% + var(--space-xs) / 2);
+        }
+    }
+</style>
+
+<!-- Print: only the text, always black on white, also from dark mode -->
+<style is:global>
+    @media print {
+        @page {
+            size: A4;
+            margin: 16mm 18mm;
+        }
+
+        html:has(.terms) {
+            --color-bg: white;
+            --color-text: black;
+            --color-text-muted: #444;
+            --color-border: #999;
+            font-size: 10pt;
+        }
+
+        html:has(.terms)
+            :is(
+                .header,
+                .footer,
+                .skip-link,
+                .theme-toggle-fixed,
+                .page-progress,
+                .terms__languages,
+                .terms__print
+            ) {
+            display: none !important;
+        }
+
+        html:has(.terms) .page {
+            display: block;
+            min-height: 0;
+            /* Not half-faded when printing during a page transition */
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
+        html:has(.terms) .terms {
+            padding: 0;
+            font-size: 10pt;
+        }
+
+        html:has(.terms) .terms__top {
+            margin-bottom: 8mm;
+        }
+
+        html:has(.terms) .terms__title {
+            margin-bottom: 4mm;
+            font-size: 22pt;
+        }
+
+        html:has(.terms) .terms__intro {
+            max-width: none;
+            margin-bottom: 2mm;
+            font-size: 11pt;
+        }
+
+        html:has(.terms) :is(.terms__meta, .terms__sender) {
+            font-size: 9pt;
+        }
+
+        html:has(.terms) .terms__body {
+            max-width: none;
+            margin-left: 0;
+        }
+
+        html:has(.terms) .terms__heading {
+            margin: 5mm 0 1.5mm;
+            font-size: 12pt;
+            break-after: avoid;
+        }
+
+        html:has(.terms) .terms__sender {
+            margin-top: 6mm;
+            padding-top: 3mm;
+        }
+
+        html:has(.terms) :is(.terms__list li, .terms__sender) {
+            break-inside: avoid;
+        }
+    }
+</style>

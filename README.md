@@ -46,7 +46,7 @@ See `.env.example` for all variables.
 
 ## T&C
 
-Place your terms & conditions PDF at `public/terms.pdf` for the footer link to work.
+The terms live at `/terms` (English) and `/terms/nl` (Dutch, which prevails), with a print button for a PDF. Edit the text in `src/content/terms/terms.yaml` and `nl.yaml`, always both; update `version` and `updated` with every change. Linked under the KVK, BTW and IBAN numbers on the homepage.
 
 ## AI readiness
 
