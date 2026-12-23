@@ -45,10 +45,10 @@ stack:
   - name: Umami
     role: Statistics
     url: https://umami.is
-    body: Privacy-friendly visitor statistics. No cookies, no personal data, so no cookie banner. You see your numbers right inside the CMS.
+    body: Privacy-friendly visitor statistics, available as an add-on. No cookies, no personal data, so no cookie banner. You see your numbers right inside the CMS.
     specs:
-      - "Free plan: 100,000 events a month, 6 months of data"
-      - "Pro plan ($20 a month): 1M events, 2 years of data"
+      - Optional on every site, for a fixed monthly price
+      - Goals and funnels set up, two years of data
       - "Need Google Analytics? Possible, but only after visitor consent"
 
 featuresTitle: Included in every site
@@ -59,7 +59,7 @@ features:
   - title: Accessible
     body: Built to WCAG 2.2 AA. Keyboard navigation, visible focus, enough contrast, respect for reduced motion.
   - title: Privacy first (GDPR)
-    body: No banner up front. Video and other embeds only load after a click. Statistics without cookies.
+    body: No banner up front. Video and other embeds only load after a click. Statistics, if you add them, without cookies.
   - title: Findable
     body: Meta tags, social share images, structured data (JSON-LD), a sitemap and clean URLs, so search engines understand your site.
   - title: Ready for AI search
@@ -73,7 +73,7 @@ features:
   - title: Safe changes
     body: Every change is tested on a preview first and released in bundles. Code lives in Git, your content is backed up.
   - title: Yours to keep
-    body: The code and content belong to you. If you ever leave, you get the full repository and a content export.
+    body: Your content, your domain and the code of your site are yours. If you ever leave, you get the repository and a content export.
 
 processTitle: How it works
 processIntro: From the first chat to launch day, and I stick around after.
@@ -85,7 +85,7 @@ process:
   - title: Build
     body: I build the site on a private preview, so you can click through and give feedback.
   - title: Launch
-    body: Content in, domain connected, statistics on. You get a short handover of the CMS.
+    body: Content in and domain connected. You get a short handover of the CMS.
   - title: Care
     body: A care plan keeps the site updated, backed up and online.
 
@@ -185,10 +185,10 @@ addons:
     once: 950
     weeks: 1
   - id: stats
-    name: Extended statistics
-    body: Umami on my Pro plan, with goals and funnels set up. Two years of data.
+    name: Statistics
+    body: Privacy-friendly Umami statistics in your CMS, with goals and funnels set up. Two years of data.
     once: 150
-    monthly: 15
+    monthly: 19
   - id: sanitygrowth
     name: Sanity Growth
     body: Editor roles, comments, scheduled publishing and a private dataset. Set up for free.
@@ -271,16 +271,24 @@ faqTitle: Good to know
 faqIntro: The questions I get asked most.
 faq:
   - q: Do I pay Sanity, Netlify or Umami separately?
-    a: Usually not. Your site runs on my Netlify account and hosting is part of the care plan. Sanity and Umami fit their free plans for almost every site. If a site needs much more, for example very heavy traffic or many editors, we discuss it first and extra costs are passed on at cost.
+    a: Not for a normal site. Hosting on Netlify is part of the care plan, Sanity's free plan fits almost every site and statistics are an add-on with a fixed monthly price. Only if a site needs much more, like very heavy traffic, many editors or the Sanity Growth plan, do extra costs apply. We always discuss that first, and I pass them on at cost.
   - q: Can I edit everything myself?
     a: Text, images, pages, menu, footer and SEO, yes. New features or new section types are a job for me.
+  - q: Who owns the site?
+    a: You own your content, your domain and the design made for you. The code of your site is yours to use, change and host wherever you like. I keep the right to reuse my general building blocks, like components and setup, in other projects. That's part of how I keep prices down.
+  - q: Who owns the domain?
+    a: You. It's registered in your name, with a registrar of your choice. I only point it to the site. No domain yet? I'll help you register one in your name.
   - q: What if I want to leave?
-    a: You get the full source code and a content export. No lock-in.
+    a: Once all invoices are paid, you get the site's code repository and a full content export, and I move the Sanity project to your own account. No exit fee and no lock-in. Help beyond that handover, like setting up new hosting, is billed in strips.
+  - q: Can I stop the care plan?
+    a: Yes, with one month's notice before the yearly renewal. Hosting is part of the plan, so the site then needs a new home. I hand everything over as described above.
+  - q: What if you're not available?
+    a: The code lives in Git, your content in Sanity and the setup is documented in the repository. Another developer can take over without starting from scratch.
   - q: How long does a project take?
     a: A one-pager can be live in a few weeks. Larger sites depend on content and feedback rounds. You get a planning with the quote.
 
 finePrint:
   - All prices excl. VAT. Build prices are starting points; you get a fixed quote after the intro.
-  - Third-party prices (Sanity, Umami and extra Netlify usage) are in US dollars, set by those companies and may change.
+  - Third-party prices (Sanity and extra Netlify usage) are in US dollars, set by those companies and may change.
   - On Sanity's free plan the dataset is public. Published content can be read through the Sanity API by anyone who knows the project ID. Drafts stay private. Need private content? That takes the Growth plan.
   - Care plans run for 12 months, then renew yearly with one month notice.
