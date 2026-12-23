@@ -46,7 +46,7 @@ See `.env.example` for all variables.
 
 ## T&C
 
-Place your terms & conditions PDF at `public/terms.pdf` for the footer link to work.
+The terms live at `/terms` (print button for a PDF). Edit the text in `src/content/terms/terms.yaml`; update `version` and `updated` with every change. Linked from the footer.
 
 ## AI readiness
 

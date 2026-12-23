@@ -79,6 +79,9 @@ const iconClass = getWeatherIconClass(conditionCode);
         <p class="footer__line footer__line--date">
             Today is: <span id="live-date"></span>
         </p>
+        <p class="footer__line">
+            <a class="footer__link" href="/terms">Terms & conditions</a>
+        </p>
     </div>
     <div class="footer__col footer__col--2">
         <p class="footer__line">
@@ -152,6 +155,10 @@ const iconClass = getWeatherIconClass(conditionCode);
     }
     .footer__line {
         margin: 0;
+    }
+    .footer__link {
+        color: inherit;
+        text-underline-offset: 0.15em;
     }
     .footer__weather-icon {
         font-style: normal;

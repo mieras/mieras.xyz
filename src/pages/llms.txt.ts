@@ -12,6 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
     const seo = await getEntry("seo", "seo");
     const feed = await getEntry("feed", "feed");
     const services = await getEntry("services", "services");
+    const terms = await getEntry("terms", "terms");
 
     const person = seo!.data.person;
     const org = seo!.data.organization;
@@ -37,6 +38,11 @@ export const GET: APIRoute = async ({ site }) => {
             title: `${services?.data.title ?? "Websites"}: services and pricing`,
             path: "/services",
             description: services?.data.metaDescription,
+        },
+        {
+            title: terms?.data.title ?? "Terms & conditions",
+            path: "/terms",
+            description: terms?.data.metaDescription,
         },
     ];
 
