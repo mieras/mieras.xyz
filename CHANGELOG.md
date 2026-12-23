@@ -12,7 +12,7 @@ All notable changes to this project are documented here.
 
 - `/services` estimate card: max width of 48rem on wide screens, so labels and amounts stay readable as one line
 - `/services` FAQ: clearer ownership (content, domain, code; reusable building blocks stay mine), leaving and stopping care, continuity; statistics no longer implied as included
-- `/services` statistics: Umami is an add-on only ("Statistics", was "Extended statistics"); Umami plan details removed from the stack section and fine print
+- `/services` statistics: Umami is an add-on only ("Statistics", was "Extended statistics"); Umami plan details removed from the stack section and fine print; €19/mo (was €15)
 
 ### Fixed
 
