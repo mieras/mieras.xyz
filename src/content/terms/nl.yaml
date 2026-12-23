@@ -1,0 +1,98 @@
+# Dutch version of /terms, shown at /terms/nl. The English one is terms.yaml. Change both, and update version and date.
+title: Algemene voorwaarden
+metaDescription: De voorwaarden voor werken met MIERAS. Offertes, betaling, van wie het werk is, stoppen en aansprakelijkheid, in gewone taal.
+version: "1.0"
+updated: 2026-12-23
+intro: Deze voorwaarden gelden voor het ontwerp- en ontwikkelwerk van MIERAS. Ik heb ze kort en in gewone taal gehouden. Is iets onduidelijk? Vraag het gerust.
+printLabel: Print of bewaar als pdf
+
+sections:
+    - title: Wanneer deze voorwaarden gelden
+      items:
+          - 'Deze voorwaarden gelden voor elke offerte van en overeenkomst met MIERAS, het bedrijf van Maarten Mieras ("ik"). "Jij" bent de opdrachtgever.'
+          - "Voor hosting en onderhoud geldt een aparte overeenkomst (SLA). Spreken documenten elkaar tegen, dan gaat de getekende offerte of het klantblad voor, daarna de SLA en daarna deze voorwaarden."
+          - "Je eigen inkoopvoorwaarden gelden niet. Andere afspraken kunnen, als we die allebei schriftelijk bevestigen. Mail telt ook als schriftelijk."
+          - "Ben je consument, dan gaan je wettelijke rechten altijd voor op deze voorwaarden."
+
+    - title: Offertes en opdrachten
+      items:
+          - "Een offerte is twee maanden geldig. Prijzen zijn exclusief btw, tenzij de offerte iets anders zegt."
+          - "Een opdracht begint als je de offerte schriftelijk accepteert, of als je me vraagt te beginnen."
+          - "Een prijs uit een offerte geldt niet automatisch voor later werk."
+
+    - title: Samenwerken
+      items:
+          - "In de offerte staat wat ik voor je maak. Ik doe het werk zorgvuldig en houd je op de hoogte. Data in een planning zijn schattingen, tenzij we schriftelijk een vaste deadline afspreken."
+          - "Je kiest één contactpersoon die beslissingen mag nemen. Je levert content, informatie en feedback op tijd aan en zorgt dat die kloppen."
+          - "In de offerte staat hoeveel correctierondes erbij horen. Wijzigingen daarbuiten, of extra werk door late of gewijzigde input, breng ik apart in rekening. Ik noem de kosten voordat ik begin."
+
+    - title: Oplevering en herstel
+      items:
+          - "Je controleert het resultaat en keurt het goed voordat het live of in productie gaat."
+          - "Bewaar zelf kopieën van wat je aanlevert en van wat ik oplever. Na het project hoef ik bestanden niet te bewaren, tenzij we dat afspreken."
+          - "Ik bouw voor de actuele versies van de gangbare browsers en apparaten. Ik kan niet beloven dat alles overal hetzelfde oogt of overal foutloos werkt."
+          - "Werkt iets niet zoals afgesproken? Meld het binnen 30 dagen na oplevering, dan herstel ik het gratis. Een kwestie van smaak is een correctie, geen fout."
+          - "Dit geldt niet voor problemen door wijzigingen die jij of anderen in de code maken, of door latere veranderingen in browsers en diensten. Je content aanpassen in het CMS mag altijd."
+
+    - title: Andere leveranciers
+      items:
+          - "Sommig werk hangt af van andere bedrijven, zoals voor hosting, een CMS, lettertypes of drukwerk. Voor hun diensten gelden hun eigen voorwaarden."
+          - "Ik maak pas kosten bij andere leveranciers voor je als je daarmee akkoord bent."
+          - "Wil je iemand anders bij hetzelfde project betrekken? Laat het me eerst weten, dan verdelen we het werk goed."
+
+    - title: Betaling
+      items:
+          - "De betaaltermijn is 14 dagen na de factuurdatum. Grotere projecten kan ik in delen factureren, zoals in de offerte staat."
+          - "Betaal je te laat, dan stuur ik een herinnering. Daarna mag ik de wettelijke rente en de wettelijke incassokosten rekenen."
+          - "Is een factuur 14 dagen na een schriftelijke herinnering nog niet betaald, dan mag ik het werk pauzeren tot die betaald is."
+
+    - title: Van wie het werk is
+      items:
+          - "Als alles betaald is, zijn het definitieve ontwerp, de code die ik voor je schreef en je content van jou. Het auteursrecht daarop draag ik aan je over in de getekende offerte of een apart getekend document."
+          - "Tot alles betaald is, mag je het werk alleen gebruiken om het te beoordelen."
+          - "Is de overdracht van het auteursrecht nog niet getekend, dan mag je het werk na betaling onbeperkt gebruiken en aanpassen, ook met een andere ontwikkelaar."
+          - "Mijn projecten bouwen op elkaar voort. Jouw project profiteert van blokken en functies die ik eerder maakte, en ik mag nieuwe blokken en functies uit jouw project hergebruiken en aanpassen in ander werk. Voor dit hergebruik rekenen we elkaar niets, en deze toestemming heeft geen einddatum. Iets nieuws voor je maken is betaald werk, op basis van een offerte."
+          - "Hergebruik gaat alleen over code en algemene oplossingen. Het gaat nooit om je content, logo, merk, de herkenbare vormgeving van je ontwerp of vertrouwelijke informatie."
+          - "Wil je dat iets alleen van jou blijft? Dan spreken we dat uitdrukkelijk af in de offerte, voordat ik begin."
+          - "Blokken die ik eerder maakte, blijven van mij. Je mag ze in je project onbeperkt blijven gebruiken en aanpassen, ook met een andere ontwikkelaar. Voor opensourcesoftware, lettertypes, stockbeelden en ander materiaal van derden blijft hun eigen licentie gelden."
+          - "Schetsen en concepten die we niet kozen, blijven van mij."
+          - "Ik mag het eindresultaat in mijn portfolio laten zien en een kleine naamsvermelding op de site zetten, tenzij we iets anders afspreken."
+
+    - title: Rechten van anderen
+      items:
+          - "Ik maak het werk zelf of laat het voor je maken. Voor zover ik weet, maakt het geen inbreuk op rechten van anderen."
+          - "Je hebt de rechten op alles wat je aanlevert, zoals teksten, foto's en logo's. Maakt iemand aanspraak op dat materiaal, dan handel jij dat af en betaal jij de kosten."
+          - "Is er een betaalde licentie nodig, bijvoorbeeld voor een lettertype of foto, dan zeg ik dat vooraf. De licentie staat op jouw naam en is voor jouw rekening, tenzij de offerte iets anders zegt."
+          - "Ik controleer geen merken, patenten of wettelijke eisen in jouw branche, tenzij dat in de offerte staat."
+
+    - title: Eerder stoppen
+      items:
+          - "Je kunt een project op elk moment schriftelijk stoppen. Je betaalt dan het werk tot dat moment en de kosten die ik niet meer kan annuleren."
+          - "Ben je een zakelijke klant, dan betaal je ook 30% van het resterende bedrag, omdat ik die tijd voor je vrijhield."
+          - "We kunnen allebei direct stoppen als de ander failliet gaat, of zich na een schriftelijke herinnering met een redelijke termijn niet aan de afspraken houdt."
+          - "Stop ik omdat jij je niet aan de afspraken houdt, dan betaal je hetzelfde als wanneer je zelf stopt."
+
+    - title: Overmacht
+      items:
+          - "Komt er iets tussen waar we niets aan kunnen doen, zoals ziekte, een storing of een cyberaanval, dan is geen van ons aansprakelijk voor de vertraging. We laten het elkaar zo snel mogelijk weten."
+          - "Duurt het langer dan 60 dagen, dan kunnen we allebei de overeenkomst beëindigen. Je betaalt dan het werk tot dat moment en de kosten die ik niet meer kan annuleren."
+
+    - title: Aansprakelijkheid
+      items:
+          - "Gaat er iets mis door mijn schuld, laat het me schriftelijk weten en geef me een redelijke tijd om het te herstellen."
+          - "Ik ben alleen aansprakelijk voor directe schade, tot het bedrag van de opdracht waar het om gaat en nooit voor meer dan € 50.000. Ik ben niet aansprakelijk voor indirecte schade, zoals gemiste winst of verloren gegevens."
+          - "Ik ben niet aansprakelijk voor fouten of storingen bij andere leveranciers."
+          - "Deze grenzen gelden niet bij opzet of grove nalatigheid."
+          - "Een claim vervalt twee jaar na het einde van het project."
+
+    - title: Vertrouwelijkheid en privacy
+      items:
+          - "We houden vertrouwelijke informatie allebei voor ons, ook na het project."
+          - "Verwerk ik persoonsgegevens voor je, dan sluiten we een verwerkersovereenkomst. Heb je een SLA, dan hoort die daarbij."
+
+    - title: Recht en geschillen
+      items:
+          - "Nederlands recht is van toepassing. Zijn we het oneens, dan proberen we er eerst samen uit te komen. Lukt dat niet, dan beslist de bevoegde Nederlandse rechter."
+          - "Deze voorwaarden zijn er in het Nederlands en Engels. Verschillen ze van elkaar, dan geldt de Nederlandse versie."
+          - "Blijkt een van deze voorwaarden ongeldig, dan blijven de andere gelden."
+          - "Voor een project geldt de versie die je bij de offerte kreeg. Een nieuwere versie verandert daar niets aan."
