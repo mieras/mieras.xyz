@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+---
+
+## 2026-12-23
+
 ### Added
 
 - Umami event `spotify` (song, artist and page) on track links in the homepage marquee and on `/feed`
