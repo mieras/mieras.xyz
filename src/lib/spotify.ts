@@ -9,7 +9,8 @@ export interface SpotifyTrack {
 }
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
-let cache: { tracks: SpotifyTrack[]; ts: number } | null = null;
+// Keyed by limit: the homepage and /feed ask for different amounts
+const cache = new Map<number, { tracks: SpotifyTrack[]; ts: number }>();
 
 async function getAccessToken(clientId: string, clientSecret: string, refreshToken: string): Promise<string> {
   const res = await fetch("https://accounts.spotify.com/api/token", {
@@ -42,8 +43,9 @@ export async function getRecentlyPlayed(limit = 10): Promise<SpotifyTrack[]> {
     return [];
   }
 
-  if (cache && Date.now() - cache.ts < CACHE_TTL_MS) {
-    return cache.tracks;
+  const cached = cache.get(limit);
+  if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+    return cached.tracks;
   }
 
   try {
@@ -86,7 +88,7 @@ export async function getRecentlyPlayed(limit = 10): Promise<SpotifyTrack[]> {
       });
     }
 
-    cache = { tracks, ts: Date.now() };
+    cache.set(limit, { tracks, ts: Date.now() });
     return tracks;
   } catch (err) {
     console.warn("[spotify] Failed to fetch recently played:", err);
