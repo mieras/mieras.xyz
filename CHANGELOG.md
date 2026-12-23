@@ -10,6 +10,10 @@ All notable changes to this project are documented here.
 - Dependencies: astro 7.5.3, @astrojs/netlify 8.3.0, @netlify/blobs, lenis, marked and prettier (replaces Dependabot #79 and #80)
 - `npm audit fix`: 3 high and 12 moderate remain, all in build and dev tooling (`tar`, `svgo`, Netlify dev tools). No compatible fix yet: the suggested one downgrades Astro or the Netlify adapter
 
+### Fixed
+
+- `/feed` shows up to 24 Spotify tracks again: the homepage and `/feed` shared one cache that ignored the requested amount
+
 ---
 
 ## 2026-12-23
