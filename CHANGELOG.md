@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Dependencies: astro 7.5.3, @astrojs/netlify 8.3.0, @netlify/blobs, lenis, marked and prettier (replaces Dependabot #79 and #80)
+- `npm audit fix`: 3 high and 12 moderate remain, all in build and dev tooling (`tar`, `svgo`, Netlify dev tools). No compatible fix yet: the suggested one downgrades Astro or the Netlify adapter
+
 ---
 
 ## 2026-12-23
