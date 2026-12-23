@@ -1,4 +1,4 @@
-# Content for /terms. Update version and date with every change in the text.
+# Content for /terms. English version; the Dutch one is nl.yaml. Change both, and update version and date.
 title: Terms & conditions
 metaDescription: The terms for working with MIERAS. Quotes, payment, who owns the work, cancelling and liability, in plain language.
 version: "1.0"
@@ -49,7 +49,7 @@ sections:
       items:
           - Once everything is paid, the final design, the code written for you and your content are yours. I transfer the copyright in them to you in the signed quote or a separate signed document.
           - Until then you may use the work only to review it.
-          - My projects build on each other. Your project benefits from blocks and features I made earlier, and I may reuse and adapt new blocks and features from your project in other work. Neither of us pays extra for that, and this permission has no end date.
+          - My projects build on each other. Your project benefits from blocks and features I made earlier, and I may reuse and adapt new blocks and features from your project in other work. We don't charge each other for this reuse, and this permission has no end date. Making something new for you is paid work, based on a quote.
           - Reuse is only about code and general solutions. It never includes your content, logo, brand, the recognisable look of your design, or confidential information.
           - Do you want something to stay exclusively yours? We then agree on that explicitly in the quote, before I start.
           - Blocks I made earlier stay mine. You may keep using and changing them in your project without limit, also with another developer. Open-source software, fonts, stock images and other third-party material keep their own licence.
@@ -90,5 +90,6 @@ sections:
     - title: Law and disputes
       items:
           - Dutch law applies. If we disagree, we first try to work it out together. If that fails, the competent Dutch court decides.
+          - These terms exist in Dutch and English. If the two differ, the Dutch version applies.
           - If one of these terms turns out to be invalid, the others stay in force.
           - The version you received with your quote applies to that project. A newer version doesn't change it.
