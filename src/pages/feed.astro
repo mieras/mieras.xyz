@@ -218,6 +218,9 @@ function yearFrom(value: string | Date | null | undefined): string | null {
                                             data-preview-kind="music"
                                             target="_blank"
                                             rel="noopener noreferrer"
+                                            data-track="spotify"
+                                            data-track-song={`${track.artist} – ${track.title}`}
+                                            data-track-artist={track.artist}
                                         >
                                             {track.albumArt && (
                                                 <Image
