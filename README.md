@@ -48,6 +48,8 @@ See `.env.example` for all variables.
 
 The terms live at `/terms` (English) and `/terms/nl` (Dutch, which prevails), with a print button for a PDF. Edit the text in `src/content/terms/terms.yaml` and `nl.yaml`, always both; update `version` and `updated` with every change. Linked under the KVK, BTW and IBAN numbers on the homepage.
 
+Every published version is kept as a PDF in `terms-archive/` (`terms-<version>-nl.pdf` and `-en.pdf`), because the version a client received with their quote keeps applying. When publishing a new version, set the final date, save both languages with the print button and add them there. Never change or remove an older PDF.
+
 ## AI readiness
 
 This site is set up for AI agents and answer engines while keeping classical search. Default policy:

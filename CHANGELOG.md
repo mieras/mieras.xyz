@@ -6,6 +6,18 @@ All notable changes to this project are documented here.
 
 ---
 
+## 2026-12-24
+
+### Added
+
+- `terms-archive/`: PDF archive of every published version of the terms, starting with 1.0 and 1.1
+
+### Changed
+
+- `/terms` and `/terms/nl`: version 1.1. New: stalled projects, hosting through an SLA, temporary content and AI use; 50% payment at the start and 50% before launch; approval after 14 days; sharper liability clause
+
+---
+
 ## 2026-12-23
 
 ### Added
