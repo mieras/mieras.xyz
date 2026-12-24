@@ -179,6 +179,16 @@ const kop = (waarde: string) => ({
     heading_3: { rich_text: rijk(waarde) },
 });
 
+const waarschuwing = (waarde: string) => ({
+    object: "block",
+    type: "callout",
+    callout: {
+        rich_text: rijk(waarde),
+        icon: { type: "emoji", emoji: "⚠️" },
+        color: "yellow_background",
+    },
+});
+
 // Hoogstens 60 alinea's (Notion: 100 blokken per keer); wat daarna komt, staat samen in de laatste
 function alineas(waarde: string) {
     const delen = waarde.split(/\n{2,}/).filter(Boolean);
@@ -274,13 +284,13 @@ async function maakPagina(
         [{ ...velden, ...koppelingen, ...persoon }, inhoud],
         [
             { ...velden, ...koppelingen },
-            [alinea("Let op: niet toegewezen."), ...inhoud],
+            [waarschuwing("Niet toegewezen."), ...inhoud],
         ],
         [
             velden,
             [
-                alinea(
-                    `Let op: niet gekoppeld aan project en repo. Site: ${site}`
+                waarschuwing(
+                    `Niet gekoppeld aan project en repo. Site: ${site}`
                 ),
                 ...inhoud,
             ],
@@ -288,8 +298,8 @@ async function maakPagina(
         [
             basis,
             [
-                alinea(
-                    `Let op: velden niet ingevuld. Site: ${site} · ${gegevens}`
+                waarschuwing(
+                    `Velden niet ingevuld. Site: ${site} · ${gegevens}`
                 ),
                 ...inhoud,
             ],
@@ -519,7 +529,7 @@ export async function verwerk(
         // 503: Sanity probeert het opnieuw
         const uitleg =
             fout instanceof NotionFout
-                ? `${fout.status} ${fout.code}`.trim()
+                ? `${fout.status} ${fout.code} ${fout.uitleg}`.trim()
                 : "geen antwoord";
         return antwoord({ fout: "Notion", uitleg }, 503);
     }
