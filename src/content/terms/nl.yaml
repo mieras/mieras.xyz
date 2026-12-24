@@ -1,8 +1,8 @@
 # Dutch version of /terms, shown at /terms/nl. The English one is terms.yaml. Change both, and update version and date.
 title: Algemene voorwaarden
 metaDescription: De voorwaarden voor werken met MIERAS. Offertes, betaling, van wie het werk is, stoppen en aansprakelijkheid, in gewone taal.
-version: "1.0"
-updated: 2026-12-23
+version: "1.1"
+updated: 2026-12-24
 intro: Deze voorwaarden gelden voor het ontwerp- en ontwikkelwerk van MIERAS. Ik heb ze kort en in gewone taal gehouden. Is iets onduidelijk? Vraag het gerust.
 printLabel: Print of bewaar als pdf
 
@@ -25,14 +25,16 @@ sections:
           - "In de offerte staat wat ik voor je maak. Ik doe het werk zorgvuldig en houd je op de hoogte. Data in een planning zijn schattingen, tenzij we schriftelijk een vaste deadline afspreken."
           - "Je kiest één contactpersoon die beslissingen mag nemen. Je levert content, informatie en feedback op tijd aan en zorgt dat die kloppen."
           - "In de offerte staat hoeveel correctierondes erbij horen. Wijzigingen daarbuiten, of extra werk door late of gewijzigde input, breng ik apart in rekening. Ik noem de kosten voordat ik begin."
+          - "Ligt een project langer dan 30 dagen stil omdat ik op jou wacht, dan mag ik het gedane werk factureren en een nieuwe planning maken. Na 90 dagen mag ik het project beëindigen. Artikel 9.4 geldt dan."
 
     - title: Oplevering en herstel
       items:
-          - "Je controleert het resultaat en keurt het goed voordat het live of in productie gaat."
+          - "Je controleert het resultaat en keurt het goed voordat het live of in productie gaat. Hoor ik binnen 14 dagen na oplevering niets, of zet je het werk live, dan geldt het als goedgekeurd."
           - "Bewaar zelf kopieën van wat je aanlevert en van wat ik oplever. Na het project hoef ik bestanden niet te bewaren, tenzij we dat afspreken."
           - "Ik bouw voor de actuele versies van de gangbare browsers en apparaten. Ik kan niet beloven dat alles overal hetzelfde oogt of overal foutloos werkt."
           - "Werkt iets niet zoals afgesproken? Meld het binnen 30 dagen na oplevering, dan herstel ik het gratis. Een kwestie van smaak is een correctie, geen fout."
           - "Dit geldt niet voor problemen door wijzigingen die jij of anderen in de code maken, of door latere veranderingen in browsers en diensten. Je content aanpassen in het CMS mag altijd."
+          - "Ik host en onderhoud de sites die ik bouw. Daarvoor sluiten we een SLA, die ik met de offerte meestuur. Stopt de SLA, dan verhuist de site naar jou of een andere partij. Hosting, onderhoud, updates en beveiliging zijn vanaf dan niet meer mijn verantwoordelijkheid."
 
     - title: Andere leveranciers
       items:
@@ -42,7 +44,8 @@ sections:
 
     - title: Betaling
       items:
-          - "De betaaltermijn is 14 dagen na de factuurdatum. Grotere projecten kan ik in delen factureren, zoals in de offerte staat."
+          - "Ik factureer 50% bij de start en 50% voor livegang of oplevering van de definitieve bestanden, tenzij de offerte iets anders zegt. De betaaltermijn is 14 dagen na de factuurdatum."
+          - "Ik begin als de eerste betaling binnen is. De site gaat live, of je krijgt de definitieve bestanden, als alles betaald is."
           - "Betaal je te laat, dan stuur ik een herinnering. Daarna mag ik de wettelijke rente en de wettelijke incassokosten rekenen."
           - "Is een factuur 14 dagen na een schriftelijke herinnering nog niet betaald, dan mag ik het werk pauzeren tot die betaald is."
 
@@ -58,12 +61,14 @@ sections:
           - "Schetsen en concepten die we niet kozen, blijven van mij."
           - "Ik mag het eindresultaat in mijn portfolio laten zien en een kleine naamsvermelding op de site zetten, tenzij we iets anders afspreken."
 
-    - title: Rechten van anderen
+    - title: Inhoud en rechten van anderen
       items:
           - "Ik maak het werk zelf of laat het voor je maken. Voor zover ik weet, maakt het geen inbreuk op rechten van anderen."
-          - "Je hebt de rechten op alles wat je aanlevert, zoals teksten, foto's en logo's. Maakt iemand aanspraak op dat materiaal, dan handel jij dat af en betaal jij de kosten."
+          - "Jij bent verantwoordelijk voor de inhoud van je site, zoals teksten, beeld, video, logo's en prijzen. Je zorgt dat die klopt en dat je de juiste rechten en licenties hebt, ook voor wat je later zelf in het CMS zet. Maakt iemand aanspraak op dat materiaal, dan handel jij dat af en betaal jij de kosten."
+          - "Tijdens het bouwen kan ik tijdelijke teksten en beelden gebruiken. Die zijn alleen bedoeld als voorbeeld. Jij controleert alle inhoud en vervangt of verwijdert tijdelijke content voordat de site live gaat."
           - "Is er een betaalde licentie nodig, bijvoorbeeld voor een lettertype of foto, dan zeg ik dat vooraf. De licentie staat op jouw naam en is voor jouw rekening, tenzij de offerte iets anders zegt."
-          - "Ik controleer geen merken, patenten of wettelijke eisen in jouw branche, tenzij dat in de offerte staat."
+          - "Ik adviseer je over privacy, cookies en toegankelijkheid. Kies je iets anders, dan is dat jouw keuze en jouw verantwoordelijkheid. Mijn advies is praktisch, geen juridisch advies."
+          - "Ik werk met AI-tools, en gebruik daarin ook informatie over je project. Mag iets daar niet in, laat het me dan vooraf weten. Ik controleer het resultaat zelf en laat code automatisch checken op kwaliteit en veiligheid. Toch kan er een fout in zitten, en die herstel ik volgens artikel 4.4. Op delen die met AI zijn gemaakt, rust mogelijk geen auteursrecht."
 
     - title: Eerder stoppen
       items:
@@ -74,16 +79,17 @@ sections:
 
     - title: Overmacht
       items:
-          - "Komt er iets tussen waar we niets aan kunnen doen, zoals ziekte, een storing of een cyberaanval, dan is geen van ons aansprakelijk voor de vertraging. We laten het elkaar zo snel mogelijk weten."
+          - "Komt er iets tussen waar we niets aan kunnen doen, zoals ziekte, een storing bij een leverancier of een cyberaanval, dan is geen van ons aansprakelijk voor de vertraging. We laten het elkaar zo snel mogelijk weten. Facturen betaal je wel op tijd."
           - "Duurt het langer dan 60 dagen, dan kunnen we allebei de overeenkomst beëindigen. Je betaalt dan het werk tot dat moment en de kosten die ik niet meer kan annuleren."
 
     - title: Aansprakelijkheid
       items:
           - "Gaat er iets mis door mijn schuld, laat het me schriftelijk weten en geef me een redelijke tijd om het te herstellen."
-          - "Ik ben alleen aansprakelijk voor directe schade, tot het bedrag van de opdracht waar het om gaat en nooit voor meer dan € 50.000. Ik ben niet aansprakelijk voor indirecte schade, zoals gemiste winst of verloren gegevens."
-          - "Ik ben niet aansprakelijk voor fouten of storingen bij andere leveranciers."
-          - "Deze grenzen gelden niet bij opzet of grove nalatigheid."
-          - "Een claim vervalt twee jaar na het einde van het project."
+          - "Ik ben alleen aansprakelijk voor directe schade: de redelijke kosten om de fout te herstellen, de schade vast te stellen en verdere schade te beperken. Alle claims rond een opdracht samen zijn beperkt tot het bedrag dat je daarvoor betaalde, exclusief btw, met een maximum van € 50.000. Andere schade, zoals gemiste omzet of winst, verloren gegevens en reputatieschade, vergoed ik niet."
+          - "Hosting, CMS en andere diensten van leveranciers, zoals Netlify en Sanity, kunnen uitvallen of veranderen. Ik garandeer geen beschikbaarheid en ben niet aansprakelijk voor hun fouten of storingen."
+          - "Deze grenzen gelden niet bij opzet of bewuste roekeloosheid van mij."
+          - "Meld schade binnen 60 dagen nadat je die ontdekt. Een claim vervalt één jaar na die ontdekking, en uiterlijk twee jaar na oplevering."
+          - "Artikel 11.2, 11.3 en 11.5 gelden alleen voor zakelijke klanten. Voor consumenten geldt de wet."
 
     - title: Vertrouwelijkheid en privacy
       items:
