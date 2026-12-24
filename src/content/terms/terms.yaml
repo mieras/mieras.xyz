@@ -1,8 +1,8 @@
 # Content for /terms. English version; the Dutch one is nl.yaml. Change both, and update version and date.
 title: Terms & conditions
 metaDescription: The terms for working with MIERAS. Quotes, payment, who owns the work, cancelling and liability, in plain language.
-version: "1.0"
-updated: 2026-12-23
+version: "1.1"
+updated: 2026-12-24
 intro: These terms apply to design and build work by MIERAS. I've kept them short and in plain language. Something unclear? Just ask.
 printLabel: Print or save as PDF
 
@@ -25,14 +25,16 @@ sections:
           - The quote describes what I make for you. I do the work with care and keep you up to date. Planning dates are estimates, unless we agree on a fixed deadline in writing.
           - You choose one contact person who can make decisions. You send me the content, information and feedback I need on time, and you make sure they are correct.
           - The quote says how many revision rounds are included. Changes beyond that, or extra work caused by late or changed input, are charged separately. I tell you the cost before I start.
+          - "If a project is on hold for more than 30 days because I'm waiting for you, I may invoice the work done so far and set a new schedule. After 90 days I may end the project. Article 9.4 then applies."
 
     - title: Delivery and fixes
       items:
-          - You get to check and approve the result before it goes live or into production.
+          - "You check and approve the result before it goes live or into production. If I don't hear from you within 14 days after delivery, or if you put the work live, it counts as approved."
           - Keep your own copies of what you send me and of what I deliver. After the project I don't have to keep files, unless we agree on that.
           - I build for the current versions of the common browsers and devices. I can't promise that everything looks the same or works without errors everywhere.
           - Does something not work as agreed? Tell me within 30 days after delivery and I fix it at no cost. A matter of taste is a revision, not a fault.
           - This doesn't cover problems caused by changes that you or others make to the code, or by later changes in browsers and services. Editing your content in the CMS is always fine.
+          - "I host and maintain the sites I build. We sign an SLA for that, which I send with the quote. If the SLA ends, the site moves to you or another party. From then on, hosting, maintenance, updates and security are no longer my responsibility."
 
     - title: Other suppliers
       items:
@@ -42,7 +44,8 @@ sections:
 
     - title: Payment
       items:
-          - The payment term is 14 days from the invoice date. For larger projects I can invoice in parts, as set out in the quote.
+          - "I invoice 50% at the start and 50% before the site goes live or I deliver the final files, unless the quote says otherwise. The payment term is 14 days from the invoice date."
+          - "I start once the first payment is in. The site goes live, or you receive the final files, once everything is paid."
           - If you pay late, I send a reminder. After that I may charge statutory interest and the statutory collection costs.
           - If an invoice stays unpaid 14 days after a written reminder, I may pause the work until it's paid.
 
@@ -58,12 +61,14 @@ sections:
           - Sketches and concepts we didn't choose stay mine.
           - I may show the finished work in my portfolio and put a small credit on the site, unless we agree otherwise.
 
-    - title: Rights of others
+    - title: Content and rights of others
       items:
           - I make the work myself or have it made for you. As far as I know, it doesn't infringe anyone else's rights.
-          - You have the rights to everything you give me, such as text, photos and logos. If someone makes a claim about that material, you handle it and cover the costs.
+          - "You are responsible for the content of your site, such as text, images, video, logos and prices. You make sure it's correct and that you have the right permissions and licences, also for what you add to the CMS later. If someone makes a claim about that material, you handle it and cover the costs."
+          - "While building, I may use temporary text and images. They are only meant as examples. You check all content and replace or remove temporary content before the site goes live."
           - If the project needs a paid licence, for a font or photo for example, I tell you beforehand. The licence is in your name and at your cost, unless the quote says otherwise.
-          - I don't check trademarks, patents or legal requirements in your industry, unless that's in the quote.
+          - "I advise you on privacy, cookies and accessibility. If you choose something else, that's your choice and your responsibility. My advice is practical, not legal advice."
+          - "I work with AI tools, and also use information about your project in them. If something shouldn't go in there, let me know beforehand. I check the result myself and have code checked automatically for quality and security. A mistake can still slip through, and I fix it as described in article 4.4. Parts made with AI may not be protected by copyright."
 
     - title: Stopping early
       items:
@@ -74,16 +79,17 @@ sections:
 
     - title: Things beyond our control
       items:
-          - If illness, an outage, a cyberattack or something else beyond our control gets in the way, neither of us is liable for the delay. We tell each other as soon as possible.
+          - "If illness, an outage at a supplier, a cyberattack or something else beyond our control gets in the way, neither of us is liable for the delay. We tell each other as soon as possible. Invoices still have to be paid on time."
           - If it lasts longer than 60 days, either of us can end the agreement. You then pay for the work done so far and for costs I can no longer cancel.
 
     - title: Liability
       items:
           - If something goes wrong through my fault, let me know in writing and give me a reasonable time to fix it.
-          - I'm liable for direct damage only, up to the fee for the project concerned, and never more than €50,000. I'm not liable for indirect damage, such as lost profit or lost data.
-          - I'm not liable for mistakes or outages at other suppliers.
-          - These limits don't apply to intent or gross negligence.
-          - A claim expires two years after the project ends.
+          - "I'm liable for direct damage only: the reasonable costs of fixing the fault, establishing the damage and limiting further damage. All claims about one assignment together are limited to the amount you paid for it, excluding VAT, up to a maximum of €50,000. I don't compensate other damage, such as lost revenue or profit, lost data and damage to your reputation."
+          - "Hosting, the CMS and other supplier services, such as Netlify and Sanity, can go down or change. I don't guarantee availability and I'm not liable for their mistakes or outages."
+          - "These limits don't apply to intent or deliberate recklessness on my part."
+          - "Report damage within 60 days after you discover it. A claim expires one year after that discovery, and no later than two years after delivery."
+          - "Articles 11.2, 11.3 and 11.5 apply to business clients only. For consumers, the law applies."
 
     - title: Confidentiality and privacy
       items:
