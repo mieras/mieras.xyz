@@ -31,16 +31,19 @@ Features go via a PR to `staging`. Only bundled releases (PR `staging → main`)
 
 ## Environment
 
-| Variable                | Required | Description                                                                                                                   |
-| ----------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `WEATHER_API_KEY`       | No       | [WeatherAPI.com](https://www.weatherapi.com/) key for temperature in the footer (Rotterdam). Without it, footer shows `--°C`. |
-| `SPOTIFY_CLIENT_ID`     | No       | Spotify app client ID for recently played marquee.                                                                            |
-| `SPOTIFY_CLIENT_SECRET` | No       | Spotify app client secret.                                                                                                    |
-| `SPOTIFY_REFRESH_TOKEN` | No       | Spotify OAuth refresh token.                                                                                                  |
+| Variable                | Required | Description                                                                                                                                       |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WEATHER_API_KEY`       | No       | [WeatherAPI.com](https://www.weatherapi.com/) key for temperature in the footer (Rotterdam). Without it, footer shows `--°C`.                     |
+| `SPOTIFY_CLIENT_ID`     | No       | Spotify app client ID for recently played marquee.                                                                                                |
+| `SPOTIFY_CLIENT_SECRET` | No       | Spotify app client secret.                                                                                                                        |
+| `SPOTIFY_REFRESH_TOKEN` | No       | Spotify OAuth refresh token.                                                                                                                      |
 | `MAILGUN_API_KEY`       | No       | Mailgun sending key for `mg.mieras.xyz` (secret, Netlify only). Without the four form variables, requests stay in Netlify Forms without an email. |
-| `MAILGUN_DOMAIN`        | No       | Mailgun sending domain, `mg.mieras.xyz` (EU region).                                                                         |
-| `FORM_FROM`             | No       | Sender of the request emails, e.g. `Website mieras.xyz <forms@mg.mieras.xyz>`.                                                |
-| `FORM_NOTIFY_TO`        | No       | Where request emails go. See `_standards/FORMS.md`.                                                                           |
+| `MAILGUN_DOMAIN`        | No       | Mailgun sending domain, `mg.mieras.xyz` (EU region).                                                                                              |
+| `FORM_FROM`             | No       | Sender of the request emails, e.g. `Website mieras.xyz <forms@mg.mieras.xyz>`.                                                                    |
+| `FORM_NOTIFY_TO`        | No       | Where request emails go. See `_standards/FORMS.md`.                                                                                               |
+| `NOTION_TICKETS_TOKEN`  | No       | Token of the Notion connection for client tickets (secret, Netlify only). See `_standards/TICKETS.md`.                                            |
+| `TICKETS_CONFIG`        | No       | JSON on one line: Notion database, assignee and sites. Without it `/api/tickets/*` answers 503.                                                   |
+| `TICKETS_SECRET_<SITE>` | No       | Webhook secret per client site (secret, Netlify only).                                                                                            |
 
 See `.env.example` for all variables.
 
@@ -64,14 +67,14 @@ These preferences are expressed in `robots.txt` and the `Content-Signal` HTTP he
 
 ### What this repo ships
 
-| Endpoint / behaviour                                            | Role                                                  |
-| --------------------------------------------------------------- | ----------------------------------------------------- |
-| `/robots.txt`                                                   | Crawl rules, Content Signals Policy, sitemap URL      |
-| `/sitemap.xml`                                                  | Public URL map (SSR-friendly; not `@astrojs/sitemap`) |
-| `/llms.txt`                                                     | Site summary + page index for AI assistants (llmstxt.org) |
-| `Accept: text/markdown` on `/`                                  | Clean Markdown for agents; browsers still get HTML    |
-| `Content-Signal` header                                         | Same policy on HTML + Markdown responses              |
-| `<link rel="sitemap">` + `rel="alternate"` (markdown + llms.txt) | Discovery hints in `<head>`                          |
+| Endpoint / behaviour                                             | Role                                                      |
+| ---------------------------------------------------------------- | --------------------------------------------------------- |
+| `/robots.txt`                                                    | Crawl rules, Content Signals Policy, sitemap URL          |
+| `/sitemap.xml`                                                   | Public URL map (SSR-friendly; not `@astrojs/sitemap`)     |
+| `/llms.txt`                                                      | Site summary + page index for AI assistants (llmstxt.org) |
+| `Accept: text/markdown` on `/`                                   | Clean Markdown for agents; browsers still get HTML        |
+| `Content-Signal` header                                          | Same policy on HTML + Markdown responses                  |
+| `<link rel="sitemap">` + `rel="alternate"` (markdown + llms.txt) | Discovery hints in `<head>`                               |
 
 Policy and crawler lists live in one place: [`src/lib/ai-policy.ts`](src/lib/ai-policy.ts).
 
