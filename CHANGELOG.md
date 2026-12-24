@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `/api/tickets/<site>` and `/api/tickets/<site>/status` (`netlify/functions/tickets.mts`): receives tickets from client Sanity Studios through a signed webhook, creates them in Notion and returns status and client-facing replies. Comes from `_standards` (`TICKETS.md`); off until the environment variables are set
+
 ---
 
 ## 2026-12-24

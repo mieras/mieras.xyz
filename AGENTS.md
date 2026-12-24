@@ -36,6 +36,7 @@ Project instructions for AI agents (Claude Code, Cursor, Codex) and developers w
 - Never use hardcoded px values for font sizes — always use `--step-*` variables from Utopia
 - Never use hardcoded px values for spacing — always use `--space-*` variables from Utopia
 - Environment variables that are server-side secrets use `process.env`, not `import.meta.env`
+- `netlify/functions/tickets.mts` comes from `_standards/scripts/add-tickets.sh`: change it there, not here (`TICKETS.md`). No client names or Notion IDs in this public repo
 - Client-exposed variables must be prefixed `PUBLIC_`
 
 ## Design tokens reference
