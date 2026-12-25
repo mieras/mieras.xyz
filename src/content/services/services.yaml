@@ -188,7 +188,7 @@ addons:
     name: Statistics
     body: Privacy-friendly Umami statistics in your CMS, with goals and funnels set up. Two years of data.
     once: 150
-    monthly: 19
+    monthly: 15
   - id: sanitygrowth
     name: Sanity Growth
     body: Editor roles, comments, scheduled publishing and a private dataset. Set up for free.
