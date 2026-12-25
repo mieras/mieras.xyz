@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+---
+
+## 2026-12-25
+
 ### Changed
 
 - `/services` Statistics add-on: €15/mo (was €19), still €150 one-off
