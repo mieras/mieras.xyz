@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Terms version 1.2: maximum liability €10,000 (was €50,000), and new article 6.5 on disputing an invoice
+
 ---
 
 ## 2026-12-25
