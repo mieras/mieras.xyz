@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- Sitemap: final URLs with trailing slash for `/services/`, `/terms/` and `/terms/nl/` (they redirected), and no more `lastmod` that was always today
+
 ---
 
 ## 2026-12-29 (3)
