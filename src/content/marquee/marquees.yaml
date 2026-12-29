@@ -41,8 +41,8 @@
   speed: 37
 
 - order: 7
-  text: "not available for hire, not looking for a job, not looking for a client, not looking for a project, not looking for a partnership, not looking for a collaboration, not looking for a job, not looking for a client, not looking for a project, not looking for a partnership, not looking for a collaboration,"
-  
+  text: "need a website? let's build it, see services and prices,"
+  href: "/services"
   backgroundColor: "#454CA7"
   textColor: "#EB5F52"
   speed: 33
