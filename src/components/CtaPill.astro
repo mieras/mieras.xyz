@@ -1,0 +1,121 @@
+---
+interface Props {
+    label: string;
+    href: string;
+    /** Ring colours, in order around the pill */
+    colors: string[];
+    /** Where the pill sits, sent to Umami with the click */
+    position: string;
+}
+
+const { label, href, colors, position } = Astro.props;
+
+// Repeat the first colour at the end, so the gradient has no seam
+const ring = [...colors, colors[0]].join(", ");
+---
+
+<a
+    class="cta-pill"
+    href={href}
+    style={{ "--ring-colors": ring }}
+    data-track="start-project"
+    data-track-position={position}
+>
+    <span class="cta-pill__face">{label}</span>
+</a>
+
+<style>
+    /* Registered as an angle, so the browser can animate the gradient */
+    @property --cta-angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: true;
+    }
+
+    /*
+     * Three layers: glow (::before) < ring (::after) < face. The face is opaque
+     * and always on top, so a stronger glow on hover stays outside the button.
+     */
+    .cta-pill {
+        --ring: conic-gradient(from var(--cta-angle), var(--ring-colors));
+        position: relative;
+        isolation: isolate;
+        display: inline-flex;
+        padding: 2px;
+        border-radius: 100vw;
+        color: var(--color-text);
+        text-decoration: none;
+        animation: cta-spin 6s linear infinite;
+        transition: translate 0.2s ease;
+    }
+
+    .cta-pill::before,
+    .cta-pill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--ring);
+        pointer-events: none;
+    }
+
+    .cta-pill::before {
+        z-index: -2;
+        filter: blur(var(--space-2xs));
+        opacity: 0.35;
+        transition:
+            opacity 0.3s ease,
+            scale 0.3s ease;
+    }
+
+    .cta-pill::after {
+        z-index: -1;
+    }
+
+    .cta-pill__face {
+        padding: var(--space-2xs) var(--space-s);
+        border-radius: inherit;
+        background: var(--color-bg);
+        font-size: var(--step-0);
+        font-weight: 500;
+        line-height: 1.5;
+        white-space: nowrap;
+    }
+
+    @media (hover: hover) {
+        .cta-pill:hover {
+            translate: 0 -2px;
+        }
+
+        .cta-pill:hover::before {
+            opacity: 0.95;
+            scale: 1.06 1.2;
+        }
+    }
+
+    .cta-pill:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: var(--space-3xs);
+    }
+
+    .cta-pill:active {
+        scale: 0.98;
+    }
+
+    @keyframes cta-spin {
+        to {
+            --cta-angle: 360deg;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .cta-pill,
+        .cta-pill::before {
+            transition: none;
+        }
+
+        .cta-pill {
+            animation: none;
+        }
+    }
+</style>

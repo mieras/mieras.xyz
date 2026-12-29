@@ -339,7 +339,8 @@ const paragraphs = (text: string) =>
 
         .services__side {
             position: sticky;
-            top: 0;
+            /* Same as the section's padding-top, so the space above stays */
+            top: var(--space-s);
         }
 
         .services__side .services__lead {

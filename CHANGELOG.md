@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Homepage: "Start a project" pill in the contact block, with a rotating glow border in the marquee colours; links to `/services`, clicks are counted in Umami as `start-project`
+- Umami: `copy` event (`field`: kvk, btw or iban) on the copy pills, and `position: contact` on the email, LinkedIn and terms clicks in the contact block
+
+### Changed
+
+- Homepage: KVK, VAT and IBAN stacked at the bottom of the contact block, with the terms link below
+- `/services`: sticky section titles keep the section's top padding on desktop
+
 ---
 
 ## 2026-12-29

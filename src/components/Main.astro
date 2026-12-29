@@ -1,6 +1,7 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
 import { marked } from "marked";
+import CtaPill from "./CtaPill.astro";
 
 const mainEntry = await getEntry("main", "main");
 const footerEntry = await getEntry("footer", "footer");
@@ -37,6 +38,15 @@ const serviceItems = services
 const btw = footerEntry?.data?.btw ?? "NL001619749B74";
 const kvk = footerEntry?.data?.kvk ?? "24486874";
 const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
+
+const servicesEntry = await getEntry("services", "services");
+const ctaLabel = servicesEntry?.data.cta.label ?? "Start a project";
+
+// The CTA ring uses the marquee colours, in the same order
+const marqueeEntries = await getCollection("marquee");
+const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
+    .sort((a, b) => a.order - b.order)
+    .map((m) => m.backgroundColor);
 ---
 
 <main id="main" class="main">
@@ -61,8 +71,10 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
                 </ul>
                 <ul class="main__list">
                     <li>
-                        <a href={`mailto:${contact}`} class="main__email"
-                            >{contact}</a
+                        <a
+                            href={`mailto:${contact}`}
+                            class="main__email"
+                            data-track-position="contact">{contact}</a
                         >
                     </li>
 
@@ -85,6 +97,7 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
                                 <a
                                     href={linkedin}
                                     class="main__email"
+                                    data-track-position="contact"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
@@ -94,12 +107,21 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
                         ) : null
                     }
                 </ul>
+                <div class="main__cta">
+                    <CtaPill
+                        label={ctaLabel}
+                        href="/services"
+                        colors={ctaColors}
+                        position="contact"
+                    />
+                </div>
                 <ul class="main__list main__list--small">
                     <li>
                         <a
                             href="#"
                             class="main__copy-link"
                             data-copy-value={kvk}
+                            data-copy-field="kvk"
                             aria-label="Copy Chamber of Commerce number"
                         >
                             <span class="main__copy-label">KVK:</span>{kvk}
@@ -110,6 +132,7 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
                             href="#"
                             class="main__copy-link"
                             data-copy-value={btw}
+                            data-copy-field="btw"
                             aria-label="Copy VAT number"
                         >
                             <span class="main__copy-label">BTW:</span>{btw}
@@ -120,6 +143,7 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
                             href="#"
                             class="main__copy-link"
                             data-copy-value={bank}
+                            data-copy-field="iban"
                             aria-label="Copy bank account number"
                         >
                             <span class="main__copy-label">IBAN:</span>{bank}
@@ -127,7 +151,8 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
                     </li>
                 </ul>
                 <p class="main__terms">
-                    <a href="/terms">Terms & conditions</a>
+                    <a href="/terms" data-track-position="contact"
+                        >Terms & conditions</a>
                 </p>
             </section>
             <section
@@ -210,6 +235,7 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
 
 <script>
     import { WebHaptics } from "web-haptics";
+    import { track } from "../lib/analytics";
     const haptics = new WebHaptics();
 
     let hideTimer: ReturnType<typeof setTimeout> | null = null;
@@ -250,6 +276,15 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
                 if (!value) return;
                 try {
                     await navigator.clipboard.writeText(value);
+                    // Umami: which detail was copied, never the value itself
+                    const field = (el as HTMLElement).dataset.copyField;
+                    if (field) {
+                        track("copy", {
+                            field,
+                            position: "contact",
+                            from: location.pathname,
+                        });
+                    }
                     showFeedback("Copied!");
                     haptics.trigger("success");
                 } catch (_) {}
@@ -487,8 +522,8 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
     }
     .main__list--small {
         display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: flex-start;
         padding-top: var(--space-xs);
 
         gap: var(--space-3xs);
@@ -512,8 +547,15 @@ const bank = footerEntry?.data?.bank ?? "NL11INGB0005505348";
         color: var(--color-bg);
         background: var(--color-accent);
     }
+    .main__cta {
+        /* The list below adds its own --space-xs on top */
+        margin-block: var(--space-m) var(--space-xs);
+    }
+    .main__cta :global(a) {
+        text-decoration: none;
+    }
     .main__terms {
-        margin: var(--space-2xs) 0 0;
+        margin: var(--space-xs) 0 0;
         font-size: var(--step--2);
         line-height: 1.5;
     }
