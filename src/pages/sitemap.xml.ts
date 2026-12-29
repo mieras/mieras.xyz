@@ -14,14 +14,14 @@ function escapeXml(value: string): string {
 
 export const GET: APIRoute = ({ site }) => {
     const origin = site ?? new URL("https://mieras.xyz");
-    const lastmod = new Date().toISOString().slice(0, 10);
 
+    // No <lastmod>: we do not track real change dates, and Google ignores the
+    // field for a site where it is always today.
     const urls = getPublicSitemapPaths()
         .map((path) => {
             const loc = new URL(path, origin).href;
             return `  <url>
     <loc>${escapeXml(loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>`;
