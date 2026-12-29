@@ -30,7 +30,7 @@ const paragraphs = (text: string) =>
 ---
 
 <BaseLayout
-    title={`${d.title} • Maarten Mieras`}
+    title={`${d.metaTitle ?? d.title} • Maarten Mieras`}
     description={d.metaDescription}
 >
     <Header />

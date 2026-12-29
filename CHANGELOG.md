@@ -6,6 +6,24 @@ All notable changes to this project are documented here.
 
 ---
 
+## 2026-12-29 (3)
+
+### Added
+
+- `/services` calculator: Umami event `estimator-start` on the first interaction, once per page load
+
+### Changed
+
+- Homepage: the "not available for hire" marquee now points to `/services` ("need a website? let's build it, see services and prices")
+- Umami: `position: marquee` on clicks on linked marquees
+- `/services`: more specific page title for search results, "Website design & development in Rotterdam" (was "Websites")
+
+### Fixed
+
+- Linked marquees: the repeated copies are no longer keyboard stops
+
+---
+
 ## 2026-12-29 (2)
 
 ### Added

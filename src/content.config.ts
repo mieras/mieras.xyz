@@ -92,6 +92,8 @@ const services = defineCollection({
   loader: glob({ pattern: '**/*.{yaml,json}', base: './src/content/services' }),
   schema: z.object({
     title: z.string(),
+    /** Search result and browser tab; keep under 60 characters with the name */
+    metaTitle: z.string().optional(),
     subtitle: z.string(),
     metaDescription: z.string(),
     cta: z.object({ label: z.string(), subject: z.string() }),
