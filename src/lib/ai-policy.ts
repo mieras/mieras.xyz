@@ -128,7 +128,9 @@ export function buildRobotsTxt(site: URL | string): string {
 /**
  * Public URLs for sitemap (and mirrored in `/llms.txt`).
  * When adding a public route: update this list and `src/pages/llms.txt.ts`.
+ * Use the final URL: prerendered pages end in a slash (Netlify redirects the
+ * version without it), server-rendered pages like `/feed` do not.
  */
 export function getPublicSitemapPaths(): string[] {
-    return ["/", "/feed", "/services", "/terms", "/terms/nl"];
+    return ["/", "/feed", "/services/", "/terms/", "/terms/nl/"];
 }
