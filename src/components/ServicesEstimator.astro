@@ -3,7 +3,8 @@
  * Pricing wizard for /services: package → add-ons → care plan, with a live
  * total and rough planning. Works as a plain price list without JS.
  * The estimate is step 5 ("Your estimate"), a check before "Your details".
- * Umami events (sent only when Umami is loaded): estimator-type, estimator-package,
+ * Umami events (sent only when Umami is loaded): estimator-start (first
+ * interaction, once per page load), estimator-type, estimator-package,
  * estimator-addon, estimator-care, estimator-send (leaving the estimate step for
  * the details), estimator-submit.
  */
@@ -588,6 +589,9 @@ const config = {
         year: "numeric",
     });
 
+    // estimator-start: once per page load, also after leaving and coming back
+    let started = false;
+
     // Umami is optional: only track when its script is on the page
     function track(name: string, data: Record<string, string | number>) {
         const umami = (
@@ -986,6 +990,27 @@ const config = {
                 delete form.dataset.sending;
             }
         });
+
+        // First choice, or first click on a step or "Next". Capture phase, so
+        // it is sent before the event of the choice itself. The first type is
+        // preselected, so estimator-type alone misses visitors who keep it.
+        const onStart = (e: Event) => {
+            if (started) return;
+            const target = e.target as HTMLElement;
+            if (
+                e.type === "click" &&
+                !target.closest("[data-step-toggle], [data-step-next]")
+            )
+                return;
+            started = true;
+            track("estimator-start", {
+                step:
+                    target.closest<HTMLElement>("[data-step]")?.dataset.step ??
+                    "none",
+            });
+        };
+        form.addEventListener("change", onStart, true);
+        form.addEventListener("click", onStart, true);
 
         form.addEventListener("change", (e) => {
             const target = e.target as HTMLInputElement;
