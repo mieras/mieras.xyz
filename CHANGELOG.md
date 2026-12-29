@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+---
+
+## 2026-12-29 (3)
+
 ### Added
 
 - `/services` calculator: Umami event `estimator-start` on the first interaction, once per page load
