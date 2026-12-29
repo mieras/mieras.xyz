@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+---
+
+## 2026-12-29 (2)
+
 ### Added
 
 - Homepage: "Start a project" pill in the contact block, with a rotating glow border in the marquee colours; links to `/services`, clicks are counted in Umami as `start-project`
