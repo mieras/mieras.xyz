@@ -9,9 +9,13 @@
  * Events (no personal data, only paths and link labels):
  * - `data-track="name"` on a link: that event, with `data-track-*` as data
  *   (e.g. spotify: { song, artist, from })
+ * - `data-track-*` without `data-track`: extra data on the events below
+ *   (e.g. position: "contact" on the homepage contact links)
  * - nav:      internal link to another page { to, from, label }
  * - outbound: link to another site { url, from }
  * - email:    mailto link { from }
+ * - copy:     company detail copied { field, position, from }, sent by
+ *   Main.astro after a successful copy; never the copied value itself
  *
  * Page views and the route people take come from Umami itself: it follows
  * the History API, so ClientRouter navigations are counted as page views.
@@ -19,7 +23,7 @@
 
 type Umami = { track: (name: string, data?: object) => void };
 
-function track(name: string, data: Record<string, string>) {
+export function track(name: string, data: Record<string, string>) {
     (window as unknown as { umami?: Umami }).umami?.track(name, data);
 }
 
@@ -38,22 +42,23 @@ function onClick(event: MouseEvent) {
 
     const from = location.pathname;
 
+    const data: Record<string, string> = { from };
+    for (const [key, value] of Object.entries(link.dataset)) {
+        if (key.startsWith("track") && key !== "track" && value) {
+            const name = key.slice(5);
+            data[name.charAt(0).toLowerCase() + name.slice(1)] = value;
+        }
+    }
+
     const custom = link.dataset.track;
     if (custom) {
-        const data: Record<string, string> = { from };
-        for (const [key, value] of Object.entries(link.dataset)) {
-            if (key.startsWith("track") && key !== "track" && value) {
-                const name = key.slice(5);
-                data[name.charAt(0).toLowerCase() + name.slice(1)] = value;
-            }
-        }
         track(custom, data);
         return;
     }
 
     const href = link.getAttribute("href") ?? "";
     if (href.startsWith("mailto:")) {
-        track("email", { from });
+        track("email", data);
         return;
     }
 
@@ -66,13 +71,13 @@ function onClick(event: MouseEvent) {
     if (!url.protocol.startsWith("http")) return;
 
     if (url.origin !== location.origin) {
-        track("outbound", { url: url.hostname + url.pathname, from });
+        track("outbound", { ...data, url: url.hostname + url.pathname });
         return;
     }
 
     // Same page (#hash, copy buttons with href="#"): not a navigation
     if (url.pathname === from) return;
-    track("nav", { to: url.pathname, from, label: label(link) });
+    track("nav", { ...data, to: url.pathname, label: label(link) });
 }
 
 // Bubble phase on <html>: after GSAP Draggable, which stops the click that ends
