@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Homepage: the "not available for hire" marquee now points to `/services` ("need a website? let's build it, see services and prices")
+- Umami: `position: marquee` on clicks on linked marquees
+
+### Fixed
+
+- Linked marquees: the repeated copies are no longer keyboard stops
+
 ---
 
 ## 2026-12-29 (2)

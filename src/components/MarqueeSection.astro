@@ -33,7 +33,9 @@ const copies = Array(4).fill(null);
                         <a
                             href={href}
                             class="marquee-section__item"
+                            data-track-position="marquee"
                             aria-hidden={i > 0 ? "true" : undefined}
+                            tabindex={i > 0 ? -1 : undefined}
                         >
                             {text}
                         </a>
