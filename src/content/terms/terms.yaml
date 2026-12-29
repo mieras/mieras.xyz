@@ -1,8 +1,8 @@
 # Content for /terms. English version; the Dutch one is nl.yaml. Change both, and update version and date.
 title: Terms & conditions
 metaDescription: The terms for working with MIERAS. Quotes, payment, who owns the work, cancelling and liability, in plain language.
-version: "1.1"
-updated: 2026-12-24
+version: "1.2"
+updated: 2026-12-29
 intro: These terms apply to design and build work by MIERAS. I've kept them short and in plain language. Something unclear? Just ask.
 printLabel: Print or save as PDF
 
@@ -48,6 +48,7 @@ sections:
           - "I start once the first payment is in. The site goes live, or you receive the final files, once everything is paid."
           - If you pay late, I send a reminder. After that I may charge statutory interest and the statutory collection costs.
           - If an invoice stays unpaid 14 days after a written reminder, I may pause the work until it's paid.
+          - "Think something on an invoice isn't right? Let me know within the payment term. You still pay the part we agree on, on time."
 
     - title: Who owns the work
       items:
@@ -85,7 +86,7 @@ sections:
     - title: Liability
       items:
           - If something goes wrong through my fault, let me know in writing and give me a reasonable time to fix it.
-          - "I'm liable for direct damage only: the reasonable costs of fixing the fault, establishing the damage and limiting further damage. All claims about one assignment together are limited to the amount you paid for it, excluding VAT, up to a maximum of €50,000. I don't compensate other damage, such as lost revenue or profit, lost data and damage to your reputation."
+          - "I'm liable for direct damage only: the reasonable costs of fixing the fault, establishing the damage and limiting further damage. All claims about one assignment together are limited to the amount you paid for it, excluding VAT, up to a maximum of €10,000. I don't compensate other damage, such as lost revenue or profit, lost data and damage to your reputation."
           - "Hosting, the CMS and other supplier services, such as Netlify and Sanity, can go down or change. I don't guarantee availability and I'm not liable for their mistakes or outages."
           - "These limits don't apply to intent or deliberate recklessness on my part."
           - "Report damage within 60 days after you discover it. A claim expires one year after that discovery, and no later than two years after delivery."

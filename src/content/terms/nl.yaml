@@ -1,8 +1,8 @@
 # Dutch version of /terms, shown at /terms/nl. The English one is terms.yaml. Change both, and update version and date.
 title: Algemene voorwaarden
 metaDescription: De voorwaarden voor werken met MIERAS. Offertes, betaling, van wie het werk is, stoppen en aansprakelijkheid, in gewone taal.
-version: "1.1"
-updated: 2026-12-24
+version: "1.2"
+updated: 2026-12-29
 intro: Deze voorwaarden gelden voor het ontwerp- en ontwikkelwerk van MIERAS. Ik heb ze kort en in gewone taal gehouden. Is iets onduidelijk? Vraag het gerust.
 printLabel: Print of bewaar als pdf
 
@@ -48,6 +48,7 @@ sections:
           - "Ik begin als de eerste betaling binnen is. De site gaat live, of je krijgt de definitieve bestanden, als alles betaald is."
           - "Betaal je te laat, dan stuur ik een herinnering. Daarna mag ik de wettelijke rente en de wettelijke incassokosten rekenen."
           - "Is een factuur 14 dagen na een schriftelijke herinnering nog niet betaald, dan mag ik het werk pauzeren tot die betaald is."
+          - "Klopt er volgens jou iets niet aan een factuur? Laat het me binnen de betaaltermijn weten. Het deel waar we het over eens zijn, betaal je gewoon op tijd."
 
     - title: Van wie het werk is
       items:
@@ -85,7 +86,7 @@ sections:
     - title: Aansprakelijkheid
       items:
           - "Gaat er iets mis door mijn schuld, laat het me schriftelijk weten en geef me een redelijke tijd om het te herstellen."
-          - "Ik ben alleen aansprakelijk voor directe schade: de redelijke kosten om de fout te herstellen, de schade vast te stellen en verdere schade te beperken. Alle claims rond een opdracht samen zijn beperkt tot het bedrag dat je daarvoor betaalde, exclusief btw, met een maximum van € 50.000. Andere schade, zoals gemiste omzet of winst, verloren gegevens en reputatieschade, vergoed ik niet."
+          - "Ik ben alleen aansprakelijk voor directe schade: de redelijke kosten om de fout te herstellen, de schade vast te stellen en verdere schade te beperken. Alle claims rond een opdracht samen zijn beperkt tot het bedrag dat je daarvoor betaalde, exclusief btw, met een maximum van € 10.000. Andere schade, zoals gemiste omzet of winst, verloren gegevens en reputatieschade, vergoed ik niet."
           - "Hosting, CMS en andere diensten van leveranciers, zoals Netlify en Sanity, kunnen uitvallen of veranderen. Ik garandeer geen beschikbaarheid en ben niet aansprakelijk voor hun fouten of storingen."
           - "Deze grenzen gelden niet bij opzet of bewuste roekeloosheid van mij."
           - "Meld schade binnen 60 dagen nadat je die ontdekt. Een claim vervalt één jaar na die ontdekking, en uiterlijk twee jaar na oplevering."
