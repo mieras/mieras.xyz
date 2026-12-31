@@ -49,19 +49,29 @@ const marquee = defineCollection({
 
 const work = defineCollection({
   loader: glob({ pattern: '**/*.{yaml,json}', base: './src/content/work' }),
-  schema: z.array(z.object({
+  schema: ({ image }) => z.array(z.object({
     order: z.number(),
     title: z.string(),
-    role: z.string(),
-    /** Leave out when unknown */
-    year: z.string().optional(),
+    /** What it is, one sentence */
     summary: z.string(),
+    /** Story, two short sentences each. Leave out what is unknown, it is then hidden */
+    why: z.string().optional(),
+    how: z.string().optional(),
+    result: z.string().optional(),
+    /** Facts, also hidden when left out */
+    client: z.string().optional(),
+    via: z.string().optional(),
+    services: z.array(z.string()),
+    year: z.string().optional(),
     url: z.string().url().optional(),
     size: z.enum(['large', 'wide', 'tall', 'small']),
     backgroundColor: z.string(),
     textColor: z.string(),
+    /** Tile and first slide */
     video: z.string(),
     poster: z.string(),
+    /** Extra slides, 16:10 */
+    media: z.array(z.object({ image: image(), alt: z.string() })).default([]),
   })),
 });
 

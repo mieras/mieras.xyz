@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 
 const entries = await getCollection("work");
@@ -42,10 +43,6 @@ const projects = [...(entries[0]?.data ?? [])].sort(
                             aria-haspopup="dialog"
                             data-work-tile
                             data-title={p.title}
-                            data-role={p.role}
-                            data-year={p.year}
-                            data-summary={p.summary}
-                            data-url={p.url}
                         >
                             <span class="work__media">
                                 <video
@@ -70,7 +67,7 @@ const projects = [...(entries[0]?.data ?? [])].sort(
 
             <dialog
                 class="work-dialog"
-                aria-labelledby="work-dialog-title"
+                aria-labelledby="work-title-0"
                 data-work-dialog
                 data-lenis-prevent
             >
@@ -78,54 +75,124 @@ const projects = [...(entries[0]?.data ?? [])].sort(
                     <button type="button" class="work__btn" data-work-motion>
                         Pause videos
                     </button>
-                    <button type="button" class="work__btn" data-work-step="-1">
-                        <span aria-hidden="true">←</span>
-                        <span class="visually-hidden">Previous project</span>
-                    </button>
-                    <button type="button" class="work__btn" data-work-step="1">
-                        <span aria-hidden="true">→</span>
-                        <span class="visually-hidden">Next project</span>
-                    </button>
                     <button type="button" class="work__btn" data-work-close autofocus>
                         Close
                     </button>
                 </div>
-                <div class="work-dialog__media" data-work-media>
-                    <video
-                        muted
-                        loop
-                        playsinline
-                        tabindex="-1"
-                        aria-hidden="true"
-                    />
-                </div>
-                <div
-                    class="work-dialog__text"
+
+                {projects.map((p, i) => (
+                    <article class="work-detail" data-work-project hidden>
+                        <div class="work-detail__slides" data-work-slides>
+                            <div class="work-detail__slide work-detail__slide--video">
+                                <video
+                                    src={p.video}
+                                    poster={p.poster}
+                                    muted
+                                    loop
+                                    playsinline
+                                    preload="none"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                />
+                            </div>
+                            {p.media.map((m) => (
+                                <div class="work-detail__slide" data-work-fade>
+                                    <Image
+                                        src={m.image}
+                                        alt={m.alt}
+                                        widths={[640, 1080, 1600]}
+                                        sizes="(min-width: 55rem) 70vw, 90vw"
+                                        loading="lazy"
+                                    />
+                                </div>
+                            ))}
+                        </div>
+
+                        {p.media.length > 0 && (
+                            <div class="work-detail__nav" data-work-fade>
+                                <button type="button" class="work__btn" data-work-slide="-1">
+                                    <span aria-hidden="true">←</span>
+                                    <span class="visually-hidden">Previous image</span>
+                                </button>
+                                <button type="button" class="work__btn" data-work-slide="1">
+                                    <span aria-hidden="true">→</span>
+                                    <span class="visually-hidden">Next image</span>
+                                </button>
+                                <span data-work-count>
+                                    1 / {p.media.length + 1}
+                                </span>
+                            </div>
+                        )}
+
+                        <div class="work-detail__text" data-work-fade>
+                            <h2 id={`work-title-${i}`} tabindex="-1">
+                                {p.title}
+                            </h2>
+                            <div class="work-detail__story">
+                                <p class="work-detail__summary">{p.summary}</p>
+                                {[
+                                    ["Why", p.why],
+                                    ["How", p.how],
+                                    ["Result", p.result],
+                                ].map(
+                                    ([label, text]) =>
+                                        text && (
+                                            <section>
+                                                <h3>{label}</h3>
+                                                <p>{text}</p>
+                                            </section>
+                                        )
+                                )}
+                            </div>
+                            <dl class="work-detail__facts">
+                                {[
+                                    ["Client", p.client],
+                                    ["Commissioned by", p.via],
+                                    ["Services", p.services.join(", ")],
+                                    ["Year", p.year],
+                                ].map(
+                                    ([label, value]) =>
+                                        value && (
+                                            <div>
+                                                <dt>{label}</dt>
+                                                <dd>{value}</dd>
+                                            </div>
+                                        )
+                                )}
+                                {p.url && (
+                                    <div>
+                                        <dt>Website</dt>
+                                        <dd>
+                                            <a
+                                                href={p.url}
+                                                data-track-position="work"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {new URL(p.url).hostname.replace("www.", "")}
+                                                <span class="visually-hidden">
+                                                    (opens in a new tab)
+                                                </span>
+                                            </a>
+                                        </dd>
+                                    </div>
+                                )}
+                            </dl>
+                        </div>
+                    </article>
+                ))}
+
+                <button
+                    type="button"
+                    class="work-dialog__next"
+                    data-work-next
                     data-work-fade
-                    aria-live="polite"
-                    aria-atomic="true"
                 >
-                    <h2 id="work-dialog-title" data-work-field="title" />
-                    <div>
-                        <p data-work-field="summary" />
-                        <p class="work-dialog__meta">
-                            <span data-work-field="role" />
-                            <span data-work-field="year" />
-                        </p>
-                        <a
-                            data-work-link
-                            data-track-position="work"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            hidden
-                        >
-                            Visit website
-                            <span class="visually-hidden">
-                                (opens in a new tab)
-                            </span>
-                        </a>
-                    </div>
-                </div>
+                    <span>Next project</span>
+                    <span>
+                        <span data-work-next-title /> <span aria-hidden="true">→</span>
+                    </span>
+                </button>
             </dialog>
         </section>
     )
@@ -160,16 +227,16 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         const track = find("[data-work-track]");
         const tiles = findAll<HTMLButtonElement>("[data-work-tile]");
         const dialog = find<HTMLDialogElement>("[data-work-dialog]");
-        const media = find("[data-work-media]");
-        const dialogVideo = media.querySelector("video")!;
+        const projects = findAll("[data-work-project]");
         const fades = findAll("[data-work-fade]");
 
         /* ---- Videos: only play what is on screen ---- */
 
         // Reduced motion starts paused; the button can still start the videos
         let playing = playChoice ?? !reduced.matches;
+        let current = 0;
         const visible = new Set<HTMLVideoElement>();
-        const videoOf = (tile: HTMLElement) => tile.querySelector("video")!;
+        const videoOf = (parent: HTMLElement) => parent.querySelector("video")!;
 
         function syncVideos() {
             const set = (video: HTMLVideoElement, on: boolean) => {
@@ -180,7 +247,9 @@ const projects = [...(entries[0]?.data ?? [])].sort(
                 const video = videoOf(tile);
                 set(video, playing && !dialog.open && visible.has(video));
             });
-            set(dialogVideo, playing && dialog.open);
+            projects.forEach((project, index) =>
+                set(videoOf(project), playing && dialog.open && index === current)
+            );
             findAll("[data-work-motion]").forEach((button) => {
                 button.textContent = playing ? "Pause videos" : "Play videos";
             });
@@ -238,32 +307,85 @@ const projects = [...(entries[0]?.data ?? [])].sort(
 
         /* ---- Overlay ---- */
 
-        let current = 0;
         let closing = false;
         let timeline: gsap.core.Timeline | undefined;
 
-        function fill(index: number) {
+        // The parts of the open project
+        const slides = () =>
+            projects[current].querySelector<HTMLElement>("[data-work-slides]")!;
+        const media = () => slides().firstElementChild as HTMLElement;
+
+        function show(index: number) {
             current = (index + tiles.length) % tiles.length;
             const tile = tiles[current];
-            const source = videoOf(tile);
-
-            findAll("[data-work-field]").forEach((field) => {
-                field.textContent = tile.dataset[field.dataset.workField!] ?? "";
-            });
-            const link = find<HTMLAnchorElement>("[data-work-link]");
-            link.hidden = !tile.dataset.url;
-            if (tile.dataset.url) link.href = tile.dataset.url;
-            else link.removeAttribute("href");
-
+            projects.forEach((project, i) => (project.hidden = i !== current));
+            dialog.setAttribute("aria-labelledby", `work-title-${current}`);
+            find("[data-work-next-title]").textContent =
+                tiles[(current + 1) % tiles.length].dataset.title ?? "";
             for (const name of ["--tile-bg", "--tile-text"]) {
                 dialog.style.setProperty(name, tile.style.getPropertyValue(name));
             }
-            dialogVideo.poster = source.poster;
-            dialogVideo.src = source.src;
+            dialog.scrollTop = 0;
+            slides().scrollTo({ left: 0, behavior: "instant" });
             // Continue where the tile was, so the video doesn't jump
-            dialogVideo.currentTime = source.currentTime;
+            videoOf(projects[current]).currentTime = videoOf(tile).currentTime;
             syncVideos();
         }
+
+        /* Media carousel: native scroll again, one step per slide */
+
+        function slideIndex() {
+            const box = slides();
+            if (box.scrollLeft >= box.scrollWidth - box.clientWidth - 2)
+                return box.childElementCount - 1;
+            const start = media().offsetLeft;
+            const distances = Array.from(box.children).map((slide) =>
+                Math.abs(
+                    (slide as HTMLElement).offsetLeft - start - box.scrollLeft
+                )
+            );
+            return distances.indexOf(Math.min(...distances));
+        }
+
+        function goToSlide(direction: number) {
+            const box = slides();
+            const next = box.children[slideIndex() + direction] as
+                | HTMLElement
+                | undefined;
+            if (!next) return;
+            box.scrollTo({
+                left: next.offsetLeft - media().offsetLeft,
+                behavior: reduced.matches ? "auto" : "smooth",
+            });
+        }
+
+        function updateSlideNav() {
+            const count = projects[current].querySelector("[data-work-count]");
+            if (!count) return;
+            const total = slides().childElementCount;
+            const index = slideIndex();
+            count.textContent = `${index + 1} / ${total}`;
+            projects[current]
+                .querySelectorAll<HTMLElement>("[data-work-slide]")
+                .forEach((button) => {
+                    const edge = button.dataset.workSlide === "1" ? total - 1 : 0;
+                    button.setAttribute("aria-disabled", String(index === edge));
+                });
+        }
+
+        findAll("[data-work-slides]").forEach((box) =>
+            box.addEventListener("scroll", updateSlideNav, {
+                signal,
+                passive: true,
+            })
+        );
+        findAll("[data-work-slide]").forEach((button) =>
+            button.addEventListener(
+                "click",
+                () => goToSlide(Number(button.dataset.workSlide)),
+                { signal }
+            )
+        );
 
         /**
          * The transform that puts the large video exactly on top of a tile:
@@ -271,11 +393,11 @@ const projects = [...(entries[0]?.data ?? [])].sort(
          * off what sticks out (the same crop as object-fit: cover).
          */
         function onTile(tile: HTMLElement) {
-            gsap.set(media, {
+            gsap.set(media(), {
                 clearProps: "transform,clipPath,opacity,visibility",
             });
             const from = videoOf(tile).getBoundingClientRect();
-            const to = media.getBoundingClientRect();
+            const to = media().getBoundingClientRect();
             const scale = Math.max(
                 from.width / to.width,
                 from.height / to.height
@@ -300,23 +422,23 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         function open(index: number) {
             timeline?.kill();
             dialog.showModal();
-            dialog.scrollTop = 0;
-            fill(index);
+            show(index);
+            updateSlideNav();
             lenis?.stop();
-            if (reduced.matches) {
-                gsap.set([dialog, media, ...fades], { clearProps: "all" });
-                fill(index);
-                return;
-            }
+            if (reduced.matches) return;
+            // A scroller clips its content; open it up while the video travels
+            dialog.classList.add("is-moving");
             timeline = gsap
-                .timeline()
+                .timeline({
+                    onComplete: () => dialog.classList.remove("is-moving"),
+                })
                 .fromTo(
                     dialog,
                     { "--cover": 0 },
                     { "--cover": 1, duration: 0.3, ease: "none" }
                 )
                 .fromTo(
-                    media,
+                    media(),
                     onTile(tiles[current]),
                     { ...FULL, duration: 0.6, ease: "power3.inOut" },
                     0
@@ -350,11 +472,13 @@ const projects = [...(entries[0]?.data ?? [])].sort(
             }
             if (reduced.matches) return finish();
 
+            slides().scrollTo({ left: 0, behavior: "instant" });
+            dialog.classList.add("is-moving");
             timeline = gsap
                 .timeline({ onComplete: finish })
                 .to(fades, { opacity: 0, duration: 0.15 })
                 .fromTo(
-                    media,
+                    media(),
                     FULL,
                     {
                         ...onTile(tile),
@@ -376,6 +500,7 @@ const projects = [...(entries[0]?.data ?? [])].sort(
             () => {
                 timeline?.kill();
                 closing = false;
+                dialog.classList.remove("is-moving");
                 lenis?.start();
                 tiles[current].focus({ preventScroll: true });
                 syncVideos();
@@ -383,15 +508,24 @@ const projects = [...(entries[0]?.data ?? [])].sort(
             { signal }
         );
 
-        function step(direction: number) {
+        function nextProject() {
             if (closing) return;
             timeline?.progress(1);
-            fill(current + direction);
+            show(current + 1);
+            updateSlideNav();
+            // Focus on the new title: screen readers announce the project
+            find(`#work-title-${current}`).focus({ preventScroll: true });
             if (reduced.matches) return;
             timeline = gsap.timeline().fromTo(
-                media,
-                { x: direction * 48, autoAlpha: 0 },
-                { x: 0, autoAlpha: 1, duration: 0.35, ease: "power2.out" }
+                projects[current],
+                { x: 48, opacity: 0 },
+                {
+                    x: 0,
+                    opacity: 1,
+                    duration: 0.35,
+                    ease: "power2.out",
+                    clearProps: "transform,opacity",
+                }
             );
         }
 
@@ -413,13 +547,9 @@ const projects = [...(entries[0]?.data ?? [])].sort(
                 { signal }
             )
         );
-        findAll("[data-work-step]").forEach((button) =>
-            button.addEventListener(
-                "click",
-                () => step(Number(button.dataset.workStep)),
-                { signal }
-            )
-        );
+        find("[data-work-next]").addEventListener("click", nextProject, {
+            signal,
+        });
         findAll("[data-work-motion]").forEach((button) =>
             button.addEventListener(
                 "click",
@@ -442,8 +572,9 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         dialog.addEventListener(
             "keydown",
             (event) => {
-                if (event.key === "ArrowLeft") step(-1);
-                if (event.key === "ArrowRight") step(1);
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                event.preventDefault();
+                goToSlide(event.key === "ArrowRight" ? 1 : -1);
             },
             { signal }
         );
@@ -639,13 +770,21 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         outline-color: currentColor;
     }
     .work-dialog__bar {
+        /* Close stays in reach while reading */
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        margin: calc(-1 * var(--space-xs));
+        margin-bottom: calc(-1 * var(--space-2xs));
+        padding: var(--space-xs) var(--space-xs) var(--space-2xs);
+        background: var(--tile-bg);
         display: flex;
         gap: var(--space-3xs);
     }
     /* Solid colours: a tint of the text colour is too low in contrast here */
     .work-dialog .work__btn {
         border: 1px solid currentColor;
-        background: none;
+        background: var(--tile-bg);
     }
     .work-dialog .work__btn:hover {
         color: var(--tile-bg);
@@ -657,62 +796,136 @@ const projects = [...(entries[0]?.data ?? [])].sort(
     .work-dialog__bar [data-work-close] {
         margin-left: auto;
     }
-    .work-dialog__media {
-        flex: none;
-        width: min(100%, calc((100dvh - 17rem) * 1.6));
-        min-width: min(100%, 20rem);
-        aspect-ratio: 16 / 10;
-        margin: auto;
+    .work-dialog__next {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-xs);
+        margin-top: auto;
+        padding: var(--space-xs) 0;
+        border: 0;
+        border-top: 1px solid currentColor;
+        font: inherit;
+        line-height: 1.2;
+        text-align: left;
+        color: inherit;
+        background: none;
+        cursor: pointer;
     }
-    .work-dialog__media video {
+    .work-dialog__next:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .work-detail {
+        display: grid;
+        gap: var(--space-xs);
+    }
+    .work-detail[hidden] {
+        display: none;
+    }
+    /* Runs to the screen edges, the next slide peeks in */
+    .work-detail__slides {
+        display: flex;
+        justify-content: safe center;
+        gap: var(--space-2xs);
+        margin-inline: calc(-1 * var(--space-xs));
+        padding-inline: var(--space-xs);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--space-xs);
+        scrollbar-width: none;
+    }
+    .is-moving .work-detail__slides {
+        overflow: visible;
+    }
+    .work-detail__slide {
+        flex: none;
+        width: min(100%, max(18rem, calc((100dvh - 18rem) * 1.6)));
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-radius: var(--space-2xs);
+        scroll-snap-align: start;
+    }
+    .work-detail__slide:not(:only-child) {
+        width: min(92%, max(18rem, calc((100dvh - 18rem) * 1.6)));
+    }
+    .work-detail__slide--video {
+        border-radius: 0;
         /* Soft edge: video compression shifts the background colour slightly */
         mask:
             linear-gradient(to right, #0000, #000 3% 97%, #0000),
             linear-gradient(#0000, #000 3% 97%, #0000);
         mask-composite: intersect;
+    }
+    .work-detail__slide :is(video, img) {
         display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
-    .work-dialog__text {
+    .work-detail__nav {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3xs);
+        font-size: var(--step--1);
+        font-variant-numeric: tabular-nums;
+    }
+    .work-detail__nav [data-work-count] {
+        margin-left: var(--space-3xs);
+    }
+
+    .work-detail__text {
         display: grid;
-        gap: var(--space-2xs) var(--space-xs);
+        gap: var(--space-s) var(--space-xs);
+        padding-bottom: var(--space-m);
         line-height: 1.3;
     }
-    @media (min-width: 55rem) {
-        .work-dialog__text {
-            grid-template-columns: 1fr 1fr;
-        }
-    }
-    .work-dialog__text h2 {
+    .work-detail__text h2 {
         margin: 0;
         font-size: var(--step-4);
         font-weight: 700;
         line-height: 1;
         letter-spacing: -0.01em;
+        outline: none;
     }
-    .work-dialog__text p {
-        max-width: 50ch;
-        margin: 0 0 var(--space-3xs);
+    .work-detail__text :is(p, dl, dd) {
+        margin: 0;
         text-wrap: pretty;
     }
-    .work-dialog__meta {
-        display: flex;
+    .work-detail__story {
+        display: grid;
+        gap: var(--space-s);
+        max-width: 50ch;
     }
-    .work-dialog__meta span:not(:empty) + span:not(:empty)::before {
-        content: ",\00a0";
+    .work-detail__summary {
+        font-size: var(--step-1);
+        line-height: 1.2;
     }
-    .work-dialog__meta {
+    .work-detail__text :is(h3, dt) {
+        margin: 0 0 var(--space-3xs);
         font-size: var(--step--1);
+        font-weight: 700;
     }
-    .work-dialog__text a {
-        display: inline-block;
-        padding-block: var(--space-3xs);
+    .work-detail__facts {
+        display: grid;
+        gap: var(--space-2xs) var(--space-xs);
+        align-content: start;
+    }
+    .work-detail__facts a {
         color: inherit;
         text-underline-offset: 0.2em;
     }
-    .work-dialog__text a[hidden] {
-        display: none;
+    @media (min-width: 55rem) {
+        .work-detail__text {
+            grid-template: auto 1fr / 1fr 1fr;
+        }
+        .work-detail__story {
+            grid-area: 1 / 2 / span 2;
+        }
+        .work-detail__facts {
+            grid-area: 2 / 1;
+            grid-template-columns: repeat(2, minmax(0, 14rem));
+        }
     }
 </style>

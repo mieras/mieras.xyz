@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- Homepage: work carousel above the footer, bento tiles with looping videos and a full-screen overlay per project (placeholder videos)
+- Homepage: work carousel above the footer, bento tiles with looping videos and a full-screen overlay per project: media carousel, why/how/result and facts (placeholder media and texts)
 
 ---
 
