@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import { arrowVars } from "../lib/pixel-icons";
 
 const entries = await getCollection("work");
 const projects = [...(entries[0]?.data ?? [])].sort(
@@ -10,60 +11,60 @@ const projects = [...(entries[0]?.data ?? [])].sort(
 
 {
     projects.length > 0 && (
-        <section class="work" id="work" aria-labelledby="work-heading">
+        <section class="work" id="work" aria-labelledby="work-heading" style={arrowVars}>
             <div class="work__bar">
                 <h2 class="work__heading" id="work-heading">
                     Work
                 </h2>
-                <div class="work__controls">
-                    <button type="button" class="work__btn" data-work-motion>
-                        Pause videos
-                    </button>
-                    <button type="button" class="work__btn" data-work-scroll="-1">
-                        <span aria-hidden="true">←</span>
-                        <span class="visually-hidden">Scroll back</span>
-                    </button>
-                    <button type="button" class="work__btn" data-work-scroll="1">
-                        <span aria-hidden="true">→</span>
-                        <span class="visually-hidden">Scroll forward</span>
-                    </button>
-                </div>
+                <button type="button" class="work__pause" data-work-motion>
+                    Pause videos
+                </button>
             </div>
 
-            <ul class="work__track" data-work-track role="list">
-                {projects.map((p) => (
-                    <li class={`work__cell work__cell--${p.size}`}>
-                        <button
-                            type="button"
-                            class="work__tile"
-                            style={{
-                                "--tile-bg": p.backgroundColor,
-                                "--tile-text": p.textColor,
-                            }}
-                            aria-haspopup="dialog"
-                            data-work-tile
-                            data-title={p.title}
-                        >
-                            <span class="work__media">
-                                <video
-                                    src={p.video}
-                                    poster={p.poster}
-                                    muted
-                                    loop
-                                    playsinline
-                                    preload="none"
-                                    tabindex="-1"
-                                    aria-hidden="true"
-                                />
-                            </span>
-                            <span class="work__caption">
-                                <span>{p.title}</span>
-                                {p.year && <span>{p.year}</span>}
-                            </span>
-                        </button>
-                    </li>
-                ))}
-            </ul>
+            <div class="work__stage">
+                <button type="button" class="work__arrow work__arrow--back" data-work-scroll="-1">
+                    <span class="work__icon work__icon--left" aria-hidden="true" />
+                    <span class="visually-hidden">Scroll back</span>
+                </button>
+                <button type="button" class="work__arrow work__arrow--forward" data-work-scroll="1">
+                    <span class="work__icon work__icon--right" aria-hidden="true" />
+                    <span class="visually-hidden">Scroll forward</span>
+                </button>
+                <ul class="work__track" data-work-track role="list">
+                    {projects.map((p) => (
+                        <li class={`work__cell work__cell--${p.size}`}>
+                            <button
+                                type="button"
+                                class="work__tile"
+                                style={{
+                                    "--tile-bg": p.backgroundColor,
+                                    "--tile-text": p.textColor,
+                                }}
+                                aria-haspopup="dialog"
+                                data-work-tile
+                                data-title={p.title}
+                            >
+                                <span class="work__media">
+                                    <video
+                                        src={p.video}
+                                        poster={p.poster}
+                                        muted
+                                        loop
+                                        playsinline
+                                        preload="none"
+                                        tabindex="-1"
+                                        aria-hidden="true"
+                                    />
+                                </span>
+                                <span class="work__caption">
+                                    <span>{p.title}</span>
+                                    {p.year && <span>{p.year}</span>}
+                                </span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            </div>
 
             <dialog
                 class="work-dialog"
@@ -111,11 +112,11 @@ const projects = [...(entries[0]?.data ?? [])].sort(
                         {p.media.length > 0 && (
                             <div class="work-detail__nav" data-work-fade>
                                 <button type="button" class="work__btn" data-work-slide="-1">
-                                    <span aria-hidden="true">←</span>
+                                    <span class="work__icon work__icon--left" aria-hidden="true" />
                                     <span class="visually-hidden">Previous image</span>
                                 </button>
                                 <button type="button" class="work__btn" data-work-slide="1">
-                                    <span aria-hidden="true">→</span>
+                                    <span class="work__icon work__icon--right" aria-hidden="true" />
                                     <span class="visually-hidden">Next image</span>
                                 </button>
                                 <span data-work-count>
@@ -190,7 +191,8 @@ const projects = [...(entries[0]?.data ?? [])].sort(
                 >
                     <span>Next project</span>
                     <span>
-                        <span data-work-next-title /> <span aria-hidden="true">→</span>
+                        <span data-work-next-title />{" "}
+                        <span class="work__icon work__icon--right" aria-hidden="true" />
                     </span>
                 </button>
             </dialog>
@@ -402,13 +404,14 @@ const projects = [...(entries[0]?.data ?? [])].sort(
                 from.width / to.width,
                 from.height / to.height
             );
+            const radius = parseFloat(getComputedStyle(tile).borderRadius);
             const clipX = (to.width - from.width / scale) / 2;
             const clipY = (to.height - from.height / scale) / 2;
             return {
                 x: from.left + from.width / 2 - (to.left + to.width / 2),
                 y: from.top + from.height / 2 - (to.top + to.height / 2),
                 scale,
-                clipPath: `inset(${clipY}px ${clipX}px ${clipY}px ${clipX}px)`,
+                clipPath: `inset(${clipY}px ${clipX}px ${clipY}px ${clipX}px round ${radius / scale}px)`,
             };
         }
         const FULL = {
@@ -416,7 +419,7 @@ const projects = [...(entries[0]?.data ?? [])].sort(
             y: 0,
             scale: 1,
             autoAlpha: 1,
-            clipPath: "inset(0px 0px 0px 0px)",
+            clipPath: "inset(0px 0px 0px 0px round 0px)",
         };
 
         function open(index: number) {
@@ -615,24 +618,102 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         margin-inline: calc(-1 * var(--space-xs));
         margin-block: var(--space-l) var(--space-m);
     }
+    /* Same rhythm as .main__caption (Clients, Services) */
     .work__bar {
         display: flex;
-        align-items: center;
         justify-content: space-between;
-        margin: 0 var(--space-xs) var(--space-2xs);
+        margin: 0 var(--space-xs) var(--space-xs);
         padding-top: var(--space-3xs);
         border-top: 1px solid var(--color-border);
     }
-    .work__heading {
+    .work__heading,
+    .work__pause {
         margin: 0;
+        padding: 0;
         font-size: var(--step--2);
         font-weight: 300;
+        line-height: inherit;
         letter-spacing: 0.02em;
         color: var(--color-text-muted);
     }
-    .work__controls {
-        display: flex;
-        gap: var(--space-3xs);
+    .work__pause {
+        position: relative;
+        border: 0;
+        font-family: inherit;
+        background: none;
+        cursor: pointer;
+    }
+    /* Small text, but a touch area of at least 44px */
+    .work__pause::after {
+        content: "";
+        position: absolute;
+        inset: calc(50% - 1.375rem) calc(-1 * var(--space-xs));
+    }
+    .work__pause:hover {
+        color: var(--color-text);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .work__stage {
+        position: relative;
+    }
+    .work__arrow {
+        position: absolute;
+        top: 50%;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 0;
+        border-radius: 100vw;
+        color: var(--color-work-paper);
+        /* Dark enough for the white icon on a white screen in the video */
+        background: rgb(from var(--color-work-ink) r g b / 0.55);
+        backdrop-filter: blur(var(--space-2xs));
+        -webkit-backdrop-filter: blur(var(--space-2xs));
+        translate: 0 -50%;
+        cursor: pointer;
+        transition:
+            opacity 0.2s ease,
+            background-color 0.2s ease;
+    }
+    .work__arrow--back {
+        left: var(--space-2xs);
+    }
+    .work__arrow--forward {
+        right: var(--space-2xs);
+    }
+    .work__arrow:hover {
+        background: rgb(from var(--color-work-ink) r g b / 0.8);
+    }
+    .work__arrow:focus-visible {
+        outline-color: var(--color-work-paper);
+        outline-offset: -5px;
+    }
+    /* Nothing to scroll to on this side; stays visible while it has focus */
+    .work__arrow[aria-disabled="true"]:not(:focus-visible) {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .work__icon {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.125em;
+        background: currentColor;
+        mask: var(--icon) center / contain no-repeat;
+    }
+    .work__arrow .work__icon {
+        font-size: var(--step-1);
+    }
+    .work__icon--left {
+        --icon: var(--icon-arrow-left);
+    }
+    .work__icon--right {
+        --icon: var(--icon-arrow-right);
     }
     .work__btn {
         min-width: 2.75rem;
@@ -644,12 +725,8 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         font-size: var(--step--1);
         line-height: 1;
         color: inherit;
-        background: rgb(from currentColor r g b / 0.08);
         cursor: pointer;
         transition: background-color 0.2s ease;
-    }
-    .work__btn:hover {
-        background: rgb(from currentColor r g b / 0.18);
     }
     .work__btn[aria-disabled="true"] {
         opacity: 0.4;
@@ -666,7 +743,7 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         grid-auto-columns: var(--col);
         gap: var(--gap);
         margin: 0;
-        padding: var(--space-3xs) var(--space-xs);
+        padding: 0 var(--space-xs);
         list-style: none;
         overflow-x: auto;
         overscroll-behavior-x: contain;
@@ -700,8 +777,8 @@ const projects = [...(entries[0]?.data ?? [])].sort(
     }
 
     .work__tile {
-        display: flex;
-        flex-direction: column;
+        position: relative;
+        display: block;
         width: 100%;
         height: 100%;
         padding: 0;
@@ -713,10 +790,10 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         background: var(--tile-bg);
         cursor: pointer;
     }
-    .work__media {
-        flex: 1;
-        min-height: 0;
-        overflow: hidden;
+    .work__tile:focus-visible {
+        /* Inside the tile: the scroller would cut off an outer ring */
+        outline-color: var(--tile-text);
+        outline-offset: -5px;
     }
     .work__media video {
         display: block;
@@ -725,11 +802,21 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         object-fit: cover;
         transition: scale 0.5s ease;
     }
+    /* Over the video: solid behind the text, then fading into the image */
     .work__caption {
+        position: absolute;
+        inset: auto 0 0;
         display: flex;
         justify-content: space-between;
+        align-items: end;
         gap: var(--space-2xs);
-        padding: var(--space-2xs) var(--space-xs);
+        padding: var(--space-xl) var(--space-xs) var(--space-xs);
+        background: linear-gradient(
+            to top,
+            var(--tile-bg) 35%,
+            rgb(from var(--tile-bg) r g b / 0.7) 60%,
+            rgb(from var(--tile-bg) r g b / 0)
+        );
         font-size: var(--step--1);
         line-height: 1.2;
         text-align: left;
