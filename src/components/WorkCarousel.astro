@@ -1,0 +1,718 @@
+---
+import { getCollection } from "astro:content";
+
+const entries = await getCollection("work");
+const projects = [...(entries[0]?.data ?? [])].sort(
+    (a, b) => a.order - b.order
+);
+---
+
+{
+    projects.length > 0 && (
+        <section class="work" id="work" aria-labelledby="work-heading">
+            <div class="work__bar">
+                <h2 class="work__heading" id="work-heading">
+                    Work
+                </h2>
+                <div class="work__controls">
+                    <button type="button" class="work__btn" data-work-motion>
+                        Pause videos
+                    </button>
+                    <button type="button" class="work__btn" data-work-scroll="-1">
+                        <span aria-hidden="true">←</span>
+                        <span class="visually-hidden">Scroll back</span>
+                    </button>
+                    <button type="button" class="work__btn" data-work-scroll="1">
+                        <span aria-hidden="true">→</span>
+                        <span class="visually-hidden">Scroll forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <ul class="work__track" data-work-track role="list">
+                {projects.map((p) => (
+                    <li class={`work__cell work__cell--${p.size}`}>
+                        <button
+                            type="button"
+                            class="work__tile"
+                            style={{
+                                "--tile-bg": p.backgroundColor,
+                                "--tile-text": p.textColor,
+                            }}
+                            aria-haspopup="dialog"
+                            data-work-tile
+                            data-title={p.title}
+                            data-role={p.role}
+                            data-year={p.year}
+                            data-summary={p.summary}
+                            data-url={p.url}
+                        >
+                            <span class="work__media">
+                                <video
+                                    src={p.video}
+                                    poster={p.poster}
+                                    muted
+                                    loop
+                                    playsinline
+                                    preload="none"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                />
+                            </span>
+                            <span class="work__caption">
+                                <span>{p.title}</span>
+                                {p.year && <span>{p.year}</span>}
+                            </span>
+                        </button>
+                    </li>
+                ))}
+            </ul>
+
+            <dialog
+                class="work-dialog"
+                aria-labelledby="work-dialog-title"
+                data-work-dialog
+                data-lenis-prevent
+            >
+                <div class="work-dialog__bar" data-work-fade>
+                    <button type="button" class="work__btn" data-work-motion>
+                        Pause videos
+                    </button>
+                    <button type="button" class="work__btn" data-work-step="-1">
+                        <span aria-hidden="true">←</span>
+                        <span class="visually-hidden">Previous project</span>
+                    </button>
+                    <button type="button" class="work__btn" data-work-step="1">
+                        <span aria-hidden="true">→</span>
+                        <span class="visually-hidden">Next project</span>
+                    </button>
+                    <button type="button" class="work__btn" data-work-close autofocus>
+                        Close
+                    </button>
+                </div>
+                <div class="work-dialog__media" data-work-media>
+                    <video
+                        muted
+                        loop
+                        playsinline
+                        tabindex="-1"
+                        aria-hidden="true"
+                    />
+                </div>
+                <div
+                    class="work-dialog__text"
+                    data-work-fade
+                    aria-live="polite"
+                    aria-atomic="true"
+                >
+                    <h2 id="work-dialog-title" data-work-field="title" />
+                    <div>
+                        <p data-work-field="summary" />
+                        <p class="work-dialog__meta">
+                            <span data-work-field="role" />
+                            <span data-work-field="year" />
+                        </p>
+                        <a
+                            data-work-link
+                            data-track-position="work"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            hidden
+                        >
+                            Visit website
+                            <span class="visually-hidden">
+                                (opens in a new tab)
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </dialog>
+        </section>
+    )
+}
+
+<script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import type Lenis from "lenis";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    let destroy: (() => void) | undefined;
+    // The visitor's own choice, kept while navigating between pages
+    let playChoice: boolean | undefined;
+
+    function initWork() {
+        destroy?.();
+        const root = document.querySelector<HTMLElement>("#work");
+        if (!root) return;
+
+        const events = new AbortController();
+        const { signal } = events;
+        const lenis = (window as unknown as { lenis?: Lenis }).lenis;
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+        const find = <T extends HTMLElement>(selector: string) =>
+            root.querySelector<T>(selector)!;
+        const findAll = <T extends HTMLElement>(selector: string) =>
+            Array.from(root.querySelectorAll<T>(selector));
+
+        const track = find("[data-work-track]");
+        const tiles = findAll<HTMLButtonElement>("[data-work-tile]");
+        const dialog = find<HTMLDialogElement>("[data-work-dialog]");
+        const media = find("[data-work-media]");
+        const dialogVideo = media.querySelector("video")!;
+        const fades = findAll("[data-work-fade]");
+
+        /* ---- Videos: only play what is on screen ---- */
+
+        // Reduced motion starts paused; the button can still start the videos
+        let playing = playChoice ?? !reduced.matches;
+        const visible = new Set<HTMLVideoElement>();
+        const videoOf = (tile: HTMLElement) => tile.querySelector("video")!;
+
+        function syncVideos() {
+            const set = (video: HTMLVideoElement, on: boolean) => {
+                if (on) video.play().catch(() => {});
+                else video.pause();
+            };
+            tiles.forEach((tile) => {
+                const video = videoOf(tile);
+                set(video, playing && !dialog.open && visible.has(video));
+            });
+            set(dialogVideo, playing && dialog.open);
+            findAll("[data-work-motion]").forEach((button) => {
+                button.textContent = playing ? "Pause videos" : "Play videos";
+            });
+        }
+
+        const observer = new IntersectionObserver(
+            (items) => {
+                items.forEach(({ target, isIntersecting }) => {
+                    const video = target as HTMLVideoElement;
+                    if (isIntersecting) visible.add(video);
+                    else visible.delete(video);
+                });
+                syncVideos();
+            },
+            { threshold: 0.25 }
+        );
+        tiles.forEach((tile) => observer.observe(videoOf(tile)));
+
+        /* ---- Carousel: native scroll, the buttons only help ---- */
+
+        const scrollButtons = findAll<HTMLButtonElement>("[data-work-scroll]");
+
+        function updateScrollButtons() {
+            const max = track.scrollWidth - track.clientWidth;
+            scrollButtons.forEach((button) => {
+                const atEnd =
+                    button.dataset.workScroll === "1"
+                        ? track.scrollLeft >= max - 2
+                        : track.scrollLeft <= 2;
+                // aria-disabled keeps keyboard focus on the button
+                button.setAttribute("aria-disabled", String(atEnd));
+            });
+        }
+
+        scrollButtons.forEach((button) =>
+            button.addEventListener(
+                "click",
+                () =>
+                    track.scrollBy({
+                        left:
+                            Number(button.dataset.workScroll) *
+                            track.clientWidth *
+                            0.75,
+                        behavior: reduced.matches ? "auto" : "smooth",
+                    }),
+                { signal }
+            )
+        );
+        track.addEventListener("scroll", updateScrollButtons, {
+            signal,
+            passive: true,
+        });
+        window.addEventListener("resize", updateScrollButtons, { signal });
+        updateScrollButtons();
+
+        /* ---- Overlay ---- */
+
+        let current = 0;
+        let closing = false;
+        let timeline: gsap.core.Timeline | undefined;
+
+        function fill(index: number) {
+            current = (index + tiles.length) % tiles.length;
+            const tile = tiles[current];
+            const source = videoOf(tile);
+
+            findAll("[data-work-field]").forEach((field) => {
+                field.textContent = tile.dataset[field.dataset.workField!] ?? "";
+            });
+            const link = find<HTMLAnchorElement>("[data-work-link]");
+            link.hidden = !tile.dataset.url;
+            if (tile.dataset.url) link.href = tile.dataset.url;
+            else link.removeAttribute("href");
+
+            for (const name of ["--tile-bg", "--tile-text"]) {
+                dialog.style.setProperty(name, tile.style.getPropertyValue(name));
+            }
+            dialogVideo.poster = source.poster;
+            dialogVideo.src = source.src;
+            // Continue where the tile was, so the video doesn't jump
+            dialogVideo.currentTime = source.currentTime;
+            syncVideos();
+        }
+
+        /**
+         * The transform that puts the large video exactly on top of a tile:
+         * move centre to centre, scale down until it covers the tile, and clip
+         * off what sticks out (the same crop as object-fit: cover).
+         */
+        function onTile(tile: HTMLElement) {
+            gsap.set(media, {
+                clearProps: "transform,clipPath,opacity,visibility",
+            });
+            const from = videoOf(tile).getBoundingClientRect();
+            const to = media.getBoundingClientRect();
+            const scale = Math.max(
+                from.width / to.width,
+                from.height / to.height
+            );
+            const clipX = (to.width - from.width / scale) / 2;
+            const clipY = (to.height - from.height / scale) / 2;
+            return {
+                x: from.left + from.width / 2 - (to.left + to.width / 2),
+                y: from.top + from.height / 2 - (to.top + to.height / 2),
+                scale,
+                clipPath: `inset(${clipY}px ${clipX}px ${clipY}px ${clipX}px)`,
+            };
+        }
+        const FULL = {
+            x: 0,
+            y: 0,
+            scale: 1,
+            autoAlpha: 1,
+            clipPath: "inset(0px 0px 0px 0px)",
+        };
+
+        function open(index: number) {
+            timeline?.kill();
+            dialog.showModal();
+            dialog.scrollTop = 0;
+            fill(index);
+            lenis?.stop();
+            if (reduced.matches) {
+                gsap.set([dialog, media, ...fades], { clearProps: "all" });
+                fill(index);
+                return;
+            }
+            timeline = gsap
+                .timeline()
+                .fromTo(
+                    dialog,
+                    { "--cover": 0 },
+                    { "--cover": 1, duration: 0.3, ease: "none" }
+                )
+                .fromTo(
+                    media,
+                    onTile(tiles[current]),
+                    { ...FULL, duration: 0.6, ease: "power3.inOut" },
+                    0
+                )
+                .fromTo(
+                    fades,
+                    // opacity, not autoAlpha: hidden buttons would lose focus
+                    { opacity: 0, y: 16 },
+                    { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+                    0.4
+                );
+        }
+
+        function close() {
+            if (!dialog.open || closing) return;
+            closing = true;
+            timeline?.kill();
+            const tile = tiles[current];
+            const finish = () => dialog.close();
+            // After previous/next the matching tile can be out of view
+            const box = tile.getBoundingClientRect();
+            const trackBox = track.getBoundingClientRect();
+            if (box.left < trackBox.left || box.right > trackBox.right) {
+                track.scrollBy({
+                    left:
+                        box.left +
+                        box.width / 2 -
+                        (trackBox.left + trackBox.width / 2),
+                    behavior: "instant",
+                });
+            }
+            if (reduced.matches) return finish();
+
+            timeline = gsap
+                .timeline({ onComplete: finish })
+                .to(fades, { opacity: 0, duration: 0.15 })
+                .fromTo(
+                    media,
+                    FULL,
+                    {
+                        ...onTile(tile),
+                        duration: 0.45,
+                        ease: "power3.inOut",
+                    },
+                    0
+                )
+                .to(
+                    dialog,
+                    { "--cover": 0, duration: 0.25, ease: "none" },
+                    0.2
+                );
+        }
+
+        // Also runs when the browser closes the dialog itself (Escape twice)
+        dialog.addEventListener(
+            "close",
+            () => {
+                timeline?.kill();
+                closing = false;
+                lenis?.start();
+                tiles[current].focus({ preventScroll: true });
+                syncVideos();
+            },
+            { signal }
+        );
+
+        function step(direction: number) {
+            if (closing) return;
+            timeline?.progress(1);
+            fill(current + direction);
+            if (reduced.matches) return;
+            timeline = gsap.timeline().fromTo(
+                media,
+                { x: direction * 48, autoAlpha: 0 },
+                { x: 0, autoAlpha: 1, duration: 0.35, ease: "power2.out" }
+            );
+        }
+
+        tiles.forEach((tile, index) =>
+            tile.addEventListener("click", () => open(index), { signal })
+        );
+        // Browsers leave a half visible tile where it is on keyboard focus
+        tiles.forEach((tile) =>
+            tile.addEventListener(
+                "focus",
+                () => {
+                    if (!tile.matches(":focus-visible")) return;
+                    tile.scrollIntoView({
+                        inline: "nearest",
+                        block: "nearest",
+                        behavior: reduced.matches ? "auto" : "smooth",
+                    });
+                },
+                { signal }
+            )
+        );
+        findAll("[data-work-step]").forEach((button) =>
+            button.addEventListener(
+                "click",
+                () => step(Number(button.dataset.workStep)),
+                { signal }
+            )
+        );
+        findAll("[data-work-motion]").forEach((button) =>
+            button.addEventListener(
+                "click",
+                () => {
+                    playing = playChoice = !playing;
+                    syncVideos();
+                },
+                { signal }
+            )
+        );
+        find("[data-work-close]").addEventListener("click", close, { signal });
+        dialog.addEventListener(
+            "cancel",
+            (event) => {
+                event.preventDefault(); // Escape: animate first, then close
+                close();
+            },
+            { signal }
+        );
+        dialog.addEventListener(
+            "keydown",
+            (event) => {
+                if (event.key === "ArrowLeft") step(-1);
+                if (event.key === "ArrowRight") step(1);
+            },
+            { signal }
+        );
+
+        /* ---- Entrance ---- */
+
+        const motion = gsap.matchMedia();
+        motion.add("(prefers-reduced-motion: no-preference)", () => {
+            gsap.from(findAll(".work__cell"), {
+                x: 120,
+                // opacity only: the tiles stay in the accessibility tree
+                opacity: 0,
+                duration: 0.7,
+                stagger: 0.08,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+                scrollTrigger: { trigger: track, start: "top 85%" },
+            });
+        });
+
+        destroy = () => {
+            events.abort();
+            observer.disconnect();
+            motion.revert();
+            timeline?.kill();
+            destroy = undefined;
+        };
+    }
+
+    document.addEventListener("astro:page-load", initWork);
+    document.addEventListener("astro:before-swap", () => destroy?.());
+</script>
+
+<style>
+    .work {
+        --gap: var(--space-2xs);
+        /* .main has this padding; the carousel runs to the screen edges */
+        margin-inline: calc(-1 * var(--space-xs));
+        margin-block: var(--space-l) var(--space-m);
+    }
+    .work__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 var(--space-xs) var(--space-2xs);
+        padding-top: var(--space-3xs);
+        border-top: 1px solid var(--color-border);
+    }
+    .work__heading {
+        margin: 0;
+        font-size: var(--step--2);
+        font-weight: 300;
+        letter-spacing: 0.02em;
+        color: var(--color-text-muted);
+    }
+    .work__controls {
+        display: flex;
+        gap: var(--space-3xs);
+    }
+    .work__btn {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0 var(--space-xs);
+        border: 0;
+        border-radius: 100vw;
+        font: inherit;
+        font-size: var(--step--1);
+        line-height: 1;
+        color: inherit;
+        background: rgb(from currentColor r g b / 0.08);
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    .work__btn:hover {
+        background: rgb(from currentColor r g b / 0.18);
+    }
+    .work__btn[aria-disabled="true"] {
+        opacity: 0.4;
+        cursor: default;
+    }
+
+    /* Two rows that fill column by column; a tile spans columns and rows */
+    .work__track {
+        --col: 42vw;
+        --row: clamp(9rem, 27svh, 17rem);
+        display: grid;
+        grid-auto-flow: column dense;
+        grid-template-rows: repeat(2, var(--row));
+        grid-auto-columns: var(--col);
+        gap: var(--gap);
+        margin: 0;
+        padding: 4px var(--space-xs);
+        list-style: none;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--space-xs);
+        scrollbar-width: none;
+    }
+    @media (min-width: 40rem) {
+        .work__track {
+            --col: 26vw;
+        }
+    }
+    @media (min-width: 80rem) {
+        .work__track {
+            --col: 21vw;
+            --row: clamp(11rem, 32svh, 22rem);
+        }
+    }
+    .work__cell {
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+    .work__cell--large {
+        grid-area: span 2 / span 2;
+    }
+    .work__cell--wide {
+        grid-column: span 2;
+    }
+    .work__cell--tall {
+        grid-row: span 2;
+    }
+
+    .work__tile {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        border-radius: var(--space-2xs);
+        font: inherit;
+        color: var(--tile-text);
+        background: var(--tile-bg);
+        cursor: pointer;
+    }
+    .work__media {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .work__media video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: scale 0.5s ease;
+    }
+    .work__caption {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-2xs);
+        padding: var(--space-2xs) var(--space-xs);
+        font-size: var(--step--1);
+        line-height: 1.2;
+        text-align: left;
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .work__tile:hover video {
+            scale: 1.04;
+        }
+    }
+
+    /* Overlay: the tile colour fills the screen */
+    .work-dialog {
+        --cover: 1;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        margin: 0;
+        padding: var(--space-xs);
+        border: 0;
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        color: var(--tile-text);
+        background: rgb(from var(--tile-bg) r g b / var(--cover));
+    }
+    :global(html:has(.work-dialog[open])) {
+        overflow: hidden;
+    }
+    .work-dialog::backdrop {
+        background: none;
+    }
+    .work-dialog[open] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+    }
+    .work-dialog :focus-visible {
+        outline-color: currentColor;
+    }
+    .work-dialog__bar {
+        display: flex;
+        gap: var(--space-3xs);
+    }
+    /* Solid colours: a tint of the text colour is too low in contrast here */
+    .work-dialog .work__btn {
+        border: 1px solid currentColor;
+        background: none;
+    }
+    .work-dialog .work__btn:hover {
+        color: var(--tile-bg);
+        background: var(--tile-text);
+    }
+    .work-dialog .work__btn:focus-visible {
+        outline-color: var(--tile-text);
+    }
+    .work-dialog__bar [data-work-close] {
+        margin-left: auto;
+    }
+    .work-dialog__media {
+        flex: none;
+        width: min(100%, calc((100dvh - 17rem) * 1.6));
+        min-width: min(100%, 20rem);
+        aspect-ratio: 16 / 10;
+        margin: auto;
+    }
+    .work-dialog__media video {
+        /* Soft edge: video compression shifts the background colour slightly */
+        mask:
+            linear-gradient(to right, #0000, #000 3% 97%, #0000),
+            linear-gradient(#0000, #000 3% 97%, #0000);
+        mask-composite: intersect;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .work-dialog__text {
+        display: grid;
+        gap: var(--space-2xs) var(--space-xs);
+        line-height: 1.3;
+    }
+    @media (min-width: 55rem) {
+        .work-dialog__text {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    .work-dialog__text h2 {
+        margin: 0;
+        font-size: var(--step-4);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.01em;
+    }
+    .work-dialog__text p {
+        max-width: 50ch;
+        margin: 0 0 var(--space-3xs);
+        text-wrap: pretty;
+    }
+    .work-dialog__meta {
+        display: flex;
+    }
+    .work-dialog__meta span:not(:empty) + span:not(:empty)::before {
+        content: ",\00a0";
+    }
+    .work-dialog__meta {
+        font-size: var(--step--1);
+    }
+    .work-dialog__text a {
+        display: inline-block;
+        padding-block: var(--space-3xs);
+        color: inherit;
+        text-underline-offset: 0.2em;
+    }
+    .work-dialog__text a[hidden] {
+        display: none;
+    }
+</style>

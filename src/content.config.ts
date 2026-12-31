@@ -47,6 +47,24 @@ const marquee = defineCollection({
   })),
 });
 
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,json}', base: './src/content/work' }),
+  schema: z.array(z.object({
+    order: z.number(),
+    title: z.string(),
+    role: z.string(),
+    /** Leave out when unknown */
+    year: z.string().optional(),
+    summary: z.string(),
+    url: z.string().url().optional(),
+    size: z.enum(['large', 'wide', 'tall', 'small']),
+    backgroundColor: z.string(),
+    textColor: z.string(),
+    video: z.string(),
+    poster: z.string(),
+  })),
+});
+
 const addressSchema = z.object({
   streetAddress: z.string(),
   addressLocality: z.string(),
@@ -193,4 +211,4 @@ const terms = defineCollection({
   }),
 });
 
-export const collections = { footer, feed, main, marquee, seo, services, terms };
+export const collections = { work, footer, feed, main, marquee, seo, services, terms };

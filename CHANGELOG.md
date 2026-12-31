@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Homepage: work carousel above the footer, bento tiles with looping videos and a full-screen overlay per project (placeholder videos)
+
 ---
 
 ## 2026-12-29 (4)

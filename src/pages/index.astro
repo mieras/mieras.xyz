@@ -4,6 +4,7 @@ export const prerender = false;
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Main from "../components/Main.astro";
+import WorkCarousel from "../components/WorkCarousel.astro";
 import Footer from "../components/Footer.astro";
 import MarqueeSection from "../components/MarqueeSection.astro";
 import SpotifyMarquee from "../components/SpotifyMarquee.astro";
@@ -84,7 +85,9 @@ const organizationSchema = {
         <SpotifyMarquee tracks={spotifyTracks} />
     </section>
 
-    <Main />
+    <Main>
+        <WorkCarousel />
+    </Main>
     <Footer />
 
     <div id="shuffle-cursor" class="shuffle-cursor" aria-hidden="true">
