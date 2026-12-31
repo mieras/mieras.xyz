@@ -1,7 +1,8 @@
 # Homepage work carousel. Order = order on the page.
 # TODO before main: the videos and posters are placeholders.
 # size: large (2x2), wide (2x1), tall (1x2) or small (1x1).
-# backgroundColor: use the same background colour in the video, so tile and video blend.
+# backgroundColor + textColor: --color-work-* tokens from src/styles/_tokens.scss.
+# Use the same background colour in the video, so tile and video blend.
 # video + poster: files in public/work, 16:10, no sound, seamless loop.
 - order: 1
   title: "Los Bangeles"
@@ -10,8 +11,8 @@
   summary: "Online magazine from Rotterdam with interviews, photography and mixtapes. Running since 2009, with a new design and a new site in 2026."
   url: "https://losbangeles.com/"
   size: large
-  backgroundColor: "#3260AD"
-  textColor: "#ffffff"
+  backgroundColor: var(--color-work-blue)
+  textColor: var(--color-work-paper)
   video: /work/placeholder-1.mp4
   poster: /work/placeholder-1.jpg
 
@@ -21,8 +22,8 @@
   summary: "Website for a garden adviser and content maker who helps people make their outdoor space greener."
   url: "https://tuinierhier.nl/"
   size: small
-  backgroundColor: "#DFC42B"
-  textColor: "#201C3D"
+  backgroundColor: var(--color-work-yellow)
+  textColor: var(--color-work-ink)
   video: /work/placeholder-2.mp4
   poster: /work/placeholder-2.jpg
 
@@ -32,8 +33,8 @@
   summary: "Website for a consultancy in sustainable mobility and cycling."
   url: "https://3pm.nl/"
   size: small
-  backgroundColor: "#F25734"
-  textColor: "#201C3D"
+  backgroundColor: var(--color-work-orange)
+  textColor: var(--color-work-ink)
   video: /work/placeholder-3.mp4
   poster: /work/placeholder-3.jpg
 
@@ -43,8 +44,8 @@
   summary: "Website for the art and design academy in Breda and 's-Hertogenbosch."
   url: "https://stjoost.nl/"
   size: tall
-  backgroundColor: "#9392CC"
-  textColor: "#201C3D"
+  backgroundColor: var(--color-work-lilac)
+  textColor: var(--color-work-ink)
   video: /work/placeholder-4.mp4
   poster: /work/placeholder-4.jpg
 
@@ -55,8 +56,8 @@
   summary: "Interactive longread about Martin Luther King Jr. and his legacy beyond the dream speech."
   url: "https://lab.nos.nl/projects/martin-luther-king/index.html"
   size: wide
-  backgroundColor: "#435339"
-  textColor: "#ffffff"
+  backgroundColor: var(--color-work-green)
+  textColor: var(--color-work-paper)
   video: /work/placeholder-5.mp4
   poster: /work/placeholder-5.jpg
 
@@ -66,7 +67,7 @@
   summary: "Website for an innovation agency that works on greener, more social cities."
   url: "https://www.businessdesignagency.nl/"
   size: wide
-  backgroundColor: "#C4C4C4"
-  textColor: "#201C3D"
+  backgroundColor: var(--color-work-grey)
+  textColor: var(--color-work-ink)
   video: /work/placeholder-6.mp4
   poster: /work/placeholder-6.jpg
