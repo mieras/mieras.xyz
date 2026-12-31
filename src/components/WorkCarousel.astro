@@ -772,7 +772,7 @@ const projects = [...(entries[0]?.data ?? [])].sort(
     .work-dialog__bar {
         /* Close stays in reach while reading */
         position: sticky;
-        top: 0;
+        top: calc(-1 * var(--space-xs));
         z-index: 1;
         margin: calc(-1 * var(--space-xs));
         margin-bottom: calc(-1 * var(--space-2xs));
