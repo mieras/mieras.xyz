@@ -55,11 +55,11 @@ subtitleALabel: "About"
 contentAbout: |
     I was born in Rotterdam in 1984 and have been working with computers since 1992, starting with an Amiga and MS-DOS.
 
-    Away from the screen I <a href="https://photos.mieras.xyz" target="_blank" rel="noopener noreferrer" data-track-position="about">photograph on black and white film</a>. I develop it myself, and I’m building my own darkroom so I can make my own prints too.
+    Away from the screen I <a href="https://photos.mieras.xyz" target="_blank" rel="noopener noreferrer" data-track-position="about">photograph on black and white film</a> and develop the rolls myself. It’s slow, hands-on work, and that’s what I like about it.
 ---
 
-mieras.xyz is the design studio of Maarten Mieras in Rotterdam. I design websites, digital products and design systems, and I can build your website too.
+mieras.xyz is Maarten Mieras, a freelance digital product designer in Rotterdam with 15+ years of experience. I design clear and intuitive websites, digital products and design systems, and I can build your website too.
 
 I've worked for ABN AMRO, NOS, Postcode Loterij and WWF, and I also make <a href="/services" data-track-position="studio">websites for freelancers and small businesses</a>.
 
-Every project starts with the people who will use it: what do they come for, and what gets in their way? I turn the answers into a clickable prototype, so we can test the idea and improve it before the final design is made.
+I start with your story: what you want to achieve, what your users need and what your brand looks like. From there I make a clickable prototype, which we refine together into the final design.
