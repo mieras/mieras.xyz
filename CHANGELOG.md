@@ -13,7 +13,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
-- Homepage: one large statement with three short columns instead of the studio and about texts, with a link to `/services` (Umami: `nav` with `position: websites`)
+- Homepage: one statement with three short columns instead of the studio and about texts, with a link to `/services` (Umami: `nav` with `position: websites`)
 - Homepage: KVK, BTW and IBAN pills next to each other again
 
 ### Fixed

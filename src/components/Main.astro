@@ -50,22 +50,7 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
     <h1 class="sr-only">Maarten Mieras — Freelance Digital Product Designer</h1>
     <div id="about" class="main__wrap">
         <div class="main__grid">
-            <!-- Row 1: statement, full width -->
-            <div class="main__statement">
-                <Content />
-            </div>
-
-            <!-- Row 2: websites (double width), product design, Maarten -->
-            {
-                columns.map(({ title: heading, text }) => (
-                    <section class="main__col main__column">
-                        <h2 class="main__caption">{heading}</h2>
-                        <p class="main__intro" set:html={text} />
-                    </section>
-                ))
-            }
-
-            <!-- Row 3: contact (double width), clients, services -->
+            <!-- Row 1: contact (left half), statement (right half) -->
             <section
                 class="main__col main__col--span-2 main__contact"
                 aria-labelledby="contact-heading"
@@ -159,6 +144,27 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
                         >Terms & conditions</a>
                 </p>
             </section>
+            <section
+                class="main__col main__statement"
+                aria-labelledby="studio-heading"
+            >
+                <h2 class="main__caption" id="studio-heading">Studio</h2>
+                <div class="main__statement-text">
+                    <Content />
+                </div>
+            </section>
+
+            <!-- Row 2: websites (double width), product design, Maarten -->
+            {
+                columns.map(({ title: heading, text }) => (
+                    <section class="main__col main__column">
+                        <h2 class="main__caption">{heading}</h2>
+                        <p class="main__intro" set:html={text} />
+                    </section>
+                ))
+            }
+
+            <!-- Row 3: clients, services (right half) -->
             <div class="main__clients-skills-wrap">
                 <section
                     class="main__col main__clients"
@@ -365,37 +371,42 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
             order: 10;
         }
     }
-    /* Tablet: websites and contact full width, the rest in pairs */
+    /* Tablet: contact, statement and websites full width, the rest in pairs */
     @media (min-width: 40rem) {
         .main__grid {
             grid-template-columns: 1fr 1fr;
         }
         .main__col--span-2,
+        .main__statement,
         .main__statement + .main__column {
             grid-column: 1 / -1;
         }
     }
-    /* Desktop: 4 columns, both rows split as 2 + 1 + 1 */
+    /* Desktop: 4 columns; contact | statement, websites | product | Maarten,
+       clients and services in the right half */
     @media (min-width: 55rem) {
         .main__grid {
             grid-template-columns: repeat(4, 1fr);
         }
         .main__col--span-2,
-        .main__clients-skills-wrap,
+        .main__statement,
         .main__statement + .main__column {
             grid-column: span 2;
         }
+        .main__clients-skills-wrap {
+            grid-column: 3 / -1;
+        }
     }
-    .main__statement {
-        grid-column: 1 / -1;
-        padding-block: var(--space-m) var(--space-xl);
-        font-size: var(--step-5);
-        line-height: 1.05;
-        letter-spacing: -0.03em;
+    /* Well below the tickers (--step-5), so the two don't compete */
+    .main__statement-text {
+        font-size: var(--step-2);
+        line-height: 1.2;
+        letter-spacing: -0.015em;
         text-wrap: balance;
     }
-    .main__statement :global(p) {
+    .main__statement-text :global(p) {
         margin: 0;
+        max-width: 32ch;
     }
     .main__col {
         min-width: 0;
@@ -406,6 +417,7 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
             text-underline-offset: 0.2em;
         }
     }
+    .main__statement,
     .main__column,
     .main__contact,
     .main__clients,
