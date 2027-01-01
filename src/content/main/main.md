@@ -53,13 +53,13 @@ skills:
 subtitleALabel: "About"
 # Optional: markdown body for this column (overrides subtitleAText when set)
 contentAbout: |
-    I was born in Rotterdam in 1984 and have been behind a computer since 1992, when it was still an Amiga and MS-DOS.
+    I was born in Rotterdam in 1984 and grew up with an Amiga, MS-DOS and every version of Windows that followed.
 
-    When I'm not working I shoot on film, develop my own prints and cook from scratch. In the darkroom you find out late if something went wrong, which may be why I like to test early when I design. These days AI helps with that, so an idea can be working on screen before we commit to it.
+    Outside work I do the opposite: black and white photography, fully analogue. I develop the film and make the prints myself, and I'm building my own darkroom for it. Nothing happens quickly there, and every test strip teaches you something.
 ---
 
-mieras.xyz is the studio of Maarten Mieras, a digital designer in Rotterdam. I design websites, apps and design systems, and I often build the websites myself too.
+mieras.xyz is Maarten Mieras, digital designer in Rotterdam. I design websites, apps and design systems, and if it's a website I can build it too. <a href="/services" data-track-position="studio">See how that works and what it costs</a>.
 
-I work for large organisations like ABN AMRO, NOS and Postcode Loterij, and just as happily for freelancers, studios and cultural organisations that need a website they can keep up to date themselves.
+My clients range from ABN AMRO, NOS and Postcode Loterij to freelancers and small studios. The budgets differ, but the first question is always the same: who is this for?
 
-I always start with questions, because it helps to know who something is for before deciding what it should look like. From there I move quickly to a prototype you can click through, which we test and adjust together until it feels right. Then I finish the design and, if it's a website, build it.
+Once we know that, I make a prototype as soon as I can, since it's easier to talk about something you can click on. We keep changing it until it works, and then I finish it properly.

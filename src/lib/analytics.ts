@@ -10,7 +10,8 @@
  * - `data-track="name"` on a link: that event, with `data-track-*` as data
  *   (e.g. spotify: { song, artist, from })
  * - `data-track-*` without `data-track`: extra data on the events below
- *   (e.g. position: "contact" on the homepage contact links)
+ *   (e.g. position: "contact" on the homepage contact links, "studio" on
+ *   the services link in the intro, "menu" on the menu)
  * - nav:      internal link to another page { to, from, label }
  * - outbound: link to another site { url, from }
  * - email:    mailto link { from }

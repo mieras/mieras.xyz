@@ -13,7 +13,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
-- Homepage: new studio and about texts: what, for whom and how
+- Homepage: new studio and about texts, with a link to `/services` (Umami: `nav` with `position: studio`)
 - Homepage: KVK, BTW and IBAN pills next to each other again
 
 ### Fixed
