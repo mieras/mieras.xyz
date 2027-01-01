@@ -6,11 +6,11 @@
     <nav class="header__nav" aria-label="Navigation">
         <a
             href="/services"
-            class="header__link header__link--services"
+            class="header__link"
             data-track-position="menu">services</a
         >
-        <a href="/#information" data-track-position="menu" class="header__link header__link--info">info</a>
-        <a href="/feed" data-track-position="menu" class="header__link header__link--feed">feed</a>
+        <a href="/#information" data-track-position="menu" class="header__link">info</a>
+        <a href="/feed" data-track-position="menu" class="header__link">feed</a>
     </nav>
 </header>
 
@@ -35,24 +35,22 @@
     .header__name:hover {
         text-decoration: underline;
     }
-    /* Children join the 4-col header grid so the links sit on the real column tracks */
+    /* Right half of the page, in line with the Studio column and the footer */
     .header__nav {
-        display: contents;
+        grid-column: 2 / -1;
+        display: flex;
+        justify-content: space-between;
+    }
+    @media (min-width: 40rem) {
+        .header__nav {
+            grid-column: 3 / -1;
+        }
     }
     .header__link {
         font-size: var(--step--1);
         font-weight: 500;
         color: var(--color-text);
         text-decoration: none;
-    }
-    .header__link--services {
-        grid-column: 2;
-    }
-    .header__link--info {
-        grid-column: 3;
-    }
-    .header__link--feed {
-        grid-column: 4;
     }
     .header__link:hover {
         text-decoration: underline;
