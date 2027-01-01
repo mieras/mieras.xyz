@@ -53,13 +53,19 @@ skills:
 subtitleALabel: "About"
 # Optional: markdown body for this column (overrides subtitleAText when set)
 contentAbout: |
-    I was born in Rotterdam in 1984 and have been working with computers since 1992, starting with an Amiga and MS-DOS.
+    I was born in Rotterdam in 1984. I’ve been at a computer since 1992, back in the days of the Amiga and MS-DOS.
 
-    Away from the screen I <a href="https://photos.mieras.xyz" target="_blank" rel="noopener noreferrer" data-track-position="about">photograph on black and white film</a> and develop the rolls myself. It’s slow, hands-on work, and that’s what I like about it.
+    Away from the screen I shoot black and white film. I develop every roll myself, slowly, by hand.
+
+    <a href="https://photos.mieras.xyz" target="_blank" rel="noopener noreferrer" data-track-position="about">See my photos</a>
 ---
 
-mieras.xyz is Maarten Mieras, a freelance digital product designer in Rotterdam with 15+ years of experience. I design clear and intuitive websites, digital products and design systems, and I can build your website too.
+I'm Maarten Mieras, a freelance digital product designer in Rotterdam. I design clear, intuitive websites, apps and design systems.
 
-I've worked for ABN AMRO, NOS, Postcode Loterij and WWF, and I also make <a href="/services" data-track-position="studio">websites for freelancers and small businesses</a>.
+In more than 15 years I've worked for small businesses as well as ABN AMRO, NOS, Postcode Loterij and WWF.
 
-I start with your story: what you want to achieve, what your users need and what your brand looks like. From there I make a clickable prototype, which we refine together into the final design.
+You tell me about your goals, your users and your brand. I turn that into a prototype you can click through, so you see what works before anything is final.
+
+If it's a website, I'll build it too.
+
+<a href="/services" data-track-position="studio">See services and prices</a>
