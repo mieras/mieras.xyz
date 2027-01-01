@@ -53,13 +53,13 @@ skills:
 subtitleALabel: "About"
 # Optional: markdown body for this column (overrides subtitleAText when set)
 contentAbout: |
-    I was born in Rotterdam in 1984 and got my first taste of computers in 1992, on an Amiga and MS-DOS. I never really stopped.
+    I was born in Rotterdam in 1984 and have been behind a computer since 1992, when it was still an Amiga and MS-DOS.
 
-    Outside work I shoot on film, develop my own prints and cook from scratch. All three take patience, and you can't undo much. That's probably why I like to test things early when I design. These days I use AI for that too: to check an idea, or to have something working on screen before the design is fixed.
+    When I'm not working I shoot on film, develop my own prints and cook from scratch. In the darkroom you find out late if something went wrong, which may be why I like to test early when I design. These days AI helps with that, so an idea can be working on screen before we commit to it.
 ---
 
-mieras.xyz is the studio of Maarten Mieras, a digital designer in Rotterdam. I design websites, apps and design systems. The websites I often build myself as well, so the design you approve is the site you get.
+mieras.xyz is the studio of Maarten Mieras, a digital designer in Rotterdam. I design websites, apps and design systems, and I often build the websites myself too.
 
-Some clients are large, like ABN AMRO, NOS and Postcode Loterij. They bring me in for UX, product design or a design system. Others are freelancers, studios and cultural organisations that need a website they can update themselves.
+I work for large organisations like ABN AMRO, NOS and Postcode Loterij, and just as happily for freelancers, studios and cultural organisations that need a website they can keep up to date themselves.
 
-It starts with questions: who is it for, what should it do, and what can we leave out? Then I sketch, and quickly make a prototype you can click through. We test and adjust that until it works, and only then do I finish the design and build it. You deal with me the whole way.
+I always start with questions, because it helps to know who something is for before deciding what it should look like. From there I move quickly to a prototype you can click through, which we test and adjust together until it feels right. Then I finish the design and, if it's a website, build it.
