@@ -50,9 +50,9 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
     <h1 class="sr-only">Maarten Mieras — Freelance Digital Product Designer</h1>
     <div id="about" class="main__wrap">
         <div class="main__grid">
-            <!-- Row 1: contact (left half), statement (right half) -->
+            <!-- Left: contact. Right: everything else -->
             <section
-                class="main__col main__col--span-2 main__contact"
+                class="main__col main__contact"
                 aria-labelledby="contact-heading"
             >
                 <h2 class="main__caption" id="contact-heading">Contact</h2>
@@ -154,7 +154,6 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
                 </div>
             </section>
 
-            <!-- Row 2: websites (double width), product design, Maarten -->
             {
                 columns.map(({ title: heading, text }) => (
                     <section class="main__col main__column">
@@ -164,7 +163,6 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
                 ))
             }
 
-            <!-- Row 3: clients, services (right half) -->
             <div class="main__clients-skills-wrap">
                 <section
                     class="main__col main__clients"
@@ -371,30 +369,38 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
             order: 10;
         }
     }
-    /* Tablet: contact, statement and websites full width, the rest in pairs */
+    /* From tablet: contact left, all texts stacked on the right */
     @media (min-width: 40rem) {
         .main__grid {
             grid-template-columns: 1fr 1fr;
         }
-        .main__col--span-2,
+        .main__contact {
+            grid-column: 1;
+            grid-row: 1 / span 5;
+        }
         .main__statement,
-        .main__statement + .main__column {
-            grid-column: 1 / -1;
+        .main__column,
+        .main__clients-skills-wrap {
+            grid-column: 2;
         }
     }
-    /* Desktop: 4 columns; contact | statement, websites | product | Maarten,
-       clients and services in the right half */
+    /* Desktop: the right half splits in two; statement and websites keep
+       the full half, product design | Maarten and clients | services pair up */
     @media (min-width: 55rem) {
         .main__grid {
             grid-template-columns: repeat(4, 1fr);
         }
-        .main__col--span-2,
-        .main__statement,
-        .main__statement + .main__column {
-            grid-column: span 2;
+        .main__contact {
+            grid-column: 1 / span 2;
+            grid-row: 1 / span 4;
         }
+        .main__statement,
+        .main__statement + .main__column,
         .main__clients-skills-wrap {
             grid-column: 3 / -1;
+        }
+        .main__column {
+            grid-column: auto;
         }
     }
     /* Well below the tickers (--step-5), so the two don't compete */
