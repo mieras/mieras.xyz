@@ -28,7 +28,9 @@ const main = defineCollection({
     clientNames: z.array(z.string()),
     skillsTitle: z.string(),
     skills: z.array(z.string()),
-    columns: z.array(z.object({ title: z.string(), text: z.string() })),
+    subtitleALabel: z.string().optional(),
+    subtitleAText: z.string().optional(),
+    contentAbout: z.string().optional(),
     services: z.string().optional(),
   }),
 });

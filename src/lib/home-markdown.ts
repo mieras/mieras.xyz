@@ -48,7 +48,9 @@ export async function buildHomeMarkdown(): Promise<string> {
         clientNames,
         skillsTitle,
         skills,
-        columns,
+        subtitleALabel = "About",
+        subtitleAText,
+        contentAbout,
         services,
     } = mainEntry.data;
 
@@ -68,7 +70,10 @@ export async function buildHomeMarkdown(): Promise<string> {
             m.href ? `- [${m.text}](${m.href})` : `- ${m.text}`
         );
 
-    const statement = stripHtmlToText(mainEntry.body ?? "");
+    const studioBody = stripHtmlToText(mainEntry.body ?? "");
+    const aboutBody = contentAbout
+        ? stripHtmlToText(contentAbout)
+        : (subtitleAText?.trim() ?? "");
 
     const addressLines = address
         ? address
@@ -119,10 +124,10 @@ export async function buildHomeMarkdown(): Promise<string> {
         if (bank) parts.push(`- IBAN: ${bank}`);
     }
 
-    parts.push("", "## About", "", statement || organization.description);
+    parts.push("", "## Studio", "", studioBody || organization.description);
 
-    for (const { title: heading, text } of columns) {
-        parts.push("", `### ${heading}`, "", stripHtmlToText(text));
+    if (aboutBody) {
+        parts.push("", `## ${subtitleALabel}`, "", aboutBody);
     }
 
     parts.push("", `## ${clientsTitle}`, "", listToMarkdown(clientNames));

@@ -26,7 +26,7 @@ clientNames:
     - Secrid
     - Peaks
 skillsTitle: Services
-# List from md. Falls back to skills if services is omitted.
+# Column under Music: list from md. Falls back to skills if services is omitted.
 services: |
     - Product Design
     - UX Design
@@ -49,14 +49,17 @@ skills:
     - Design systems
     - Prototyping
     - User research
-# Columns under the statement. The first one is twice as wide on desktop.
-columns:
-    - title: What you get
-      text: A fast website in your own style, which you can easily update yourself. <a href="/services" data-track-position="what-you-get">See website services and prices</a>
-    - title: Who it’s for
-      text: Your visitors, in the end. So we start with what they come to your site for, and make that easy to find.
-    - title: How we get there
-      text: A conversation, a prototype you can click through, and then the real thing.
+# Column 4 row 1: label (e.g. Music / About) + body content below
+subtitleALabel: "About"
+# Optional: markdown body for this column (overrides subtitleAText when set)
+contentAbout: |
+    I was born in Rotterdam in 1984 and have been working with computers since 1992, starting with an Amiga and MS-DOS.
+
+    Away from the screen I <a href="https://photos.mieras.xyz" target="_blank" rel="noopener noreferrer" data-track-position="about">photograph on black and white film</a>. I develop it myself, and I’m building my own darkroom so I can make my own prints too.
 ---
 
-Maarten Mieras designs websites, apps and design systems in Rotterdam, with the people who'll use them in mind. He has worked for ABN AMRO, NOS, Postcode Loterij and WWF, <a href="/services" data-track-position="statement">builds websites for smaller clients</a> and spends his evenings <a href="https://photos.mieras.xyz" target="_blank" rel="noopener noreferrer" data-track-position="statement">developing black and white film</a>.
+mieras.xyz is the design studio of Maarten Mieras in Rotterdam. I design websites, digital products and design systems, and I can build your website too.
+
+I've worked for ABN AMRO, NOS, Postcode Loterij and WWF, and I also make <a href="/services" data-track-position="studio">websites for freelancers and small businesses</a>.
+
+Every project starts with the people who will use it: what do they come for, and what gets in their way? I turn the answers into a clickable prototype, so we can test the idea and improve it before the final design is made.

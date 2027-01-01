@@ -13,7 +13,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
-- Homepage: one statement with three short columns instead of the studio and about texts, with links to `/services` and photos.mieras.xyz (Umami: `nav` and `outbound` with `position: statement` or `what-you-get`)
+- Homepage: new studio and about texts, with links to `/services` and photos.mieras.xyz (Umami: `nav` with `position: studio`, `outbound` with `position: about`)
 - Homepage: KVK, BTW and IBAN pills next to each other again
 
 ### Fixed
