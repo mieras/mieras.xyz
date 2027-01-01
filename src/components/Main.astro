@@ -384,8 +384,8 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
             grid-column: 2;
         }
     }
-    /* Desktop: the right half splits in two; statement and websites keep
-       the full half, product design | Maarten and clients | services pair up */
+    /* Desktop: the right half splits in two; statement and the first
+       column keep the full half, the other columns and the lists pair up */
     @media (min-width: 55rem) {
         .main__grid {
             grid-template-columns: repeat(4, 1fr);
@@ -405,14 +405,14 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
     }
     /* Well below the tickers (--step-5), so the two don't compete */
     .main__statement-text {
-        font-size: var(--step-2);
-        line-height: 1.2;
-        letter-spacing: -0.015em;
-        text-wrap: balance;
+        font-size: var(--step-1);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
     }
     .main__statement-text :global(p) {
         margin: 0;
-        max-width: 32ch;
+        max-width: 42ch;
     }
     .main__col {
         min-width: 0;
@@ -437,11 +437,13 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
         max-width: 36ch;
         text-wrap: pretty;
     }
+    .main__statement-text :global(a),
     .main__intro :global(a) {
         color: var(--color-text);
         text-decoration: underline;
         text-underline-offset: 0.2em;
     }
+    .main__statement-text :global(a:hover),
     .main__intro :global(a:hover) {
         text-decoration: none;
     }

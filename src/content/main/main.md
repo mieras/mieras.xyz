@@ -51,12 +51,12 @@ skills:
     - User research
 # Columns under the statement. The first one is twice as wide on desktop.
 columns:
-    - title: Websites
-      text: Designed and built by me, and easy to update yourself. <a href="/services" data-track-position="websites">See services and prices</a>
-    - title: Product design
-      text: UX, interfaces and design systems for teams like ABN AMRO, NOS and Postcode Loterij.
-    - title: Maarten
-      text: Rotterdam, 1984. On a computer since the Amiga, in the dark with black and white film when I’m not.
+    - title: What you get
+      text: A fast website in your own style, which you can easily update yourself. <a href="/services" data-track-position="what-you-get">See website services and prices</a>
+    - title: Who it’s for
+      text: Your visitors, in the end. So we start with what they come to your site for, and make that easy to find.
+    - title: How we get there
+      text: A conversation, a prototype you can click through, and then the real thing.
 ---
 
-I design and build websites for people who have something to show and no time to figure out how.
+Maarten Mieras designs websites, apps and design systems in Rotterdam, with the people who'll use them in mind. He has worked for ABN AMRO, NOS, Postcode Loterij and WWF, <a href="/services" data-track-position="statement">builds websites for smaller clients</a> and spends his evenings <a href="https://photos.mieras.xyz" target="_blank" rel="noopener noreferrer" data-track-position="statement">developing black and white film</a>.
