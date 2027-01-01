@@ -204,6 +204,7 @@ const projects = [...(entries[0]?.data ?? [])].sort(
     import gsap from "gsap";
     import { ScrollTrigger } from "gsap/ScrollTrigger";
     import type Lenis from "lenis";
+    import { track as trackEvent } from "../lib/analytics";
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -533,7 +534,17 @@ const projects = [...(entries[0]?.data ?? [])].sort(
         }
 
         tiles.forEach((tile, index) =>
-            tile.addEventListener("click", () => open(index), { signal })
+            tile.addEventListener(
+                "click",
+                () => {
+                    open(index);
+                    trackEvent("work", {
+                        project: tile.dataset.title ?? "",
+                        from: location.pathname,
+                    });
+                },
+                { signal }
+            )
         );
         // Browsers leave a half visible tile where it is on keyboard focus
         tiles.forEach((tile) =>

@@ -16,6 +16,8 @@
  * - email:    mailto link { from }
  * - copy:     company detail copied { field, position, from }, sent by
  *   Main.astro after a successful copy; never the copied value itself
+ * - work:     project opened in the homepage carousel { project, from }, sent
+ *   by WorkCarousel.astro
  *
  * Page views and the route people take come from Umami itself: it follows
  * the History API, so ClientRouter navigations are counted as page views.

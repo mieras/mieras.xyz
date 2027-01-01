@@ -107,14 +107,6 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
                         ) : null
                     }
                 </ul>
-                <div class="main__cta">
-                    <CtaPill
-                        label={ctaLabel}
-                        href="/services"
-                        colors={ctaColors}
-                        position="contact"
-                    />
-                </div>
                 <ul class="main__list main__list--small">
                     <li>
                         <a
@@ -532,8 +524,7 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
     }
     .main__list--small {
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+        flex-flow: row wrap;
         padding-top: var(--space-xs);
 
         gap: var(--space-3xs);
@@ -556,19 +547,6 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
     .main__list--small a:hover {
         color: var(--color-bg);
         background: var(--color-accent);
-    }
-    .main__cta {
-        /* The list below adds its own --space-xs on top */
-        margin-block: var(--space-m) var(--space-xs);
-    }
-    .main__cta :global(a) {
-        text-decoration: none;
-    }
-    /* On phones the contact block sits right above the wide pill */
-    @media (max-width: 39.99rem) {
-        .main__cta {
-            display: none;
-        }
     }
     .main__cta-wide {
         margin-block: var(--space-l);
