@@ -53,13 +53,13 @@ skills:
 subtitleALabel: "About"
 # Optional: markdown body for this column (overrides subtitleAText when set)
 contentAbout: |
-    Born in Rotterdam in 1984, on a computer since 1992. It started with an Amiga and MS-DOS.
+    I was born in Rotterdam in 1984 and got my first taste of computers in 1992, on an Amiga and MS-DOS. I never really stopped.
 
-    I ask a lot of questions early on, then make a working prototype as soon as I can. AI helps me get there faster, so we can click through an idea before we commit to it.
-
-    Away from the screen I shoot on film, develop my own prints and cook from scratch.
+    Outside work I shoot on film, develop my own prints and cook from scratch. All three take patience, and you can't undo much. That's probably why I like to test things early when I design. These days I use AI for that too: to check an idea, or to have something working on screen before the design is fixed.
 ---
 
-mieras.xyz is the studio of Maarten Mieras, a digital designer in Rotterdam. I design websites and digital products, and I build websites too.
+mieras.xyz is the studio of Maarten Mieras, a digital designer in Rotterdam. I design websites, apps and design systems. The websites I often build myself as well, so the design you approve is the site you get.
 
-I've worked for ABN AMRO, NOS and St. Joost, and for small studios that need a good site. You work directly with me, from the first sketch until it's live.
+Some clients are large, like ABN AMRO, NOS and Postcode Loterij. They bring me in for UX, product design or a design system. Others are freelancers, studios and cultural organisations that need a website they can update themselves.
+
+It starts with questions: who is it for, what should it do, and what can we leave out? Then I sketch, and quickly make a prototype you can click through. We test and adjust that until it works, and only then do I finish the design and build it. You deal with me the whole way.

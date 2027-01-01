@@ -13,7 +13,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
-- Homepage: shorter intro and about texts
+- Homepage: new studio and about texts: what, for whom and how
 - Homepage: KVK, BTW and IBAN pills next to each other again
 
 ### Fixed
