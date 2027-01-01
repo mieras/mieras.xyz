@@ -19,6 +19,7 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - Links with a `#hash` to another page now land on that section instead of the top
+- Netlify: text changes in `src/content/**/*.md` trigger a build again; only Markdown in the root is skipped
 
 ---
 
