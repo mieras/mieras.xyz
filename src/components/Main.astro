@@ -1,6 +1,5 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
-import { marked } from "marked";
 import CtaPill from "./CtaPill.astro";
 
 const mainEntry = await getEntry("main", "main");
@@ -22,9 +21,7 @@ const {
     clientNames,
     skillsTitle,
     skills,
-    subtitleALabel = "Music",
-    subtitleAText,
-    contentAbout,
+    columns,
     services,
 } = mainEntry.data;
 
@@ -53,7 +50,22 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
     <h1 class="sr-only">Maarten Mieras — Freelance Digital Product Designer</h1>
     <div id="about" class="main__wrap">
         <div class="main__grid">
-            <!-- Row 1: col 1/2 = address + kvk/btw/bank, col 3 = studio, col 4 = music/extra -->
+            <!-- Row 1: statement, full width -->
+            <div class="main__statement">
+                <Content />
+            </div>
+
+            <!-- Row 2: websites (double width), product design, Maarten -->
+            {
+                columns.map(({ title: heading, text }) => (
+                    <section class="main__col main__column">
+                        <h2 class="main__caption">{heading}</h2>
+                        <p class="main__intro" set:html={text} />
+                    </section>
+                ))
+            }
+
+            <!-- Row 3: contact (double width), clients, services -->
             <section
                 class="main__col main__col--span-2 main__contact"
                 aria-labelledby="contact-heading"
@@ -147,48 +159,6 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
                         >Terms & conditions</a>
                 </p>
             </section>
-            <section
-                class="main__col main__studio"
-                aria-labelledby="studio-heading"
-            >
-                <h2 class="main__caption" id="studio-heading">Studio</h2>
-                <div class="main__intro">
-                    <Content />
-                </div>
-            </section>
-            <section
-                class="main__col main__subtitle-a"
-                aria-labelledby="subtitle-a-heading"
-            >
-                <h2 class="main__caption" id="subtitle-a-heading">
-                    {subtitleALabel}
-                </h2>
-                {
-                    contentAbout ? (
-                        <div
-                            class="main__intro main__block-text"
-                            set:html={marked.parse(contentAbout) as string}
-                        />
-                    ) : subtitleAText ? (
-                        <div class="main__intro main__block-text">
-                            {subtitleAText.split(/\n\n+/).map((p) => (
-                                <p>{p}</p>
-                            ))}
-                        </div>
-                    ) : (
-                        <p class="main__block-text main__block-text--muted">
-                            —
-                        </p>
-                    )
-                }
-            </section>
-
-            <!-- Row 2: col 1/2 = empty, col 3 = clients, col 4 = services -->
-            <div
-                class="main__col main__col--span-2 main__empty"
-                aria-hidden="true"
-            >
-            </div>
             <div class="main__clients-skills-wrap">
                 <section
                     class="main__col main__clients"
@@ -395,30 +365,37 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
             order: 10;
         }
     }
-    /* Tablet: contact full, studio | about, clients | services */
+    /* Tablet: websites and contact full width, the rest in pairs */
     @media (min-width: 40rem) {
         .main__grid {
             grid-template-columns: 1fr 1fr;
         }
         .main__col--span-2,
-        .main__empty {
+        .main__statement + .main__column {
             grid-column: 1 / -1;
         }
     }
-    /* Desktop: 4-col layout; clients-skills wrap in cols 3-4 */
+    /* Desktop: 4 columns, both rows split as 2 + 1 + 1 */
     @media (min-width: 55rem) {
         .main__grid {
-            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-columns: repeat(4, 1fr);
         }
-        .main__col--span-2 {
+        .main__col--span-2,
+        .main__clients-skills-wrap,
+        .main__statement + .main__column {
             grid-column: span 2;
         }
-        .main__empty {
-            grid-column: span 2;
-        }
-        .main__clients-skills-wrap {
-            grid-column: span 2;
-        }
+    }
+    .main__statement {
+        grid-column: 1 / -1;
+        padding-block: var(--space-m) var(--space-xl);
+        font-size: var(--step-5);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+    }
+    .main__statement :global(p) {
+        margin: 0;
     }
     .main__col {
         min-width: 0;
@@ -429,45 +406,25 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
             text-underline-offset: 0.2em;
         }
     }
-    .main__empty {
-        min-height: 0;
-    }
-    .main__block-text {
-        font-size: var(--step-0);
-        line-height: var(--leading-body);
-        text-wrap: pretty;
-    }
-
+    .main__column,
     .main__contact,
     .main__clients,
     .main__skills {
         margin: 0 0 var(--space-m, 1.5rem);
     }
-    .main__block-text--muted {
-        color: var(--color-text-muted);
-    }
     .main__intro {
+        margin: 0;
         font-size: var(--step-0);
         line-height: var(--leading-body);
-        max-width: 60ch;
+        max-width: 36ch;
         text-wrap: pretty;
     }
-    @media (min-width: 40rem) {
-        .main__intro {
-            padding-right: 1ch;
-        }
-    }
-    .main__intro :global(p) {
-        margin: 0 0 var(--space-m, 1.5rem);
-    }
-    .main__studio :global(a),
-    .main__subtitle-a :global(a) {
+    .main__intro :global(a) {
         color: var(--color-text);
         text-decoration: underline;
         text-underline-offset: 0.2em;
     }
-    .main__studio :global(a:hover),
-    .main__subtitle-a :global(a:hover) {
+    .main__intro :global(a:hover) {
         text-decoration: none;
     }
     .main__email {

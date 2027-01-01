@@ -26,7 +26,7 @@ clientNames:
     - Secrid
     - Peaks
 skillsTitle: Services
-# Column under Music: list from md. Falls back to skills if services is omitted.
+# List from md. Falls back to skills if services is omitted.
 services: |
     - Product Design
     - UX Design
@@ -49,17 +49,14 @@ skills:
     - Design systems
     - Prototyping
     - User research
-# Column 4 row 1: label (e.g. Music / About) + body content below
-subtitleALabel: "About"
-# Optional: markdown body for this column (overrides subtitleAText when set)
-contentAbout: |
-    I was born in Rotterdam in 1984 and grew up with an Amiga, MS-DOS and every version of Windows that followed.
-
-    Outside work I do the opposite: black and white photography, fully analogue. I develop the film and make the prints myself, and I'm building my own darkroom for it. Nothing happens quickly there, and every test strip teaches you something.
+# Columns under the statement. The first one is twice as wide on desktop.
+columns:
+    - title: Websites
+      text: Designed and built by me, and easy to update yourself. <a href="/services" data-track-position="websites">See services and prices</a>
+    - title: Product design
+      text: UX, interfaces and design systems for teams like ABN AMRO, NOS and Postcode Loterij.
+    - title: Maarten
+      text: Rotterdam, 1984. On a computer since the Amiga, in the dark with black and white film when I’m not.
 ---
 
-mieras.xyz is Maarten Mieras, digital designer in Rotterdam. I design websites, apps and design systems, and if it's a website I can build it too. <a href="/services" data-track-position="studio">See how that works and what it costs</a>.
-
-My clients range from ABN AMRO, NOS and Postcode Loterij to freelancers and small studios. The budgets differ, but the first question is always the same: who is this for?
-
-Once we know that, I make a prototype as soon as I can, since it's easier to talk about something you can click on. We keep changing it until it works, and then I finish it properly.
+I design and build websites for people who have something to show and no time to figure out how.
