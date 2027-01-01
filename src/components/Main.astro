@@ -51,7 +51,7 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
 
 <main id="main" class="main">
     <h1 class="sr-only">Maarten Mieras — Freelance Digital Product Designer</h1>
-    <div id="information" class="main__wrap">
+    <div id="about" class="main__wrap">
         <div class="main__grid">
             <!-- Row 1: col 1/2 = address + kvk/btw/bank, col 3 = studio, col 4 = music/extra -->
             <section
@@ -107,14 +107,6 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
                         ) : null
                     }
                 </ul>
-                <div class="main__cta">
-                    <CtaPill
-                        label={ctaLabel}
-                        href="/services"
-                        colors={ctaColors}
-                        position="contact"
-                    />
-                </div>
                 <ul class="main__list main__list--small">
                     <li>
                         <a
@@ -222,6 +214,16 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
                 </section>
             </div>
         </div>
+    </div>
+    <slot />
+    <div class="main__cta-wide">
+        <CtaPill
+            label={ctaLabel}
+            href="/services#pricing"
+            colors={ctaColors}
+            position="work"
+            wide
+        />
     </div>
     <div
         id="copy-feedback"
@@ -373,6 +375,7 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
         flex: 1;
     }
     .main__wrap {
+        scroll-margin-top: var(--space-s);
     }
     .main__grid {
         display: grid;
@@ -522,8 +525,7 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
     }
     .main__list--small {
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+        flex-flow: row wrap;
         padding-top: var(--space-xs);
 
         gap: var(--space-3xs);
@@ -547,12 +549,8 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
         color: var(--color-bg);
         background: var(--color-accent);
     }
-    .main__cta {
-        /* The list below adds its own --space-xs on top */
-        margin-block: var(--space-m) var(--space-xs);
-    }
-    .main__cta :global(a) {
-        text-decoration: none;
+    .main__cta-wide {
+        margin-block: var(--space-l);
     }
     .main__terms {
         margin: var(--space-xs) 0 0;

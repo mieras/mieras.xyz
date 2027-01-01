@@ -4,6 +4,23 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Homepage: work carousel above the footer, bento tiles with looping videos and a full-screen overlay per project: media carousel, why/how/result and facts (placeholder media and texts)
+- Homepage: full-width "Start a project" pill below the work, straight to the calculator on `/services`; replaces the small pill in the contact block
+- Menu: about, services and feed together in the right half; "about" replaces "info" and goes to `/#about` (was `/#information`)
+- Umami: `position: menu` on menu clicks, and a `work` event (`project`) when a project is opened
+
+### Changed
+
+- Homepage: new studio and about texts, with links to `/services` and photos.mieras.xyz (Umami: `nav` with `position: studio`, `outbound` with `position: about`)
+- Homepage: KVK, BTW and IBAN pills next to each other again
+
+### Fixed
+
+- Links with a `#hash` to another page now land on that section instead of the top
+- Netlify: text changes in `src/content/**/*.md` trigger a build again; only Markdown in the root is skipped
+
 ---
 
 ## 2026-12-29 (4)

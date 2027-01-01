@@ -47,6 +47,34 @@ const marquee = defineCollection({
   })),
 });
 
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,json}', base: './src/content/work' }),
+  schema: ({ image }) => z.array(z.object({
+    order: z.number(),
+    title: z.string(),
+    /** What it is, one sentence */
+    summary: z.string(),
+    /** Story, two short sentences each. Leave out what is unknown, it is then hidden */
+    why: z.string().optional(),
+    how: z.string().optional(),
+    result: z.string().optional(),
+    /** Facts, also hidden when left out */
+    client: z.string().optional(),
+    via: z.string().optional(),
+    services: z.array(z.string()),
+    year: z.string().optional(),
+    url: z.string().url().optional(),
+    size: z.enum(['large', 'wide', 'tall', 'small']),
+    backgroundColor: z.string(),
+    textColor: z.string(),
+    /** Tile and first slide */
+    video: z.string(),
+    poster: z.string(),
+    /** Extra slides, 16:10 */
+    media: z.array(z.object({ image: image(), alt: z.string() })).default([]),
+  })),
+});
+
 const addressSchema = z.object({
   streetAddress: z.string(),
   addressLocality: z.string(),
@@ -193,4 +221,4 @@ const terms = defineCollection({
   }),
 });
 
-export const collections = { footer, feed, main, marquee, seo, services, terms };
+export const collections = { work, footer, feed, main, marquee, seo, services, terms };

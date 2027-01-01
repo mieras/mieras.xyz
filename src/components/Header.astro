@@ -4,8 +4,9 @@
 <header class="header" role="banner">
     <a href="/" class="header__name" rel="home">mieras.xyz</a>
     <nav class="header__nav" aria-label="Navigation">
-        <a href="/#information" class="header__link header__link--info">info</a>
-        <a href="/feed" class="header__link header__link--feed">feed</a>
+        <a href="/#about" class="header__link" data-track-position="menu">about</a>
+        <a href="/services" class="header__link" data-track-position="menu">services</a>
+        <a href="/feed" class="header__link" data-track-position="menu">feed</a>
     </nav>
 </header>
 
@@ -20,7 +21,7 @@
         padding: 9px 14px;
     }
     .header__name {
-        grid-column: 1 / 3;
+        grid-column: 1;
         font-size: var(--step--1);
         font-weight: 450;
         color: var(--color-text);
@@ -30,21 +31,22 @@
     .header__name:hover {
         text-decoration: underline;
     }
-    /* Children join the 4-col header grid so info/feed sit on the real column tracks */
+    /* Right half of the page, in line with the Studio column and the footer */
     .header__nav {
-        display: contents;
+        grid-column: 2 / -1;
+        display: flex;
+        justify-content: space-between;
+    }
+    @media (min-width: 40rem) {
+        .header__nav {
+            grid-column: 3 / -1;
+        }
     }
     .header__link {
         font-size: var(--step--1);
         font-weight: 500;
         color: var(--color-text);
         text-decoration: none;
-    }
-    .header__link--info {
-        grid-column: 3;
-    }
-    .header__link--feed {
-        grid-column: 4;
     }
     .header__link:hover {
         text-decoration: underline;

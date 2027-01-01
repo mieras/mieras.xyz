@@ -10,12 +10,15 @@
  * - `data-track="name"` on a link: that event, with `data-track-*` as data
  *   (e.g. spotify: { song, artist, from })
  * - `data-track-*` without `data-track`: extra data on the events below
- *   (e.g. position: "contact" on the homepage contact links)
+ *   (e.g. position: "contact" on the homepage contact links, "studio"
+ *   and "about" on the links in those texts, "menu" on the menu)
  * - nav:      internal link to another page { to, from, label }
  * - outbound: link to another site { url, from }
  * - email:    mailto link { from }
  * - copy:     company detail copied { field, position, from }, sent by
  *   Main.astro after a successful copy; never the copied value itself
+ * - work:     project opened in the homepage carousel { project, from }, sent
+ *   by WorkCarousel.astro
  *
  * Page views and the route people take come from Umami itself: it follows
  * the History API, so ClientRouter navigations are counted as page views.

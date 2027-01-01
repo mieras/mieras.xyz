@@ -72,7 +72,7 @@ export async function buildHomeMarkdown(): Promise<string> {
 
     const studioBody = stripHtmlToText(mainEntry.body ?? "");
     const aboutBody = contentAbout
-        ? contentAbout.trim()
+        ? stripHtmlToText(contentAbout)
         : (subtitleAText?.trim() ?? "");
 
     const addressLines = address

@@ -48,3 +48,15 @@
     --color-border: #ccc;
   }
 }
+// Work carousel: tile and overlay colours, the same in both themes.
+// Use the same hex as the background when exporting a project video.
+:root {
+  --color-work-blue: #3260ad;
+  --color-work-yellow: #dfc42b;
+  --color-work-orange: #f25734;
+  --color-work-lilac: #9392cc;
+  --color-work-green: #435339;
+  --color-work-grey: #c4c4c4;
+  --color-work-ink: #201c3d;
+  --color-work-paper: #ffffff;
+}

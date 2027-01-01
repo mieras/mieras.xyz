@@ -1,0 +1,85 @@
+# Homepage work carousel. Order = order on the page.
+# TODO before main: the videos, posters, extra slides and every text that starts with PLACEHOLDER.
+# size: large (2x2), wide (2x1), tall (1x2) or small (1x1).
+# backgroundColor + textColor: --color-work-* tokens from src/styles/_tokens.scss.
+# Use the same background colour in the video, so tile and video blend.
+# video + poster: files in public/work, 16:10, no sound, seamless loop.
+- order: 1
+  title: "Los Bangeles"
+  services: [UX, Wireframing, Visual design, Development]
+  year: "2026"
+  summary: "Online magazine from Rotterdam with interviews, photography and mixtapes, running since 2009."
+  why: "PLACEHOLDER: what no longer worked about the old site, and for whom?"
+  how: "I designed and built a new site that holds the whole archive. Videos and music only load after a click, for privacy. AI agents scout topics and write first drafts; nothing goes live until I have read it."
+  result: "PLACEHOLDER: one concrete result, preferably a number or a quote."
+  client: "Los Bangeles"
+  media:
+    - image: ../../assets/work/placeholder-mobile.png
+      alt: "Placeholder for mobile screens"
+    - image: ../../assets/work/placeholder-detail.png
+      alt: "Placeholder for a detail of the design"
+    - image: ../../assets/work/placeholder-system.png
+      alt: "Placeholder for the design system"
+  url: "https://losbangeles.com/"
+  size: large
+  backgroundColor: var(--color-work-blue)
+  textColor: var(--color-work-paper)
+  video: /work/placeholder-1.mp4
+  poster: /work/placeholder-1.jpg
+
+- order: 2
+  title: "Tuinierhier"
+  services: [UX, Wireframing, Visual design, Development]
+  summary: "Website for a garden adviser and content maker who helps people make their outdoor space greener."
+  url: "https://tuinierhier.nl/"
+  size: small
+  backgroundColor: var(--color-work-yellow)
+  textColor: var(--color-work-ink)
+  video: /work/placeholder-2.mp4
+  poster: /work/placeholder-2.jpg
+
+- order: 3
+  title: "3PM"
+  services: [UX, Wireframing, Visual design]
+  summary: "Website for a consultancy in sustainable mobility and cycling."
+  url: "https://3pm.nl/"
+  size: small
+  backgroundColor: var(--color-work-orange)
+  textColor: var(--color-work-ink)
+  video: /work/placeholder-3.mp4
+  poster: /work/placeholder-3.jpg
+
+- order: 4
+  title: "St. Joost School of Art & Design"
+  via: LAVA
+  services: [UX, Wireframing, Visual design]
+  summary: "Website for the art and design academy in Breda and 's-Hertogenbosch."
+  url: "https://stjoost.nl/"
+  size: tall
+  backgroundColor: var(--color-work-lilac)
+  textColor: var(--color-work-ink)
+  video: /work/placeholder-4.mp4
+  poster: /work/placeholder-4.jpg
+
+- order: 5
+  title: "NOS"
+  services: [UX, Wireframing, Visual design]
+  year: "2018"
+  summary: "Interactive longread about Martin Luther King Jr. and his legacy beyond the dream speech."
+  url: "https://lab.nos.nl/projects/martin-luther-king/index.html"
+  size: wide
+  backgroundColor: var(--color-work-green)
+  textColor: var(--color-work-paper)
+  video: /work/placeholder-5.mp4
+  poster: /work/placeholder-5.jpg
+
+- order: 6
+  title: "Business Design Agency"
+  services: [UX, Wireframing, Visual design]
+  summary: "Website for an innovation agency that works on greener, more social cities."
+  url: "https://www.businessdesignagency.nl/"
+  size: wide
+  backgroundColor: var(--color-work-grey)
+  textColor: var(--color-work-ink)
+  video: /work/placeholder-6.mp4
+  poster: /work/placeholder-6.jpg

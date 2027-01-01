@@ -14,7 +14,7 @@ clientNames:
     - Postcode Loterij
     - St Joost
     - Studio Dumbar/DEPT®
-    - WNF
+    - WWF
     - ABN AMRO
     - NOS
     # - Nieuwsuur
@@ -53,13 +53,19 @@ skills:
 subtitleALabel: "About"
 # Optional: markdown body for this column (overrides subtitleAText when set)
 contentAbout: |
-    I was born in Rotterdam in 1984. My first real taste of computers was in 1992. Amiga, MS-DOS, Windows 3.11, 95, XP, eventually OSX. It never really left. What draws me to design is the same thing that pulls me into a darkroom or a kitchen: process, craft, and getting things right. I shoot on film, develop my own prints, cook from scratch. There's a patience to all of it, and an honesty. Bad decisions show up eventually.
+    I was born in Rotterdam in 1984. I’ve been at a computer since 1992, back in the days of the Amiga and MS-DOS.
 
-    I ask a lot of questions and test assumptions early. These days I use AI for that: to check an idea, try a concept, and get to a working prototype before the design hardens. I still don't rush the decision. I'd rather deliver one thing that genuinely works than five things that merely look good.
+    Away from the screen I shoot black and white film. I develop every roll myself, slowly, by hand.
+
+    <a href="https://photos.mieras.xyz" target="_blank" rel="noopener noreferrer" data-track-position="about">See my photos</a>
 ---
 
-mieras.xyz is the studio of Maarten Mieras. I work as a freelancer and co-own [All This](https://allthis.digital), a design studio based in Rotterdam. What I do is straightforward: I help organisations think through complex digital problems and turn them into products that people actually understand and want to use.
+I'm Maarten Mieras, a freelance digital product designer in Rotterdam. I design clear, intuitive websites, apps and design systems.
 
-Most of my work sits somewhere between UX, product design and visual craft. I've worked with small independents, cultural institutions and larger Dutch brands. The scale changes, the approach doesn't. I ask the right questions early, I work closely with the people involved, and I stay until it's right.
+In more than 15 years I've worked for small businesses as well as ABN AMRO, NOS, Postcode Loterij and WWF.
 
-Need a website? [See services and prices](/services)
+You tell me about your goals, your users and your brand. I turn that into a prototype you can click through, so you see what works before anything is final.
+
+If it's a website, I'll build it too.
+
+<a href="/services" data-track-position="studio">See services and prices</a>
