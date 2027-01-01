@@ -8,7 +8,7 @@ All notable changes to this project are documented here.
 
 - Homepage: work carousel above the footer, bento tiles with looping videos and a full-screen overlay per project: media carousel, why/how/result and facts (placeholder media and texts)
 - Homepage: full-width "Start a project" pill below the work, straight to the calculator on `/services`; replaces the small pill in the contact block
-- Menu: link to `/services`
+- Menu: about, services and feed together in the right half; "about" replaces "info" and goes to `/#about` (was `/#information`)
 - Umami: `position: menu` on menu clicks, and a `work` event (`project`) when a project is opened
 
 ### Changed

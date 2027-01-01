@@ -35,7 +35,7 @@
 
 - order: 6
   text: "scroll down to see more,"
-  href: "#information"
+  href: "#about"
   backgroundColor: "#435339"
   textColor: "#454CA7"
   speed: 37

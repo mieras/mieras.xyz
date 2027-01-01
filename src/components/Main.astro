@@ -51,7 +51,7 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
 
 <main id="main" class="main">
     <h1 class="sr-only">Maarten Mieras — Freelance Digital Product Designer</h1>
-    <div id="information" class="main__wrap">
+    <div id="about" class="main__wrap">
         <div class="main__grid">
             <!-- Row 1: col 1/2 = address + kvk/btw/bank, col 3 = studio, col 4 = music/extra -->
             <section
@@ -375,6 +375,7 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
         flex: 1;
     }
     .main__wrap {
+        scroll-margin-top: var(--space-s);
     }
     .main__grid {
         display: grid;
