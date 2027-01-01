@@ -128,7 +128,17 @@ const canonicalURL = new URL(
             requestAnimationFrame(raf);
 
             document.addEventListener("astro:page-load", () => {
-                lenis.scrollTo(0, { immediate: true });
+                // A link with a #hash lands on that section instead of the top
+                const target = document.getElementById(
+                    decodeURIComponent(location.hash.slice(1))
+                );
+                lenis.resize(); // the new page has another height
+                lenis.scrollTo(target ?? 0, {
+                    immediate: true,
+                    force: true,
+                    // Air above the section; also covers the 24px enter tween
+                    offset: target ? -56 : 0,
+                });
                 lenis.start();
                 ScrollTrigger.refresh();
             });

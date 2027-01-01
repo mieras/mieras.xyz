@@ -224,6 +224,15 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
         </div>
     </div>
     <slot />
+    <div class="main__cta-wide">
+        <CtaPill
+            label={ctaLabel}
+            href="/services#pricing"
+            colors={ctaColors}
+            position="work"
+            wide
+        />
+    </div>
     <div
         id="copy-feedback"
         class="main__copy-feedback"
@@ -554,6 +563,15 @@ const ctaColors = [...(marqueeEntries[0]?.data ?? [])]
     }
     .main__cta :global(a) {
         text-decoration: none;
+    }
+    /* On phones the contact block sits right above the wide pill */
+    @media (max-width: 39.99rem) {
+        .main__cta {
+            display: none;
+        }
+    }
+    .main__cta-wide {
+        margin-block: var(--space-l);
     }
     .main__terms {
         margin: var(--space-xs) 0 0;

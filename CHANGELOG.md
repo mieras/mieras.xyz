@@ -7,6 +7,15 @@ All notable changes to this project are documented here.
 ### Added
 
 - Homepage: work carousel above the footer, bento tiles with looping videos and a full-screen overlay per project: media carousel, why/how/result and facts (placeholder media and texts)
+- Homepage: full-width "Start a project" pill below the work, straight to the calculator on `/services`
+
+### Changed
+
+- Homepage: shorter intro and about texts
+
+### Fixed
+
+- Links with a `#hash` to another page now land on that section instead of the top
 
 ---
 

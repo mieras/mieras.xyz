@@ -6,16 +6,18 @@ interface Props {
     colors: string[];
     /** Where the pill sits, sent to Umami with the click */
     position: string;
+    /** Full width with large type */
+    wide?: boolean;
 }
 
-const { label, href, colors, position } = Astro.props;
+const { label, href, colors, position, wide = false } = Astro.props;
 
 // Repeat the first colour at the end, so the gradient has no seam
 const ring = [...colors, colors[0]].join(", ");
 ---
 
 <a
-    class="cta-pill"
+    class:list={["cta-pill", { "cta-pill--wide": wide }]}
     href={href}
     style={{ "--ring-colors": ring }}
     data-track="start-project"
@@ -82,6 +84,22 @@ const ring = [...colors, colors[0]].join(", ");
         white-space: nowrap;
     }
 
+    .cta-pill--wide {
+        display: flex;
+        padding: var(--space-3xs);
+    }
+
+    .cta-pill--wide .cta-pill__face {
+        flex: 1;
+        padding: var(--space-m) var(--space-s);
+        /* vw keeps the label on one line on small phones */
+        font-size: min(var(--step-5), 10vw);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        text-align: center;
+    }
+
     @media (hover: hover) {
         .cta-pill:hover {
             translate: 0 -2px;
@@ -90,6 +108,10 @@ const ring = [...colors, colors[0]].join(", ");
         .cta-pill:hover::before {
             opacity: 0.95;
             scale: 1.06 1.2;
+        }
+
+        .cta-pill--wide:hover::before {
+            scale: 1.01 1.08;
         }
     }
 

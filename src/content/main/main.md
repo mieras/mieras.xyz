@@ -53,13 +53,13 @@ skills:
 subtitleALabel: "About"
 # Optional: markdown body for this column (overrides subtitleAText when set)
 contentAbout: |
-    I was born in Rotterdam in 1984. My first real taste of computers was in 1992. Amiga, MS-DOS, Windows 3.11, 95, XP, eventually OSX. It never really left. What draws me to design is the same thing that pulls me into a darkroom or a kitchen: process, craft, and getting things right. I shoot on film, develop my own prints, cook from scratch. There's a patience to all of it, and an honesty. Bad decisions show up eventually.
+    Born in Rotterdam in 1984, on a computer since 1992. It started with an Amiga and MS-DOS.
 
-    I ask a lot of questions and test assumptions early. These days I use AI for that: to check an idea, try a concept, and get to a working prototype before the design hardens. I still don't rush the decision. I'd rather deliver one thing that genuinely works than five things that merely look good.
+    I ask a lot of questions early on, then make a working prototype as soon as I can. AI helps me get there faster, so we can click through an idea before we commit to it.
+
+    Away from the screen I shoot on film, develop my own prints and cook from scratch.
 ---
 
-mieras.xyz is the studio of Maarten Mieras. I work as a freelancer and co-own [All This](https://allthis.digital), a design studio based in Rotterdam. What I do is straightforward: I help organisations think through complex digital problems and turn them into products that people actually understand and want to use.
+mieras.xyz is the studio of Maarten Mieras, a digital designer in Rotterdam. I design websites and digital products, and I build websites too.
 
-Most of my work sits somewhere between UX, product design and visual craft. I've worked with small independents, cultural institutions and larger Dutch brands. The scale changes, the approach doesn't. I ask the right questions early, I work closely with the people involved, and I stay until it's right.
-
-Need a website? [See services and prices](/services)
+I've worked for ABN AMRO, NOS and St. Joost, and for small studios that need a good site. You work directly with me, from the first sketch until it's live.
