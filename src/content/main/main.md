@@ -14,7 +14,7 @@ clientNames:
     - Postcode Loterij
     - St Joost
     - Studio Dumbar/DEPT®
-    - WNF
+    - WWF
     - ABN AMRO
     - NOS
     # - Nieuwsuur
